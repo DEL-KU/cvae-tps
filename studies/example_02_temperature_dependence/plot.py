@@ -1,4 +1,4 @@
-"""Export the two single-column Example 2 figures."""
+"""Figures 16 and 17. Heating profiles, mass, rear temperature and energy."""
 
 import argparse
 from pathlib import Path
@@ -12,9 +12,10 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from matplotlib.ticker import FormatStrFormatter
 
-from studies.example_02_temperature_dependence.run import DEFAULT_ARCHIVE, MODELS, read_json
 from cvae_tps.optimization.tps_design import incident_flux, time_grid
+from cvae_tps.paths import output_directory
 from cvae_tps.plotting import FAMILY_COLORS, PNG_DPI, plt
+from studies.example_02_temperature_dependence.run import DEFAULT_ARCHIVE, MODELS, TASK, read_json
 
 
 PULSE_NAMES = {"A": "Short", "B": "Original", "C": "Long"}
@@ -47,14 +48,14 @@ def panel_pair():
     return fig, axes
 
 
-def grouped_bars(ax, profiles, values, decimals, ylim, ticks):
+def plot_masses(ax, profiles, selected):
     x = np.arange(len(profiles))
     for i, model in enumerate(MODELS):
-        rects = ax.bar(x + (i - .5) * .34, values[model], width=.32, color=MODEL_COLOR[model],
-                       label=MODEL_NAMES[model])
-        ax.bar_label(rects, fmt=f"%.{decimals}f", padding=2, fontsize=7.5)
+        masses = [selected[p, model]["mass_kg_m2"] for p in profiles]
+        rects = ax.bar(x + (i - .5) * .34, masses, width=.32, color=MODEL_COLOR[model], label=MODEL_NAMES[model])
+        ax.bar_label(rects, fmt="%.2f", padding=2, fontsize=7.5)
     ax.set_xticks(x, [PULSE_NAMES[key] for key in profiles])
-    ax.set(xlim=(-.52, len(x) - .48), ylim=ylim, yticks=ticks)
+    ax.set(xlim=(-.52, len(x) - .48), ylim=(0, 5.3), yticks=np.arange(6))
     ax.grid(axis="y", linewidth=.45, alpha=.48)
 
 
@@ -68,6 +69,7 @@ def legend(fig, *, markers=False):
                handlelength=1.35, columnspacing=1.3, handletextpad=.45, borderaxespad=0.)
 
 
+# Figure 16 compares optimized masses under three equal-energy pulses.
 def loading_and_mass(metadata, selected):
     fig, (load, mass) = panel_pair()
     profiles = metadata["profiles"]
@@ -88,13 +90,13 @@ def loading_and_mass(metadata, selected):
                 handlelength=2., handletextpad=.5, labelspacing=.27)
     load.set(xlim=(0, duration * 1.02), ylim=(0, 65), xticks=np.linspace(0, duration, 5),
              yticks=[0, 15, 30, 45, 60], xlabel="Time [s]", ylabel=r"Incident flux [kW/m$^2$]")
-    values = {m: [selected[p, m]["mass_kg_m2"] for p in profiles] for m in MODELS}
-    grouped_bars(mass, profiles, values, 2, (0, 5.3), np.arange(6))
+    plot_masses(mass, profiles, selected)
     mass.set_ylabel(r"Areal mass [kg/m$^2$]")
     legend(fig)
     return fig
 
 
+# Figure 17 compares rear temperatures and the absorbed and radiated energy.
 def feasibility_and_absorption(metadata, selected):
     fig, (rear, energy) = panel_pair()
     profiles = metadata["profiles"]
@@ -116,6 +118,8 @@ def feasibility_and_absorption(metadata, selected):
     upper = np.ceil(peak_max / 5) * 5
     rear.set(ylim=(364, max(380, upper)), xlim=(-.52, len(x) - .48),
              yticks=np.arange(365, upper + 1, 5), ylabel="Peak rear temperature [K]")
+
+    # Use each pulse's constant-property design for both energy bars.
     absorbed_swatches, radiated_swatches = [], []
     for i, (model, law) in enumerate(zip(MODELS, ("own", "source"))):
         runs = [selected[p, "constant"][law] for p in profiles]
@@ -160,10 +164,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--output", type=Path, help="Destination for regenerated figures")
-    from cvae_tps.paths import output_directory
-
     args = parser.parse_args()
-    output = output_directory(args.output, "example_02_temperature_dependence/plots")
+    output = output_directory(args.output, TASK + "/plots")
     metadata = read_json(args.results / "configuration.json")
     selected = {(row["profile"], row["model"]): row for row in read_json(args.results / "selected.json")}
     figures = output / "figures"

@@ -86,7 +86,7 @@ As the optimizer tightens the limit on material mixing, three regions emerge fro
 
 ## Guides
 
-- [Study guide](docs/studies.md) covers reduced cases, comparison tolerances and figure generation.
+- [Study guide](docs/studies.md) lists commands for running studies and generating figures.
 - [Workflow guide](docs/workflows.md) covers material fitting, CVAE training and thermal verification.
 - [Environment setup](docs/setup.md) covers tests, installation options, CUDA and PETSc.
 

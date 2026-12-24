@@ -1,7 +1,8 @@
-"""Run the Example 2 optimization, catalog reevaluation, and verification phases."""
+"""Example 2. Constant versus temperature-dependent material properties."""
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 from time import perf_counter
@@ -13,13 +14,13 @@ from studies.example_01_material_and_thickness.run import (
     MAX_ITERATIONS, MAX_SOLVES, VERTEX_WEIGHT_TOL, check_stationarity,
 )
 from cvae_tps.optimization.multistart import describe, reported_iteration
-from cvae_tps.optimization.tps_design import ROOT, SETTINGS, SIMULTANEOUS, evaluator_factory, incident_flux, optimize
+from cvae_tps.optimization.tps_design import SETTINGS, SIMULTANEOUS, evaluator_factory, incident_flux, optimize
 from cvae_tps.cvae.persistence import sha256
 from cvae_tps.material_models.catalog import load_catalog
 from cvae_tps.thermal.enthalpy1d import STEFAN_BOLTZMANN, Enthalpy1D
 from cvae_tps.optimization.mma import FEASIBILITY_TOLERANCE, MMAResult
 from cvae_tps.optimization.tps_optimization import RejectedDesign, ThermalEvaluator, check_centered_gradients
-from cvae_tps.paths import ARTIFACTS, output_directory
+from cvae_tps.paths import ARTIFACTS, ROOT, output_directory
 
 
 TASK = "example_02_temperature_dependence"
@@ -28,18 +29,19 @@ TOL = FEASIBILITY_TOLERANCE
 MODELS = ("constant", "dependent")
 
 
+# Read a study configuration or saved results.
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# Ignore platform-specific line endings when checking the Example 1 CSV.
 def input_digest(path):
     if path.suffix == ".csv":
-        import hashlib
-
         return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     return sha256(path)
 
 
+# Replace the checkpoint only after the new file is complete.
 def save_json(path, data):
     path.parent.mkdir(exist_ok=True, parents=True)
     temporary = path.with_suffix(".tmp")
@@ -49,19 +51,8 @@ def save_json(path, data):
     temporary.replace(path)
 
 
-def write_csv(path, rows):
-    rows = list(rows)
-    fields = list(dict.fromkeys(key for row in rows for key in row))
-    with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({key: json.dumps(value, default=lambda scalar: scalar.tolist())
-                             if isinstance(value, (dict, list, tuple, np.ndarray)) else value
-                             for key, value in row.items()})
-
-
 class Study:
+    # Check the input files against the archived hashes.
     @classmethod
     def from_archive(cls, archive):
         metadata = read_json(archive / "configuration.json")
@@ -70,6 +61,7 @@ class Study:
                 raise ValueError(f"{path} differs from the archived study input")
         return cls(metadata["settings"])
 
+    # Set up the material models, equal-energy pulses and optimizer.
     def __init__(self, settings):
         self.settings = settings
         self.base_path = ROOT / settings["base_config"]
@@ -92,10 +84,7 @@ class Study:
         self.options["max_iterations"] = MAX_ITERATIONS
         self.evaluators = {}
 
-    def flux(self, profile, times):
-        spec = self.profiles[profile]
-        return incident_flux(times, spec["pulse_s"], spec["peak_W_m2"])
-
+    # Reuse the thermal model across pulses on the same grid.
     def evaluator(self, profile, model, *, ids=None, space=1, time=1, end=None):
         key = model, ids, space, time, end
         if key not in self.evaluators:
@@ -105,9 +94,11 @@ class Study:
                 reference_temperature=None if source else self.reference, spatial_refinement=space,
                 time_refinement=time, final_time=end, time_segments=self.settings["time_segments_s"])
         template = self.evaluators[key]
-        return template.with_flux(self.flux(profile, template.times))
+        pulse = self.profiles[profile]
+        return template.with_flux(incident_flux(template.times, pulse["pulse_s"], pulse["peak_W_m2"]))
 
-    def starts(self):
+    # Reconstruct the three selected designs from Example 1.
+    def initial_designs(self):
         variables = self.evaluator("B", "constant").variables
         with self.start_path.open(newline="", encoding="utf-8") as stream:
             rows = [row for row in csv.DictReader(stream) if row["phase"] == "screening" and row["selection"]]
@@ -121,6 +112,7 @@ class Study:
             raise ValueError("Example 2 requires at least three matched Example 1 starts")
         return starts
 
+    # Record inputs and solver settings for this run.
     def metadata(self, starts):
         checkpoint = ROOT / self.base["checkpoint_directory"] / "model.pt"
         return dict(settings=self.settings, base_config=self.base,
@@ -131,8 +123,8 @@ class Study:
                     role_support_K=self.support,
                     matched_initial_designs=starts, profiles=self.profiles, mma=self.options, max_solves=MAX_SOLVES)
 
+    # Identify each layer's catalog material and its latent-space distance.
     def catalog_matches(self, evaluator, x):
-        """Report the source materials for a design snapped to catalog vertices."""
         design = evaluator.variables.design(x)
         matches = []
         for group, point, weights, role in zip(self.groups, np.asarray(design.latent),
@@ -149,11 +141,12 @@ class Study:
         return matches
 
 
-def optimize_design(evaluator, start, mode, options):
+# Optimize materials and thicknesses together with MMA.
+def optimize_design(evaluator, start, options):
     evaluator.reset_evaluations()
     started = perf_counter()
     try:
-        result = optimize(evaluator, start, mode, **options,
+        result = optimize(evaluator, start, SIMULTANEOUS, **options,
                           evaluation_limit_reached=lambda: evaluator.solves >= MAX_SOLVES)
     except RejectedDesign as error:
         result = MMAResult(start, False, str(error), [], [])
@@ -161,7 +154,7 @@ def optimize_design(evaluator, start, mode, options):
     x = result.x if report is None else result.iterates[report][0]
     evaluation = evaluator.evaluate(x) if result.iterates else None
     row = describe(evaluator, x, evaluation, TOL)
-    residual = check_stationarity(evaluator, x, evaluation, mode, options["step_tolerance"])
+    residual = check_stationarity(evaluator, x, evaluation, SIMULTANEOUS, options["step_tolerance"])
     row.update(x=x, initial_x=start, iterations=result.nit, success=result.success,
                message=result.message, stationary=residual is not None and residual <= options["step_tolerance"],
                stationarity_residual=residual if residual is not None and np.isfinite(residual) else None,
@@ -171,8 +164,9 @@ def optimize_design(evaluator, start, mode, options):
     return row
 
 
+# Save one coarse solution per pulse, property model and initial design.
 def run_coarse(study, output, profiles):
-    starts = study.starts()
+    starts = study.initial_designs()
     metadata_path = output / "configuration.json"
     metadata = study.metadata(starts)
     if metadata_path.exists():
@@ -189,15 +183,15 @@ def run_coarse(study, output, profiles):
                 key = f"{profile}_{model}_{study.reference:g}_{start_id}"
                 if key in warm_starts:
                     continue
-                row = optimize_design(evaluator, start, SIMULTANEOUS, study.options)
+                row = optimize_design(evaluator, start, study.options)
                 warm_starts[key] = {name: row[name] for name in ("initial_x", "x", "success")}
                 save_json(starts_path, warm_starts)
                 print(f"{key} | {row['message']} | {row['iterations']} iterations | "
                       f"{row['final_mass_kg_m2']:.6f} kg/m² | {row['elapsed_s']:.1f} s", flush=True)
 
 
+# Snap near-discrete weights to catalog values while preserving thickness.
 def catalog_vertex(evaluator, x):
-    """Remove floating-point noise at a catalog vertex, preserving thickness."""
     variables = evaluator.variables
     vertices = []
     for weights in variables.weights(x):
@@ -208,7 +202,8 @@ def catalog_vertex(evaluator, x):
     return variables.pack(x[:len(vertices)], vertices)
 
 
-def certificate(study, evaluator, x):
+# Check feasibility and stationarity at the catalog vertex.
+def check_catalog_design(study, evaluator, x):
     vertex = catalog_vertex(evaluator, x)
     if vertex is None:
         return None
@@ -222,8 +217,9 @@ def certificate(study, evaluator, x):
     return record
 
 
-def refine(study, archive, checkpoint, convergence):
-    starts = study.starts()
+# Continue each coarse solution on the refined grid.
+def refine_designs(study, archive, checkpoint, convergence):
+    starts = study.initial_designs()
     warm_starts = read_json(archive / "coarse_starts.json")
     for model in MODELS:
         for profile in study.profiles:
@@ -237,11 +233,11 @@ def refine(study, archive, checkpoint, convergence):
                 if key in convergence["mma"]:
                     continue
                 warm = np.asarray(coarse["x"])
-                row = optimize_design(evaluator, warm, SIMULTANEOUS, study.options)
+                row = optimize_design(evaluator, warm, study.options)
                 row.update(key=key, profile=profile, model=model, start_id=start_id,
                            reference_K=study.reference, original_initial_x=initial,
                            coarse_success=coarse["success"])
-                cert = certificate(study, evaluator, row["x"])
+                cert = check_catalog_design(study, evaluator, row["x"])
                 convergence["mma"][key] = dict(design=row, certificate=cert)
                 save_json(checkpoint, convergence)
                 print(f"{key} | {row['message']} | {row['final_mass_kg_m2']:.6f} kg/m²"
@@ -249,8 +245,8 @@ def refine(study, archive, checkpoint, convergence):
                       flush=True)
 
 
-def polish(study, checkpoint, convergence):
-    """Apply the same full-space SQP fallback to every nonconverged continuation."""
+# Retry stalled MMA runs with SLSQP.
+def polish_stalled_designs(study, checkpoint, convergence):
     space, time = (study.settings[key] for key in ("spatial_refinement", "temporal_refinement"))
     for parent in sorted(convergence["mma"]):
         seed = convergence["mma"][parent]["design"]
@@ -291,7 +287,7 @@ def polish(study, checkpoint, convergence):
             row.update(x=x, iterations=optimized.nit, message=optimized.message, stationary=stationary,
                        stationarity_residual=residual if np.isfinite(residual) else None,
                        success=bool(optimized.success and stationary and np.max(result.values[1:]) <= TOL))
-            cert = certificate(study, evaluator, x)
+            cert = check_catalog_design(study, evaluator, x)
         except RejectedDesign as error:
             row.update(message=str(error))
         convergence["sqp"][key] = dict(design=row, certificate=cert)
@@ -300,6 +296,7 @@ def polish(study, checkpoint, convergence):
               f"{'yes' if row['success'] and cert and cert['passed'] else 'no'}", flush=True)
 
 
+# Compute peak temperatures, constraint margins and the energy balance.
 def thermal_summary(study, evaluator, evaluation, stop):
     history = evaluation.history
     times = evaluator.times[:stop]
@@ -338,11 +335,13 @@ def thermal_summary(study, evaluator, evaluation, stop):
     )
 
 
+# Keep the optimized thicknesses and fix one material per layer.
 def catalog_design(evaluator, x):
     return evaluator.variables.pack(np.asarray(x)[:len(evaluator.variables.baseline_m)],
                                     [[1.]] * len(evaluator.variables.baseline_m))
 
 
+# Use source properties or freeze them at the reference temperature.
 def catalog_evaluator(study, profile, ids, *, frozen=False, space=1, time=1, end=None):
     source = study.evaluator(profile, "source", ids=ids, space=space, time=time, end=end)
     if not frozen:
@@ -360,8 +359,8 @@ def catalog_evaluator(study, profile, ids, *, frozen=False, space=1, time=1, end
         mass_scale=source.mass_scale)
 
 
-def fixed_evaluation(study, profile, design, ids, *, frozen=False):
-    """Evaluate original catalog materials, optionally frozen at the common datum."""
+# Check the design over the original and extended time intervals.
+def evaluate_catalog_design(study, profile, design, ids, *, frozen=False):
     space, time = (study.settings[key] for key in ("spatial_refinement", "temporal_refinement"))
     evaluator = catalog_evaluator(study, profile, ids, frozen=frozen, space=space, time=time,
                                   end=study.settings["extended_horizon_s"])
@@ -382,51 +381,72 @@ def fixed_evaluation(study, profile, design, ids, *, frozen=False):
     return record
 
 
-def select(study, checkpoint, convergence):
-    """Use only stationary catalog vertices that pass the original refined constraints."""
+# Check both property laws at the same geometry for constant-property designs.
+def evaluate_candidate(study, row, cert):
+    profile, model = row["profile"], row["model"]
+    status = dict(key=row["key"], model=model, profile=profile, optimizer_success=row["success"],
+                  eligible=False, mass_kg_m2=row["final_mass_kg_m2"],
+                  optimizer_message=row["message"])
+    if not row["success"] or cert is None or not cert["passed"]:
+        status["reason"] = ("fractional design" if cert is None
+                            else "refined convergence or constraint certificate failed")
+        return status, None
+
+    ids = tuple(entry["id"] for entry in cert["catalog"])
+    try:
+        source = evaluate_catalog_design(study, profile, cert["x"], ids)
+        own = source
+        if model == "constant":
+            own = evaluate_catalog_design(study, profile, cert["x"], ids, frozen=True)
+    except RejectedDesign as error:
+        status["reason"] = str(error)
+        return status, None
+
+    np.testing.assert_allclose(own["thickness_mm"], source["thickness_mm"], rtol=0., atol=1e-12)
+    np.testing.assert_allclose(own["peak_rear_K"], cert["peak_rear_K"], rtol=0., atol=1e-7)
+    np.testing.assert_allclose(own["mass_kg_m2"], cert["final_mass_kg_m2"], rtol=0., atol=1e-10)
+    compliant = all(record[key] for record in (own, source)
+                    for key in ("geometric_feasible", "service_feasible", "peak_captured"))
+    status["eligible"] = bool(compliant and own["reserve_thermal_feasible"])
+    if not status["eligible"]:
+        status["reason"] = "catalog geometry, own-law KS, or thermal audit failed"
+        return status, None
+
+    status["reason"] = "certified"
+    candidate = dict(key=row["key"], profile=profile, model=model, x=cert["x"],
+                     catalog=cert["catalog"], mass_kg_m2=cert["final_mass_kg_m2"],
+                     stationarity_residual=cert["stationarity_residual"], own=own, source=source)
+    return status, candidate
+
+
+# Select the lightest eligible design for each pulse and property model.
+def select_designs(study, checkpoint, convergence):
     runs = [convergence["mma"][key] for key in sorted(convergence["mma"])]
-    expected = {(profile, model, start) for profile in study.profiles for model in MODELS for start in study.starts()}
-    if {(run["design"]["profile"], run["design"]["model"], run["design"]["start_id"]) for run in runs} != expected:
+    starts = study.initial_designs()
+    expected = {(profile, model, start) for profile in study.profiles for model in MODELS for start in starts}
+    completed = {(run["design"]["profile"], run["design"]["model"], run["design"]["start_id"])
+                 for run in runs}
+    if completed != expected:
         raise ValueError("Complete the matched refined continuations before selecting representatives")
     polished = [convergence["sqp"][key] for key in sorted(convergence["sqp"])]
     stalled = {run["design"]["key"] for run in runs if not run["design"]["success"]}
     if {run["design"]["parent_key"] for run in polished} != stalled:
         raise ValueError("Complete the SQP fallbacks for the stalled MMA runs before selection")
     runs.extend(polished)
+    runs.sort(key=lambda run: run["design"]["final_mass_kg_m2"])
+
     audit, selected = [], []
     for profile in study.profiles:
         for model in MODELS:
             candidates = []
-            for run in sorted(runs, key=lambda r: r["design"]["final_mass_kg_m2"]):
+            for run in runs:
                 row, cert = run["design"], run["certificate"]
                 if (row["profile"], row["model"]) != (profile, model):
                     continue
-                status = dict(key=row["key"], model=model, profile=profile, optimizer_success=row["success"],
-                              eligible=False, mass_kg_m2=row["final_mass_kg_m2"],
-                              optimizer_message=row["message"])
+                status, candidate = evaluate_candidate(study, row, cert)
                 audit.append(status)
-                if not row["success"] or cert is None or not cert["passed"]:
-                    status["reason"] = ("fractional design" if cert is None
-                                        else "refined convergence or constraint certificate failed")
-                    continue
-                ids = tuple(entry["id"] for entry in cert["catalog"])
-                try:
-                    source = fixed_evaluation(study, profile, cert["x"], ids)
-                    own = fixed_evaluation(study, profile, cert["x"], ids, frozen=True) if model == "constant" else source
-                except RejectedDesign as error:
-                    status["reason"] = str(error)
-                    continue
-                np.testing.assert_allclose(own["thickness_mm"], source["thickness_mm"], rtol=0., atol=1e-12)
-                np.testing.assert_allclose(own["peak_rear_K"], cert["peak_rear_K"], rtol=0., atol=1e-7)
-                np.testing.assert_allclose(own["mass_kg_m2"], cert["final_mass_kg_m2"], rtol=0., atol=1e-10)
-                compliant = all(record[key] for record in (own, source)
-                                for key in ("geometric_feasible", "service_feasible", "peak_captured"))
-                status["eligible"] = bool(compliant and own["reserve_thermal_feasible"])
-                status["reason"] = "certified" if status["eligible"] else "catalog geometry, own-law KS, or thermal audit failed"
-                if status["eligible"]:
-                    candidates.append(dict(key=row["key"], profile=profile, model=model, x=cert["x"],
-                                           catalog=cert["catalog"], mass_kg_m2=cert["final_mass_kg_m2"],
-                                           stationarity_residual=cert["stationarity_residual"], own=own, source=source))
+                if candidate is not None:
+                    candidates.append(candidate)
             if not candidates:
                 convergence["selection"] = audit
                 save_json(checkpoint, convergence)
@@ -437,28 +457,8 @@ def select(study, checkpoint, convergence):
     save_json(checkpoint.parent / "selected.json", selected)
 
 
-def pulse_control(study, output, selection, *, reuse_original_pulse=False):
-    """Test pulse shape alone on the original-pulse constant-property design."""
-    geometry = next(row for row in read_json(selection)
-                    if (row["profile"], row["model"]) == ("B", "constant"))
-    ids = tuple(entry["id"] for entry in geometry["catalog"])
-    control = []
-    for profile in study.profiles:
-        if profile == geometry["profile"] and reuse_original_pulse:
-            frozen, source = geometry["own"], geometry["source"]
-        else:
-            frozen = fixed_evaluation(study, profile, geometry["x"], ids, frozen=True)
-            source = fixed_evaluation(study, profile, geometry["x"], ids)
-        control.append(dict(profile=profile, geometry=geometry["key"], material_ids=ids,
-                            thickness_mm=source["thickness_mm"], frozen_peak_K=frozen["peak_rear_K"],
-                            source_peak_K=source["peak_rear_K"],
-                            peak_difference_K=source["peak_rear_K"] - frozen["peak_rear_K"],
-                            frozen_absorbed_J_m2=frozen["heating_absorbed_J_m2"],
-                            source_absorbed_J_m2=source["heating_absorbed_J_m2"]))
-    write_csv(output / "pulse_control.csv", control)
-
-
-def verification(study):
+# Check adjoint gradients and compare the frozen model with catalog data.
+def verify(study):
     derivatives = []
     for model in MODELS:
         evaluator = study.evaluator("B", model)
@@ -472,12 +472,11 @@ def verification(study):
                                     response_rows=("normalized_mass", *evaluator.constraint_names,
                                                    *variables.linear_names)))
 
-    # At a catalog vertex the frozen decoder should match an independently
-    # constructed stack with fixed source k and linear source enthalpy.
+    # Compare the frozen decoder with a stack built directly from catalog properties.
     baseline = [layer["baseline_material"] for layer in study.base["layers"]]
     constant = study.evaluator("B", "constant")
     independent = catalog_evaluator(study, "B", tuple(baseline), frozen=True)
-    initial_a1 = np.asarray(study.starts()["A1"])
+    initial_a1 = np.asarray(study.initial_designs()["A1"])
     ref = independent.evaluate(catalog_design(independent, initial_a1))
     got = constant.evaluate(initial_a1)
     forward = dict(profile="B", start_id="A1", max_nodal_temperature_error_K=np.max(
@@ -489,9 +488,10 @@ def verification(study):
     return dict(gradient_checks=derivatives, frozen_source_check=forward)
 
 
+# Run the full study or resume a phase from saved results.
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=("coarse", "refine", "polish", "select", "control", "verify", "all", "full"),
+    parser.add_argument("--phase", choices=("coarse", "refine", "polish", "select", "verify", "all", "full"),
                         default="full", help="full runs all phases from fresh coarse optimizations")
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE,
                         help="directory containing the study configuration and coarse starts")
@@ -499,45 +499,40 @@ def main(argv=None):
     parser.add_argument("--profiles", nargs="+", choices=("A", "B", "C"), help="pulse subset for the coarse phase")
     args = parser.parse_args(argv)
 
-    if args.profiles is not None and args.phase != "coarse":
+    phase = args.phase
+    if args.profiles is not None and phase != "coarse":
         parser.error("--profiles is available for the coarse phase")
     output = output_directory(args.output, TASK)
-    if args.phase == "full" and output.exists() and any(output.iterdir()):
+    if phase == "full" and output.exists() and any(output.iterdir()):
         parser.error("Use an empty output directory for a fresh full run")
 
     study = Study.from_archive(args.archive)
-    if args.phase in ("coarse", "full"):
+    if phase in ("coarse", "full"):
         run_coarse(study, output, args.profiles or study.profiles)
-        if args.phase == "coarse":
-            return
-    if args.phase in ("verify", "full"):
-        save_json(output / "verification.json", verification(study))
-        if args.phase == "verify":
-            return
-    archive = output if args.phase == "full" else args.archive
+    if phase in ("verify", "full"):
+        save_json(output / "verification.json", verify(study))
+    if phase in ("coarse", "verify"):
+        return
 
-    if args.phase in ("refine", "polish", "select", "all", "full"):
-        checkpoint = output / "convergence.json"
-        if checkpoint.exists():
-            convergence = read_json(checkpoint)
-        elif args.phase in ("polish", "select"):
-            convergence = read_json(archive / "convergence.json")
-            if args.phase == "polish":
-                convergence["sqp"] = {}
-        else:
-            convergence = {"mma": {}, "sqp": {}}
-        if args.phase in ("refine", "all", "full"):
-            refine(study, archive, checkpoint, convergence)
-        if args.phase in ("polish", "all", "full"):
-            polish(study, checkpoint, convergence)
-        if args.phase in ("select", "all", "full"):
-            select(study, checkpoint, convergence)
-    if args.phase in ("control", "all", "full"):
-        selection = output / "selected.json"
-        if args.phase == "control" and not selection.exists():
-            selection = archive / "selected.json"
-        output.mkdir(parents=True, exist_ok=True)
-        pulse_control(study, output, selection, reuse_original_pulse=args.phase in ("all", "full"))
+    archive = output if phase == "full" else args.archive
+    checkpoint = output / "convergence.json"
+    if checkpoint.exists():
+        convergence = read_json(checkpoint)
+    elif phase in ("polish", "select"):
+        convergence = read_json(archive / "convergence.json")
+        if phase == "polish":
+            convergence["sqp"] = {}
+    else:
+        convergence = {"mma": {}, "sqp": {}}
+
+    if phase in ("refine", "all", "full"):
+        refine_designs(study, archive, checkpoint, convergence)
+    if phase in ("polish", "all", "full"):
+        polish_stalled_designs(study, checkpoint, convergence)
+    if phase in ("select", "all", "full"):
+        select_designs(study, checkpoint, convergence)
+        if not (output / "configuration.json").exists():
+            save_json(output / "configuration.json", read_json(archive / "configuration.json"))
 
 
 if __name__ == "__main__":
