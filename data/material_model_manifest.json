@@ -1,0 +1,532 @@
+{
+  "schema_version": "2.0",
+  "source_database": "properties_thermal_nonablative.json",
+  "source_database_sha256": "5aafcbab67d5fcc445efb887ec49071f814a51f47210c048f41334fe5e951fd3",
+  "models": [
+    {
+      "model_id": "myers2000_aetb12",
+      "model_temperature_range_K": [
+        255.55555555555554,
+        1644.261111111111
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_aetb12_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_aetb12_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_aetb12_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_aetb8",
+      "model_temperature_range_K": [
+        255.55555555555554,
+        1644.261111111111
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_aetb8_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_aetb8_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_aetb8_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_cerrachrome",
+      "model_temperature_range_K": [
+        366.6666666666667,
+        1588.8888888888891
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_cerrachrome_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_cerrachrome_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_cerrachrome_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_li900",
+      "model_temperature_range_K": [
+        116.66666666666669,
+        1533.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_li900_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_li900_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_li900_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_qfelt6_tabi",
+      "model_temperature_range_K": [
+        144.44444444444446,
+        1255.5555555555557
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_qfelt6_tabi_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_qfelt6_tabi_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_qfelt6_tabi_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_rcg",
+      "model_temperature_range_K": [
+        294.44444444444446,
+        1366.666666666667
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_rcg_002"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_rcg_001"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_rcg_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_saffil",
+      "model_temperature_range_K": [
+        366.6666666666667,
+        1166.6666666666667
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_saffil_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_saffil_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_saffil_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_tufi",
+      "model_temperature_range_K": [
+        255.55555555555554,
+        1700.0
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_tufi_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_tufi_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_tufi_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "williams1992_li2200",
+      "model_temperature_range_K": [
+        116.66666666666669,
+        1755.5555555555557
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "williams1992_li2200_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "williams1992_li2200_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "williams1992_li2200_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "jardin2020_42crmo4",
+      "model_temperature_range_K": [
+        298.15,
+        573.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "jardin2020_steels_008"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "jardin2020_steels_006"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "jardin2020_42crmo4_rho_25C"
+        }
+      }
+    },
+    {
+      "model_id": "jardin2020_m4",
+      "model_temperature_range_K": [
+        298.15,
+        573.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "jardin2020_steels_004"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "jardin2020_steels_002"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "jardin2020_m4_rho_25C"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_in617",
+      "model_temperature_range_K": [
+        298.8888888888889,
+        1366.666666666667
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_in617_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_in617_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_in617_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_ti64",
+      "model_temperature_range_K": [
+        33.33333333333334,
+        1144.4444444444443
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_ti64_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_ti64_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_ti64_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "williams1992_al2024",
+      "model_temperature_range_K": [
+        298.15,
+        450.0
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "williams1992_al2024_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "williams1992_al2024_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "williams1992_al2024_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "williams1992_al2219",
+      "model_temperature_range_K": [
+        297.22222222222223,
+        450.0
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "williams1992_al2219_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "williams1992_al2219_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "williams1992_al2219_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "hanemann2025_pekk_a",
+      "model_temperature_range_K": [
+        298.15,
+        413.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "hanemann2025_pekk_a_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "hanemann2025_pekk_a_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "hanemann2025_pekk_a_rho"
+        }
+      }
+    },
+    {
+      "model_id": "kurz2021_peek_plate",
+      "model_temperature_range_K": [
+        300.0,
+        525.0
+      ],
+      "properties": {
+        "k": {
+          "collection": "equations",
+          "id": "kurz2021_peek_plate_k"
+        },
+        "cp": {
+          "collection": "equations",
+          "id": "kurz2021_peek_plate_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "kurz2021_peek_plate_rho"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_rtv",
+      "model_temperature_range_K": [
+        177.77777777777777,
+        533.3333333333334
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_rtv_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "myers2000_rtv_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_rtv_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "stegelmann2018_ultem_1000",
+      "model_temperature_range_K": [
+        298.15,
+        448.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "stegelmann2018_ultem_1000_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "stegelmann2018_ultem_1000_cp_below_transition"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "stegelmann2018_ultem_1000_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "stegelmann2018_ultem_9075",
+      "model_temperature_range_K": [
+        298.15,
+        448.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "stegelmann2018_ultem_9075_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "stegelmann2018_ultem_9075_cp_below_transition"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "stegelmann2018_ultem_9075_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "stegelmann2018_ultem_crs_5001",
+      "model_temperature_range_K": [
+        298.15,
+        448.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "stegelmann2018_ultem_crs_5001_k"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "stegelmann2018_ultem_crs_5001_cp_below_transition"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "stegelmann2018_ultem_crs_5001_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "myers2000_nomex_rtv",
+      "model_temperature_range_K": [
+        255.55555555555554,
+        1372.2222222222222
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "myers2000_nomex_rtv_k"
+        },
+        "cp": {
+          "collection": "constants",
+          "id": "myers2000_nomex_rtv_cp_constant"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "myers2000_nomex_rtv_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "ohlhorst1997_boeing_rohr_t300_hybrid",
+      "model_temperature_range_K": [
+        291.15,
+        1937.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "ohlhorst1997_boeing_rohr_t300_hybrid_k_tt"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "ohlhorst1997_boeing_rohr_t300_hybrid_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "ohlhorst1997_boeing_rohr_t300_hybrid_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "ohlhorst1997_larc7a",
+      "model_temperature_range_K": [
+        296.15,
+        1937.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "ohlhorst1997_larc7a_k_tt"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "ohlhorst1997_larc7a_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "ohlhorst1997_larc7a_rho_ref"
+        }
+      }
+    },
+    {
+      "model_id": "ohlhorst1997_larc7c",
+      "model_temperature_range_K": [
+        296.15,
+        1891.15
+      ],
+      "properties": {
+        "k": {
+          "collection": "series",
+          "id": "ohlhorst1997_larc7c_k_tt"
+        },
+        "cp": {
+          "collection": "series",
+          "id": "ohlhorst1997_larc7c_cp"
+        },
+        "rho": {
+          "collection": "constants",
+          "id": "ohlhorst1997_larc7c_rho_ref"
+        }
+      }
+    }
+  ]
+}

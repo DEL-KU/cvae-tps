@@ -1,0 +1,3362 @@
+{
+  "source": "../../data/properties_thermal_nonablative.json",
+  "source_sha256": "5aafcbab67d5fcc445efb887ec49071f814a51f47210c048f41334fe5e951fd3",
+  "material_count": 58,
+  "family_counts": {
+    "F1": 19,
+    "F2": 18,
+    "F3": 13,
+    "F5": 4,
+    "F4": 4
+  },
+  "material_intervals_K": {
+    "Alumina, FFF printed and sintered": [
+      [
+        298.15,
+        623.15
+      ]
+    ],
+    "M4 high-speed steel": [
+      [
+        293.15,
+        1373.15
+      ]
+    ],
+    "42CrMo4 steel": [
+      [
+        298.15,
+        1776.15
+      ]
+    ],
+    "Alumina-silica-chromia rigidized insulation": [
+      [
+        115.99999999999997,
+        1933.0
+      ]
+    ],
+    "LI-1500 rigidized silica insulation": [
+      [
+        137.99999999999997,
+        1928.0
+      ]
+    ],
+    "Mullite fiber rigidized insulation": [
+      [
+        122.99999999999997,
+        1928.0
+      ]
+    ],
+    "Titanium A-110 AT": [
+      [
+        6.0,
+        300.0
+      ]
+    ],
+    "Aluminum 7039-T61": [
+      [
+        6.0,
+        280.0
+      ]
+    ],
+    "Inconel 718": [
+      [
+        7.0,
+        280.0
+      ]
+    ],
+    "Hastelloy X": [
+      [
+        7.0,
+        300.0
+      ]
+    ],
+    "Ti-6Al-4V": [
+      [
+        33.33333333333334,
+        1144.4444444444443
+      ],
+      [
+        1450.0,
+        1900.0
+      ]
+    ],
+    "Isotropic graphite IG210": [
+      [
+        296.15,
+        3258.15
+      ]
+    ],
+    "Tungsten 99.95%": [
+      [
+        296.15,
+        2675.15
+      ]
+    ],
+    "Molybdenum 99.9%": [
+      [
+        296.15,
+        2474.15
+      ]
+    ],
+    "Nb-1.05 wt% Zr": [
+      [
+        1500.0,
+        2700.0
+      ]
+    ],
+    "Hf-3.12 wt% Zr": [
+      [
+        1500.0,
+        2400.0
+      ]
+    ],
+    "20 wt% SiC\u2013silica fiber mat\u2013silica aerogel": [
+      [
+        298.15,
+        1023.15
+      ]
+    ],
+    "30 wt% ZrO2\u2013silica fiber mat\u2013silica aerogel": [
+      [
+        298.15,
+        923.15
+      ]
+    ],
+    "30 wt% ZrO2 + 20 wt% SiC\u2013silica fiber mat\u2013silica aerogel": [
+      [
+        298.15,
+        1023.15
+      ]
+    ],
+    "Silica fiber mat\u2013silica aerogel": [
+      [
+        298.15,
+        1023.15
+      ]
+    ],
+    "Silica fiber mat": [
+      [
+        298.15,
+        1033.15
+      ]
+    ],
+    "HDPE HE3493LS-H": [
+      [
+        275.15,
+        591.15
+      ]
+    ],
+    "Carbon-fabric/PES 50/50 wt.%": [
+      [
+        298.15,
+        473.15
+      ]
+    ],
+    "Carbon-fabric/PES 60/40 wt.%": [
+      [
+        298.15,
+        473.15
+      ]
+    ],
+    "Carbon-fabric/PES 70/30 wt.%": [
+      [
+        298.15,
+        473.15
+      ]
+    ],
+    "LI-900 reaction-cured glass (RCG) coating": [
+      [
+        294.44444444444446,
+        1366.666666666667
+      ]
+    ],
+    "RTV silicone adhesive": [
+      [
+        144.44444444444446,
+        555.5555555555555
+      ]
+    ],
+    "Q-felt batting, 6 lb/ft3 (TABI engineering model)": [
+      [
+        116.66666666666669,
+        1255.5555555555557
+      ]
+    ],
+    "LI-900 silica insulation": [
+      [
+        116.66666666666669,
+        1922.2222222222222
+      ]
+    ],
+    "Nomex felt (RTV-coated effective properties)": [
+      [
+        255.55555555555554,
+        1372.2222222222222
+      ]
+    ],
+    "AETB-8 rigid tile": [
+      [
+        255.55555555555554,
+        1783.3333333333335
+      ]
+    ],
+    "TUFI coating (NASA engineering model)": [
+      [
+        255.55555555555554,
+        1700.0
+      ]
+    ],
+    "AETB-12 rigid tile": [
+      [
+        255.55555555555554,
+        1783.3333333333335
+      ]
+    ],
+    "Inconel 617": [
+      [
+        298.8888888888889,
+        1366.666666666667
+      ]
+    ],
+    "Saffil insulation, 3.12 lb/ft3": [
+      [
+        255.55555555555554,
+        1922.2222222222222
+      ]
+    ],
+    "Cerrachrome insulation, 6 lb/ft3": [
+      [
+        255.55555555555554,
+        1588.8888888888891
+      ]
+    ],
+    "LI-2200 silica insulation": [
+      [
+        116.66666666666669,
+        1922.2222222222222
+      ]
+    ],
+    "Aluminum 2024-T8XX": [
+      [
+        22.22222222222223,
+        588.8888888888889
+      ]
+    ],
+    "Aluminum 2219-T8XX": [
+      [
+        22.22222222222223,
+        700.0
+      ]
+    ],
+    "Niobium": [
+      [
+        1500.0,
+        2700.0
+      ]
+    ],
+    "Tungsten": [
+      [
+        293.0,
+        293.0
+      ],
+      [
+        1900.0,
+        3600.0
+      ]
+    ],
+    "Tantalum": [
+      [
+        298.0,
+        298.0
+      ],
+      [
+        1900.0,
+        3200.0
+      ]
+    ],
+    "Synthetic cis-1,4-polyisoprene": [
+      [
+        2.2199999999999704,
+        204.83999999999997
+      ],
+      [
+        209.02999999999997,
+        355.24
+      ]
+    ],
+    "High molecular weight linear polyethylene 260-100 (AC8X)": [
+      [
+        6.1299999999999955,
+        370.79
+      ]
+    ],
+    "Linear polyethylene SRM 1475": [
+      [
+        2.2900000000000205,
+        357.0
+      ]
+    ],
+    "Branched polyethylene SRM 1476": [
+      [
+        2.170000000000016,
+        357.72
+      ]
+    ],
+    "Molybdenum Mo-1": [
+      [
+        298.0,
+        298.0
+      ],
+      [
+        1900.0,
+        2800.0
+      ]
+    ],
+    "Methyl-siloxane-derived SiOC": [
+      [
+        1.8617525999999884,
+        50.426638999999966
+      ],
+      [
+        323.15,
+        773.15
+      ]
+    ],
+    "Carbon-carbon T-300/3k, LaRC panel 7A (phenolic densified)": [
+      [
+        296.15,
+        1937.15
+      ]
+    ],
+    "Carbon-carbon T-300/3k, LaRC panel 7C (CVI densified)": [
+      [
+        296.15,
+        1954.15
+      ]
+    ],
+    "Carbon-carbon T-300/1k, Boeing/Rohr (hybrid densified, uncoated)": [
+      [
+        291.15,
+        1937.15
+      ]
+    ],
+    "GE RTV-560 silicone adhesive": [
+      [
+        83.14999999999998,
+        508.7055555555555
+      ]
+    ],
+    "Dow Corning 93-046 silicone adhesive": [
+      [
+        95.92777777777775,
+        513.7055555555555
+      ]
+    ],
+    "Kimya PEKK-A, MEX-printed quasi-amorphous": [
+      [
+        298.15,
+        453.15
+      ]
+    ],
+    "ULTEM 1000": [
+      [
+        298.15,
+        473.15
+      ],
+      [
+        548.15,
+        623.15
+      ]
+    ],
+    "ULTEM CRS 5001": [
+      [
+        298.15,
+        473.15
+      ],
+      [
+        548.15,
+        623.15
+      ]
+    ],
+    "ULTEM 9075": [
+      [
+        298.15,
+        473.15
+      ],
+      [
+        548.15,
+        623.15
+      ]
+    ],
+    "PEEK, NASA THERMIC plate (grade unspecified)": [
+      [
+        300.0,
+        525.0
+      ]
+    ]
+  },
+  "property_counts": {
+    "k": 44,
+    "cp_or_h": 42,
+    "rho": 44
+  },
+  "caption": "Temperature coverage of existing thermal-property evidence for all 58 named materials. Each thin line represents one material; shading gives the family union. Intervals span the recorded temperatures of individual series or published model domains, with gaps between records preserved. Coverage of any property is sufficient; these are neither complete-property nor service-temperature ranges. Constants without a specified temperature do not extend coverage.",
+  "exclusions": "Molar cp, cp/T^3 and specific volume are represented by their stored SI cp and density conversions, without duplicate plotting. The Ti64 equation duplicates stored observations and is omitted. Exposure/time series and surface emissivity are outside the thermal-coverage scope.",
+  "plotted_records": [
+    {
+      "id": "tosto2022_alumina_001",
+      "material": "Alumina, FFF printed and sintered",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "tosto2022_alumina",
+      "origin": "calculated",
+      "condition": "FFF alumina/polymer feedstock, debound; sintered 1550 C for 120 min in air; mean density 3.80 g/cm3",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_steels_001",
+      "material": "M4 high-speed steel",
+      "family": "F2",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "jardin2020_steels",
+      "origin": "evaluated",
+      "condition": "DED bulk material; laser power 1160 W, nozzle speed 462 mm/min, powder flow 86 mg/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_steels_002",
+      "material": "M4 high-speed steel",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "jardin2020_steels",
+      "origin": "evaluated",
+      "condition": "DED bulk material; laser power 1160 W, nozzle speed 462 mm/min, powder flow 86 mg/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_steels_003",
+      "material": "M4 high-speed steel",
+      "family": "F2",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "jardin2020_steels",
+      "origin": "evaluated",
+      "condition": "DED bulk material; laser power 1160 W, nozzle speed 462 mm/min, powder flow 86 mg/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_steels_004",
+      "material": "M4 high-speed steel",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "jardin2020_steels",
+      "origin": "calculated",
+      "condition": "DED bulk material; laser power 1160 W, nozzle speed 462 mm/min, powder flow 86 mg/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_steels_005",
+      "material": "42CrMo4 steel",
+      "family": "F2",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "jardin2020_steels",
+      "origin": "evaluated",
+      "condition": "substrate bar; pearlitic state; measurements heating/cooling at 3 C/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_steels_006",
+      "material": "42CrMo4 steel",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "jardin2020_steels",
+      "origin": "evaluated",
+      "condition": "substrate bar; pearlitic state; measurements heating/cooling at 3 C/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_steels_007",
+      "material": "42CrMo4 steel",
+      "family": "F2",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "jardin2020_steels",
+      "origin": "evaluated",
+      "condition": "substrate bar; pearlitic state; measurements heating/cooling at 3 C/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_steels_008",
+      "material": "42CrMo4 steel",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "jardin2020_steels",
+      "origin": "calculated",
+      "condition": "substrate bar; pearlitic state; measurements heating/cooling at 3 C/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_001",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received.Fillerchanged from Gum Rubber to fiberfrax at 250 K",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_002",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_003",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_004",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_005",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_006",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_007",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_008",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_009",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_010",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_011",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_012",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_013",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_014",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_015",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_016",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_017",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_018",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_019",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": "across lamina",
+      "effective_k": true
+    },
+    {
+      "id": "nasa1971_insulators_020",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "specific_enthalpy",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_021",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "specific_enthalpy",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "pulverized rigidized fibrous insulation in a calibrated thin graphite drop cup",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_022",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "specific_enthalpy",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_023",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "specific_enthalpy",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "pulverized rigidized fibrous insulation in a calibrated thin graphite drop cup",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_024",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "specific_enthalpy",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_025",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "specific_enthalpy",
+      "kind": "table",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "pulverized rigidized fibrous insulation in a calibrated thin graphite drop cup",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hust1971_aerospace_001",
+      "material": "Titanium A-110 AT",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "hust1971_aerospace",
+      "origin": "evaluated",
+      "condition": "annealed; HCP; mean grain diameter .015 mm",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hust1971_aerospace_002",
+      "material": "Aluminum 7039-T61",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "hust1971_aerospace",
+      "origin": "evaluated",
+      "condition": "T61; elongated grains",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hust1971_aerospace_003",
+      "material": "Inconel 718",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "hust1971_aerospace",
+      "origin": "evaluated",
+      "condition": "age hardened",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hust1971_aerospace_004",
+      "material": "Hastelloy X",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "hust1971_aerospace",
+      "origin": "evaluated",
+      "condition": "annealed",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1977_ti64_001",
+      "material": "Ti-6Al-4V",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1977_ti64",
+      "origin": "measured",
+      "condition": "tube specimens machined from hot-swaged rod; primary alpha and acicular alpha/retained beta before heating; beta phase above 1400 K",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hay2022_refractory_004",
+      "material": "Isotropic graphite IG210",
+      "family": "F5",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "hay2022_refractory",
+      "origin": "measured",
+      "condition": "3 mm thick specimens",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hay2022_refractory_005",
+      "material": "Tungsten 99.95%",
+      "family": "F2",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "hay2022_refractory",
+      "origin": "measured",
+      "condition": "3 mm thick specimens",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hay2022_refractory_006",
+      "material": "Molybdenum 99.9%",
+      "family": "F2",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "hay2022_refractory",
+      "origin": "measured",
+      "condition": "3 mm thick specimens",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1973_nb1zr_001",
+      "material": "Nb-1.05 wt% Zr",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1973_nb1zr",
+      "origin": "measured",
+      "condition": "Tube, 102 mm length, 6.3 mm outside diameter, 0.5 mm wall; annealed with 30 pulses to 2500 K before measurement",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1975_hf3zr_001",
+      "material": "Hf-3.12 wt% Zr",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1975_hf3zr",
+      "origin": "measured",
+      "condition": "Tube electro-eroded from rod; 99.97% stated purity excluding Zr alloy content; pretreated by 10 pulses to 1700 K; specimen 1 first heating",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1975_hf3zr_002",
+      "material": "Hf-3.12 wt% Zr",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1975_hf3zr",
+      "origin": "measured",
+      "condition": "Tube electro-eroded from rod; 99.97% stated purity excluding Zr alloy content; pretreated by 10 pulses to 1700 K; specimen 1 second heating",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1975_hf3zr_003",
+      "material": "Hf-3.12 wt% Zr",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1975_hf3zr",
+      "origin": "measured",
+      "condition": "Tube electro-eroded from rod; 99.97% stated purity excluding Zr alloy content; pretreated by 10 pulses to 1700 K; specimen 2",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "zhang2018_aerogel_001",
+      "material": "20 wt% SiC\u2013silica fiber mat\u2013silica aerogel",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "zhang2018_aerogel_002",
+      "material": "30 wt% ZrO2\u2013silica fiber mat\u2013silica aerogel",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "zhang2018_aerogel_003",
+      "material": "30 wt% ZrO2 + 20 wt% SiC\u2013silica fiber mat\u2013silica aerogel",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "zhang2018_aerogel_004",
+      "material": "Silica fiber mat\u2013silica aerogel",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "zhang2018_aerogel_005",
+      "material": "Silica fiber mat",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "herzog2025_hdpe_001",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "measured",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "torokhov2022_cfpes_001",
+      "material": "Carbon-fabric/PES 50/50 wt.%",
+      "family": "F4",
+      "property": "k",
+      "kind": "table",
+      "source_id": "torokhov2022_cfpes",
+      "origin": "measured",
+      "condition": "Unmodified 3K-1200-200 twill carbon fabric; Ultrason E2020 P SR Micro PES; solution impregnation, dried at 100 deg C for at least 4 h; molded at 350 deg C, 10 MPa for 30 min; air cooled",
+      "direction": "perpendicular to reinforcing layers",
+      "effective_k": false
+    },
+    {
+      "id": "torokhov2022_cfpes_002",
+      "material": "Carbon-fabric/PES 60/40 wt.%",
+      "family": "F4",
+      "property": "k",
+      "kind": "table",
+      "source_id": "torokhov2022_cfpes",
+      "origin": "measured",
+      "condition": "Unmodified 3K-1200-200 twill carbon fabric; Ultrason E2020 P SR Micro PES; solution impregnation, dried at 100 deg C for at least 4 h; molded at 350 deg C, 10 MPa for 30 min; air cooled",
+      "direction": "perpendicular to reinforcing layers",
+      "effective_k": false
+    },
+    {
+      "id": "torokhov2022_cfpes_003",
+      "material": "Carbon-fabric/PES 70/30 wt.%",
+      "family": "F4",
+      "property": "k",
+      "kind": "table",
+      "source_id": "torokhov2022_cfpes",
+      "origin": "measured",
+      "condition": "Unmodified 3K-1200-200 twill carbon fabric; Ultrason E2020 P SR Micro PES; solution impregnation, dried at 100 deg C for at least 4 h; molded at 350 deg C, 10 MPa for 30 min; air cooled",
+      "direction": "perpendicular to reinforcing layers",
+      "effective_k": false
+    },
+    {
+      "id": "torokhov2022_cfpes_004",
+      "material": "Carbon-fabric/PES 50/50 wt.%",
+      "family": "F4",
+      "property": "k",
+      "kind": "table",
+      "source_id": "torokhov2022_cfpes",
+      "origin": "measured",
+      "condition": "Unmodified 3K-1200-200 twill carbon fabric; Ultrason E2020 P SR Micro PES; solution impregnation, dried at 100 deg C for at least 4 h; molded at 350 deg C, 10 MPa for 30 min; air cooled",
+      "direction": "parallel to reinforcing layers",
+      "effective_k": false
+    },
+    {
+      "id": "torokhov2022_cfpes_005",
+      "material": "Carbon-fabric/PES 60/40 wt.%",
+      "family": "F4",
+      "property": "k",
+      "kind": "table",
+      "source_id": "torokhov2022_cfpes",
+      "origin": "measured",
+      "condition": "Unmodified 3K-1200-200 twill carbon fabric; Ultrason E2020 P SR Micro PES; solution impregnation, dried at 100 deg C for at least 4 h; molded at 350 deg C, 10 MPa for 30 min; air cooled",
+      "direction": "parallel to reinforcing layers",
+      "effective_k": false
+    },
+    {
+      "id": "torokhov2022_cfpes_006",
+      "material": "Carbon-fabric/PES 70/30 wt.%",
+      "family": "F4",
+      "property": "k",
+      "kind": "table",
+      "source_id": "torokhov2022_cfpes",
+      "origin": "measured",
+      "condition": "Unmodified 3K-1200-200 twill carbon fabric; Ultrason E2020 P SR Micro PES; solution impregnation, dried at 100 deg C for at least 4 h; molded at 350 deg C, 10 MPa for 30 min; air cooled",
+      "direction": "parallel to reinforcing layers",
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_rcg_001",
+      "material": "LI-900 reaction-cured glass (RCG) coating",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_rcg",
+      "origin": "evaluated",
+      "condition": "RCG coating on LI-900 reusable surface insulation; engineering properties used in the report's TPS thermal model",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_rcg_002",
+      "material": "LI-900 reaction-cured glass (RCG) coating",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_rcg",
+      "origin": "evaluated",
+      "condition": "RCG coating on LI-900 reusable surface insulation; engineering properties used in the report's TPS thermal model",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_rtv_k",
+      "material": "RTV silicone adhesive",
+      "family": "F3",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Generic RTV engineering model from NASA report; commercial formulation and cure state not specified. Not identified with GE RTV-560 or DC 93-046.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_rtv_cp",
+      "material": "RTV silicone adhesive",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Generic RTV engineering model from NASA report; commercial formulation and cure state not specified. Not identified with GE RTV-560 or DC 93-046.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_qfelt6_tabi_k",
+      "material": "Q-felt batting, 6 lb/ft3 (TABI engineering model)",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "6 lb/ft3 Q-felt batting properties used for TABI; not an effective property set for the complete fabric/coating/corrugated blanket assembly.",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "myers2000_qfelt6_tabi_cp",
+      "material": "Q-felt batting, 6 lb/ft3 (TABI engineering model)",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "6 lb/ft3 Q-felt batting properties used for TABI; not an effective property set for the complete fabric/coating/corrugated blanket assembly.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_li900_k",
+      "material": "LI-900 silica insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "9 lb/ft3 rigid silica tile engineering model; separate RCG coating, densified region and bonding layers are not included in these bulk properties.",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "myers2000_li900_cp",
+      "material": "LI-900 silica insulation",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "9 lb/ft3 rigid silica tile engineering model; separate RCG coating, densified region and bonding layers are not included in these bulk properties.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_nomex_rtv_k",
+      "material": "Nomex felt (RTV-coated effective properties)",
+      "family": "F4",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Effective RTV-coated Nomex felt model; not neat Nomex and not uncoated SIP density from the weight tables.",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "myers2000_aetb8_k",
+      "material": "AETB-8 rigid tile",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "8 lb/ft3 alumina-enhanced thermal barrier tile engineering model; TUFI coating is separate.",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "myers2000_aetb8_cp",
+      "material": "AETB-8 rigid tile",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "8 lb/ft3 alumina-enhanced thermal barrier tile engineering model; TUFI coating is separate.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_tufi_k",
+      "material": "TUFI coating (NASA engineering model)",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "50 lb/ft3 effective TUFI coating engineering layer for AETB; not a homogeneous bulk ceramic grade.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_tufi_cp",
+      "material": "TUFI coating (NASA engineering model)",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "50 lb/ft3 effective TUFI coating engineering layer for AETB; not a homogeneous bulk ceramic grade.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_aetb12_k",
+      "material": "AETB-12 rigid tile",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "12 lb/ft3 alumina-enhanced thermal barrier tile engineering model; TUFI coating is separate.",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "myers2000_aetb12_cp",
+      "material": "AETB-12 rigid tile",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "12 lb/ft3 alumina-enhanced thermal barrier tile engineering model; TUFI coating is separate.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_ti64_k",
+      "material": "Ti-6Al-4V",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "NASA engineering table for Titanium 6-4; heat treatment not specified. Kept separate from high-temperature beta-phase calorimetry.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_ti64_cp",
+      "material": "Ti-6Al-4V",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "NASA engineering table for Titanium 6-4; heat treatment not specified. Kept separate from high-temperature beta-phase calorimetry.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_in617_k",
+      "material": "Inconel 617",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Bulk Inconel 617 engineering table; not the honeycomb conductivity table. Processing condition not specified.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_in617_cp",
+      "material": "Inconel 617",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Bulk Inconel 617 engineering table; not the honeycomb conductivity table. Processing condition not specified.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_saffil_k",
+      "material": "Saffil insulation, 3.12 lb/ft3",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Advanced Saffil insulation engineering model used in second-generation superalloy honeycomb TPS.",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "myers2000_saffil_cp",
+      "material": "Saffil insulation, 3.12 lb/ft3",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Advanced Saffil insulation engineering model used in second-generation superalloy honeycomb TPS.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_cerrachrome_k",
+      "material": "Cerrachrome insulation, 6 lb/ft3",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "6 lb/ft3 Cerrachrome insulation engineering model used in metallic TPS; no substitution for the 1971 rigidized alumina-silica-chromia specimen data.",
+      "direction": null,
+      "effective_k": true
+    },
+    {
+      "id": "myers2000_cerrachrome_cp",
+      "material": "Cerrachrome insulation, 6 lb/ft3",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "6 lb/ft3 Cerrachrome insulation engineering model used in metallic TPS; no substitution for the 1971 rigidized alumina-silica-chromia specimen data.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "williams1992_li2200_k",
+      "material": "LI-2200 silica insulation",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "williams1992_tps",
+      "origin": "evaluated",
+      "condition": "22 lb/ft3 silica LI-2200 engineering compilation; through-thickness conductivity at 1 atm. Not the separate Rockwell-test variant containing a trace of SiC.",
+      "direction": "through-thickness",
+      "effective_k": true
+    },
+    {
+      "id": "williams1992_li2200_cp",
+      "material": "LI-2200 silica insulation",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "williams1992_tps",
+      "origin": "evaluated",
+      "condition": "22 lb/ft3 silica LI-2200 engineering compilation; through-thickness conductivity at 1 atm. Not the separate Rockwell-test variant containing a trace of SiC.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "williams1992_al2024_k",
+      "material": "Aluminum 2024-T8XX",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "williams1992_tps",
+      "origin": "evaluated",
+      "condition": "Source designation 2024-T8XX; exact T8 temper suffix unspecified. Engineering reference data, not Aluminum 7039-T61.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "williams1992_al2024_cp",
+      "material": "Aluminum 2024-T8XX",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "williams1992_tps",
+      "origin": "evaluated",
+      "condition": "Source designation 2024-T8XX; exact T8 temper suffix unspecified. Engineering reference data, not Aluminum 7039-T61.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "williams1992_al2219_k",
+      "material": "Aluminum 2219-T8XX",
+      "family": "F2",
+      "property": "k",
+      "kind": "table",
+      "source_id": "williams1992_tps",
+      "origin": "evaluated",
+      "condition": "Source designation 2219-T8XX; exact T8 temper suffix unspecified. Engineering reference data.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "williams1992_al2219_cp",
+      "material": "Aluminum 2219-T8XX",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "williams1992_tps",
+      "origin": "evaluated",
+      "condition": "Source designation 2219-T8XX; exact T8 temper suffix unspecified. Engineering reference data.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1971_niobium_001_cp_mass",
+      "material": "Niobium",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1971_niobium",
+      "origin": "calculated",
+      "condition": "tubular specimens; repeated high-temperature pulses",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1971_tungsten_001_cp_mass",
+      "material": "Tungsten",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1971_tungsten",
+      "origin": "calculated",
+      "condition": "polished tube electro-eroded from rod; grain growth during experiments",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1971_tantalum_001_cp_mass",
+      "material": "Tantalum",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1971_tantalum",
+      "origin": "calculated",
+      "condition": "Ta-1; preheated approximately 30 pulses at 2200\u20133000 K before first series",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1971_tantalum_002_cp_mass",
+      "material": "Tantalum",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1971_tantalum",
+      "origin": "calculated",
+      "condition": "Ta-1; additionally pulse heated 15 times to 3000 K after first series",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1971_tantalum_003_cp_mass",
+      "material": "Tantalum",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1971_tantalum",
+      "origin": "calculated",
+      "condition": "Ta-2; as received, no prior heating pulses",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1971_tantalum_004_cp_mass",
+      "material": "Tantalum",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1971_tantalum",
+      "origin": "calculated",
+      "condition": "additional tubular specimens Ta-3 and Ta-4 for highest temperature interval; prior pulse history not specified",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1971_polyisoprene_001_cp_mass",
+      "material": "Synthetic cis-1,4-polyisoprene",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1971_polyisoprene",
+      "origin": "calculated",
+      "condition": "Purified at 80 \u00b0C in high vacuum for 24 days; cooled at ~1 K/h through glass transition then held at 195 K for two days",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1971_polyisoprene_002_cp_mass",
+      "material": "Synthetic cis-1,4-polyisoprene",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1971_polyisoprene",
+      "origin": "calculated",
+      "condition": "Purified at 80 \u00b0C in high vacuum for 24 days; cooled at ~5 K/min through glass transition",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1971_polyisoprene_003_cp_mass",
+      "material": "Synthetic cis-1,4-polyisoprene",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1971_polyisoprene",
+      "origin": "calculated",
+      "condition": "Purified at 80 \u00b0C in high vacuum for 24 days; liquid after the numbered thermal histories",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1976_hmwpe_001_cp_mass",
+      "material": "High molecular weight linear polyethylene 260-100 (AC8X)",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1976_hmwpe",
+      "origin": "calculated",
+      "condition": "Quenched; powder pressed into pellets at room temperature; Ziegler-type vapor-phase polymerized",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1976_hmwpe_002_cp_mass",
+      "material": "High molecular weight linear polyethylene 260-100 (AC8X)",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1976_hmwpe",
+      "origin": "calculated",
+      "condition": "Slow-Cooled from 295 K; powder pressed into pellets at room temperature; Ziegler-type vapor-phase polymerized",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1976_hmwpe_003_cp_mass",
+      "material": "High molecular weight linear polyethylene 260-100 (AC8X)",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1976_hmwpe",
+      "origin": "calculated",
+      "condition": "Quenched and then annealed at 225 K, and 143 K; powder pressed into pellets at room temperature; Ziegler-type vapor-phase polymerized",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1976_hmwpe_004_cp_mass",
+      "material": "High molecular weight linear polyethylene 260-100 (AC8X)",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1976_hmwpe",
+      "origin": "calculated",
+      "condition": "Annealed at 370 K; powder pressed into pellets at room temperature; Ziegler-type vapor-phase polymerized",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1976_hmwpe_005_cp_mass",
+      "material": "High molecular weight linear polyethylene 260-100 (AC8X)",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1976_hmwpe",
+      "origin": "calculated",
+      "condition": "Slow-Cooled from 370 K; powder pressed into pellets at room temperature; Ziegler-type vapor-phase polymerized",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1973_pe_001_cp_mass",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1973_pe",
+      "origin": "calculated",
+      "condition": "As received; untreated ellipsoidal pellets",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1973_pe_002_cp_mass",
+      "material": "Branched polyethylene SRM 1476",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1973_pe",
+      "origin": "calculated",
+      "condition": "As received; cylindrical pellets",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1973_pe_003_cp_mass",
+      "material": "Branched polyethylene SRM 1476",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1973_pe",
+      "origin": "calculated",
+      "condition": "Stabilized at 360 K for five days; then quenched below 100 K at about 5 K/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1973_pe_004_cp_mass",
+      "material": "Branched polyethylene SRM 1476",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1973_pe",
+      "origin": "calculated",
+      "condition": "Previously stabilized and quenched; annealed at 230 K for four days",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1973_pe_005_cp_mass",
+      "material": "Branched polyethylene SRM 1476",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1973_pe",
+      "origin": "calculated",
+      "condition": "Slowly cooled from 360 to 200 K at 1 K/h",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1974_pe_001_cp_mass",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1974_pe",
+      "origin": "calculated",
+      "condition": "Slow melt-crystallized: 170 \u00b0C 1 h, 150 to 90 \u00b0C at 0.75 K/h; density 0.981 g/cm3 at 23 \u00b0C; annealed / slowly cooled",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1974_pe_002_cp_mass",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1974_pe",
+      "origin": "calculated",
+      "condition": "Slow melt-crystallized: 170 \u00b0C 1 h, 150 to 90 \u00b0C at 0.75 K/h; density 0.981 g/cm3 at 23 \u00b0C; quenched",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1974_pe_003_cp_mass",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1974_pe",
+      "origin": "calculated",
+      "condition": "Slow melt-crystallized: 170 \u00b0C 1 h, 150 to 90 \u00b0C at 0.75 K/h; density 0.981 g/cm3 at 23 \u00b0C; initial measurement before cryostat refrigerant",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1974_pe_004_cp_mass",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1974_pe",
+      "origin": "calculated",
+      "condition": "Pressure crystallized near 5000 atm at 210 \u00b0C; density 0.993 g/cm3 at 23 \u00b0C; quenched",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1974_pe_005_cp_mass",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1974_pe",
+      "origin": "calculated",
+      "condition": "Pressure crystallized near 5000 atm at 210 \u00b0C; density 0.993 g/cm3 at 23 \u00b0C; annealed / slowly cooled",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1974_pe_006_cp_mass",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1974_pe",
+      "origin": "calculated",
+      "condition": "Pressure crystallized near 5000 atm at 210 \u00b0C; density 0.993 g/cm3 at 23 \u00b0C; thermal history ambiguous (Series VII)",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1974_pe_007_cp_mass",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "chang1974_pe",
+      "origin": "calculated",
+      "condition": "Pressure crystallized near 5000 atm at 210 \u00b0C; density 0.993 g/cm3 at 23 \u00b0C; initial measurement before cryostat refrigerant",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1970_molybdenum_001_cp_mass",
+      "material": "Molybdenum Mo-1",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1970_molybdenum",
+      "origin": "calculated",
+      "condition": "First pulse-heating series; polished tubular Mo-1 specimen; fast pulses",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1970_molybdenum_002_cp_mass",
+      "material": "Molybdenum Mo-1",
+      "family": "F2",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "cezairliyan1970_molybdenum",
+      "origin": "calculated",
+      "condition": "Second pulse-heating series on same Mo-1 specimen; slow pulses",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_001_cp_mass",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "szewczyk2025_sioc_data",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 700 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_002_cp_mass",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "szewczyk2025_sioc_data",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 900 \u00b0C for 1 h in CO2; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_003_cp_mass",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "szewczyk2025_sioc_data",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 1250 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_004_cp_mass",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "szewczyk2025_sioc_data",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 800 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_005_cp_mass",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "szewczyk2025_sioc_data",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 800 \u00b0C for 1 h in CO2; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_006_cp_mass",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "szewczyk2025_sioc_data",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 1250 \u00b0C for 1 h in CO2; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_007_cp_mass",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "szewczyk2025_sioc_data",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 900 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "herzog2025_hdpe_002_rho",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "calculated",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied; molten state, at the explicitly stored pressure",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "herzog2025_hdpe_003_rho",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "calculated",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied; molten state, at the explicitly stored pressure",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "herzog2025_hdpe_004_rho",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "calculated",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied; molten state, at the explicitly stored pressure",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "herzog2025_hdpe_005_rho",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "calculated",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied; molten state, at the explicitly stored pressure",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "herzog2025_hdpe_006_rho",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "calculated",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied; molten state, at the explicitly stored pressure",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "herzog2025_hdpe_007_rho",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "calculated",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied; molten state, at the explicitly stored pressure",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "herzog2025_hdpe_008_rho",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "calculated",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied; molten state, at the explicitly stored pressure",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "herzog2025_hdpe_009_rho",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "calculated",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied; molten state, at the explicitly stored pressure",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "herzog2025_hdpe_010_rho",
+      "material": "HDPE HE3493LS-H",
+      "family": "F3",
+      "property": "rho",
+      "kind": "table",
+      "source_id": "herzog2025_hdpe",
+      "origin": "calculated",
+      "condition": "Pipe-grade HDPE; specific prior processing and thermal history not supplied; molten state, at the explicitly stored pressure",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "biesuz2025_Ar_700_k",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "biesuz2025_sioc",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 700 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "biesuz2025_Ar_800_k",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "biesuz2025_sioc",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 800 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "biesuz2025_Ar_900_k",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "biesuz2025_sioc",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 900 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "biesuz2025_Ar_1250_k",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "biesuz2025_sioc",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 1250 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "biesuz2025_CO2_800_k",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "biesuz2025_sioc",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 800 \u00b0C for 1 h in CO2; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "biesuz2025_CO2_900_k",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "biesuz2025_sioc",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 900 \u00b0C for 1 h in CO2; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "biesuz2025_CO2_1250_k",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "k",
+      "kind": "table",
+      "source_id": "biesuz2025_sioc",
+      "origin": "calculated",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 1250 \u00b0C for 1 h in CO2; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7a_thermal_diffusivity_tt",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7A (phenolic densified)",
+      "family": "F5",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "measured",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; phenolic-derived carbon densification; fiber heat treatment 2273 K; maximum fabrication temperature 1173 K; final conditioning 2273 K.",
+      "direction": "through_thickness",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7a_k_tt",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7A (phenolic densified)",
+      "family": "F5",
+      "property": "k",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "calculated",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; phenolic-derived carbon densification; fiber heat treatment 2273 K; maximum fabrication temperature 1173 K; final conditioning 2273 K.",
+      "direction": "through_thickness",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7a_cp",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7A (phenolic densified)",
+      "family": "F5",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "calculated",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; phenolic-derived carbon densification; fiber heat treatment 2273 K; maximum fabrication temperature 1173 K; final conditioning 2273 K.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7a_thermal_diffusivity_ip",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7A (phenolic densified)",
+      "family": "F5",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "measured",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; phenolic-derived carbon densification; fiber heat treatment 2273 K; maximum fabrication temperature 1173 K; final conditioning 2273 K.",
+      "direction": "in_plane",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7a_k_ip",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7A (phenolic densified)",
+      "family": "F5",
+      "property": "k",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "calculated",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; phenolic-derived carbon densification; fiber heat treatment 2273 K; maximum fabrication temperature 1173 K; final conditioning 2273 K.",
+      "direction": "in_plane",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7c_thermal_diffusivity_tt",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7C (CVI densified)",
+      "family": "F5",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "measured",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; chemical vapor infiltration densification; fiber heat treatment 2273 K; maximum fabrication temperature 1923 K; final conditioning 2273 K.",
+      "direction": "through_thickness",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7c_k_tt",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7C (CVI densified)",
+      "family": "F5",
+      "property": "k",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "calculated",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; chemical vapor infiltration densification; fiber heat treatment 2273 K; maximum fabrication temperature 1923 K; final conditioning 2273 K.",
+      "direction": "through_thickness",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7c_cp",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7C (CVI densified)",
+      "family": "F5",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "calculated",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; chemical vapor infiltration densification; fiber heat treatment 2273 K; maximum fabrication temperature 1923 K; final conditioning 2273 K.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7c_thermal_diffusivity_ip",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7C (CVI densified)",
+      "family": "F5",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "measured",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; chemical vapor infiltration densification; fiber heat treatment 2273 K; maximum fabrication temperature 1923 K; final conditioning 2273 K.",
+      "direction": "in_plane",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7c_k_ip",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7C (CVI densified)",
+      "family": "F5",
+      "property": "k",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "calculated",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; chemical vapor infiltration densification; fiber heat treatment 2273 K; maximum fabrication temperature 1923 K; final conditioning 2273 K.",
+      "direction": "in_plane",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_boeing_rohr_t300_hybrid_thermal_diffusivity_tt",
+      "material": "Carbon-carbon T-300/1k, Boeing/Rohr (hybrid densified, uncoated)",
+      "family": "F5",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "measured",
+      "condition": "Uncoated carbon-carbon; Amoco T-300/1k fiber/tow; 8-harness satin weave, 35 x 35 tows/in.; 0/90 degree layup; hybrid CVI and low-pressure pitch impregnation and carbonization densification; inhibitor loading 0.2 fabric areal weight; fiber heat treatment 2423 K; maximum fabrication temperature 1923 K; no subsequent conditioning. Not the coated specimens 12 or 13.",
+      "direction": "through_thickness",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_boeing_rohr_t300_hybrid_k_tt",
+      "material": "Carbon-carbon T-300/1k, Boeing/Rohr (hybrid densified, uncoated)",
+      "family": "F5",
+      "property": "k",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "calculated",
+      "condition": "Uncoated carbon-carbon; Amoco T-300/1k fiber/tow; 8-harness satin weave, 35 x 35 tows/in.; 0/90 degree layup; hybrid CVI and low-pressure pitch impregnation and carbonization densification; inhibitor loading 0.2 fabric areal weight; fiber heat treatment 2423 K; maximum fabrication temperature 1923 K; no subsequent conditioning. Not the coated specimens 12 or 13.",
+      "direction": "through_thickness",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_boeing_rohr_t300_hybrid_cp",
+      "material": "Carbon-carbon T-300/1k, Boeing/Rohr (hybrid densified, uncoated)",
+      "family": "F5",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "calculated",
+      "condition": "Uncoated carbon-carbon; Amoco T-300/1k fiber/tow; 8-harness satin weave, 35 x 35 tows/in.; 0/90 degree layup; hybrid CVI and low-pressure pitch impregnation and carbonization densification; inhibitor loading 0.2 fabric areal weight; fiber heat treatment 2423 K; maximum fabrication temperature 1923 K; no subsequent conditioning. Not the coated specimens 12 or 13.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_boeing_rohr_t300_hybrid_thermal_diffusivity_ip",
+      "material": "Carbon-carbon T-300/1k, Boeing/Rohr (hybrid densified, uncoated)",
+      "family": "F5",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "measured",
+      "condition": "Uncoated carbon-carbon; Amoco T-300/1k fiber/tow; 8-harness satin weave, 35 x 35 tows/in.; 0/90 degree layup; hybrid CVI and low-pressure pitch impregnation and carbonization densification; inhibitor loading 0.2 fabric areal weight; fiber heat treatment 2423 K; maximum fabrication temperature 1923 K; no subsequent conditioning. Not the coated specimens 12 or 13.",
+      "direction": "in_plane",
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_boeing_rohr_t300_hybrid_k_ip",
+      "material": "Carbon-carbon T-300/1k, Boeing/Rohr (hybrid densified, uncoated)",
+      "family": "F5",
+      "property": "k",
+      "kind": "table",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "calculated",
+      "condition": "Uncoated carbon-carbon; Amoco T-300/1k fiber/tow; 8-harness satin weave, 35 x 35 tows/in.; 0/90 degree layup; hybrid CVI and low-pressure pitch impregnation and carbonization densification; inhibitor loading 0.2 fabric areal weight; fiber heat treatment 2423 K; maximum fabrication temperature 1923 K; no subsequent conditioning. Not the coated specimens 12 or 13.",
+      "direction": "in_plane",
+      "effective_k": false
+    },
+    {
+      "id": "owen1972_rtv560_k_effective",
+      "material": "GE RTV-560 silicone adhesive",
+      "family": "F3",
+      "property": "k",
+      "kind": "table",
+      "source_id": "owen1972_rsi_adhesives",
+      "origin": "measured",
+      "condition": "GE RTV-560, unmodified adhesive formulation; base:catalyst mass ratio 100:0.5; 7-day cure, with mixing and curing at 77 +/- 2 F and 50 +/- 5% relative humidity. Standard processing includes centrifugation. The thermal-test tables do not distinguish the separately measured standard and vacuum-deaerated density states; do not choose one implicitly. Exact thermal specimen lot is not assigned.",
+      "direction": "through_thickness",
+      "effective_k": true
+    },
+    {
+      "id": "owen1972_rtv560_cp_retained",
+      "material": "GE RTV-560 silicone adhesive",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "owen1972_rsi_adhesives",
+      "origin": "measured",
+      "condition": "GE RTV-560, unmodified adhesive formulation; base:catalyst mass ratio 100:0.5; 7-day cure, with mixing and curing at 77 +/- 2 F and 50 +/- 5% relative humidity. Standard processing includes centrifugation. The thermal-test tables do not distinguish the separately measured standard and vacuum-deaerated density states; do not choose one implicitly. Exact thermal specimen lot is not assigned.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "owen1972_dc93046_k_effective",
+      "material": "Dow Corning 93-046 silicone adhesive",
+      "family": "F3",
+      "property": "k",
+      "kind": "table",
+      "source_id": "owen1972_rsi_adhesives",
+      "origin": "measured",
+      "condition": "Dow Corning 93-046, unmodified adhesive formulation; base:catalyst mass ratio 10:1; 7-day cure, with mixing and curing at 77 +/- 2 F and 50 +/- 5% relative humidity; report describes vacuum degassing and centrifugation. Individual thermal and density measurements are from separate test specimens, not a single specimen.",
+      "direction": "through_thickness",
+      "effective_k": true
+    },
+    {
+      "id": "owen1972_dc93046_cp_low_temperature",
+      "material": "Dow Corning 93-046 silicone adhesive",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "owen1972_rsi_adhesives",
+      "origin": "measured",
+      "condition": "Dow Corning 93-046, unmodified adhesive formulation; base:catalyst mass ratio 10:1; 7-day cure, with mixing and curing at 77 +/- 2 F and 50 +/- 5% relative humidity; report describes vacuum degassing and centrifugation. Individual thermal and density measurements are from separate test specimens, not a single specimen.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "owen1972_dc93046_cp_above_transition",
+      "material": "Dow Corning 93-046 silicone adhesive",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "owen1972_rsi_adhesives",
+      "origin": "measured",
+      "condition": "Dow Corning 93-046, unmodified adhesive formulation; base:catalyst mass ratio 10:1; 7-day cure, with mixing and curing at 77 +/- 2 F and 50 +/- 5% relative humidity; report describes vacuum degassing and centrifugation. Individual thermal and density measurements are from separate test specimens, not a single specimen.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hanemann2025_pekk_a_cp",
+      "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "hanemann2025_pekk",
+      "origin": "measured",
+      "condition": "Kimya PEKK-A based on Kepstan R 6000; quasi-amorphous printed state studied by Hanemann et al.; APIUM P220, 375 C nozzle, 0.4 mm nozzle diameter, 100% infill and 0.1 mm layers. Thermal specimens are disks of diameter 12.7 mm and height 0.8 mm. Do not merge with annealed/crystallized specimens or another PEKK grade; mapping of disk thickness to build axes is not explicitly reported.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hanemann2025_pekk_a_thermal_diffusivity",
+      "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+      "family": "F3",
+      "property": "thermal_diffusivity",
+      "kind": "table",
+      "source_id": "hanemann2025_pekk",
+      "origin": "measured",
+      "condition": "Kimya PEKK-A based on Kepstan R 6000; quasi-amorphous printed state studied by Hanemann et al.; APIUM P220, 375 C nozzle, 0.4 mm nozzle diameter, 100% infill and 0.1 mm layers. Thermal specimens are disks of diameter 12.7 mm and height 0.8 mm. Do not merge with annealed/crystallized specimens or another PEKK grade; mapping of disk thickness to build axes is not explicitly reported.",
+      "direction": "through_specimen_thickness",
+      "effective_k": false
+    },
+    {
+      "id": "hanemann2025_pekk_a_k",
+      "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+      "family": "F3",
+      "property": "k",
+      "kind": "table",
+      "source_id": "hanemann2025_pekk",
+      "origin": "calculated",
+      "condition": "Kimya PEKK-A based on Kepstan R 6000; quasi-amorphous printed state studied by Hanemann et al.; APIUM P220, 375 C nozzle, 0.4 mm nozzle diameter, 100% infill and 0.1 mm layers. Thermal specimens are disks of diameter 12.7 mm and height 0.8 mm. Do not merge with annealed/crystallized specimens or another PEKK grade; mapping of disk thickness to build axes is not explicitly reported.",
+      "direction": "through_specimen_thickness",
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_1000_k",
+      "material": "ULTEM 1000",
+      "family": "F3",
+      "property": "k",
+      "kind": "table",
+      "source_id": "stegelmann2018_pei",
+      "origin": "measured",
+      "condition": "Unmodified PEI; SABIC grade investigated by Stegelmann et al. All specimens dried at 140 C for at least 9 h. Conductivity measured on 100 x 100 x 4 mm plates, equilibrated for 1 h at each test temperature; DSC measured separately on granulate. No transfer to another grade or printed porosity state.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_crs_5001_k",
+      "material": "ULTEM CRS 5001",
+      "family": "F3",
+      "property": "k",
+      "kind": "table",
+      "source_id": "stegelmann2018_pei",
+      "origin": "measured",
+      "condition": "Chemically modified PEI copolymer; SABIC grade investigated by Stegelmann et al. All specimens dried at 140 C for at least 9 h. Conductivity measured on 100 x 100 x 4 mm plates, equilibrated for 1 h at each test temperature; DSC measured separately on granulate. No transfer to another grade or printed porosity state.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_9075_k",
+      "material": "ULTEM 9075",
+      "family": "F3",
+      "property": "k",
+      "kind": "table",
+      "source_id": "stegelmann2018_pei",
+      "origin": "measured",
+      "condition": "PEI/polycarbonate blend; SABIC grade investigated by Stegelmann et al. All specimens dried at 140 C for at least 9 h. Conductivity measured on 100 x 100 x 4 mm plates, equilibrated for 1 h at each test temperature; DSC measured separately on granulate. No transfer to another grade or printed porosity state.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_1000_cp_below_transition",
+      "material": "ULTEM 1000",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "stegelmann2018_pei",
+      "origin": "measured",
+      "condition": "Unmodified PEI; SABIC grade investigated by Stegelmann et al. All specimens dried at 140 C for at least 9 h. Conductivity measured on 100 x 100 x 4 mm plates, equilibrated for 1 h at each test temperature; DSC measured separately on granulate. No transfer to another grade or printed porosity state.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_1000_cp_above_transition",
+      "material": "ULTEM 1000",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "stegelmann2018_pei",
+      "origin": "measured",
+      "condition": "Unmodified PEI; SABIC grade investigated by Stegelmann et al. All specimens dried at 140 C for at least 9 h. Conductivity measured on 100 x 100 x 4 mm plates, equilibrated for 1 h at each test temperature; DSC measured separately on granulate. No transfer to another grade or printed porosity state.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_crs_5001_cp_below_transition",
+      "material": "ULTEM CRS 5001",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "stegelmann2018_pei",
+      "origin": "measured",
+      "condition": "Chemically modified PEI copolymer; SABIC grade investigated by Stegelmann et al. All specimens dried at 140 C for at least 9 h. Conductivity measured on 100 x 100 x 4 mm plates, equilibrated for 1 h at each test temperature; DSC measured separately on granulate. No transfer to another grade or printed porosity state.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_crs_5001_cp_above_transition",
+      "material": "ULTEM CRS 5001",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "stegelmann2018_pei",
+      "origin": "measured",
+      "condition": "Chemically modified PEI copolymer; SABIC grade investigated by Stegelmann et al. All specimens dried at 140 C for at least 9 h. Conductivity measured on 100 x 100 x 4 mm plates, equilibrated for 1 h at each test temperature; DSC measured separately on granulate. No transfer to another grade or printed porosity state.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_9075_cp_below_transition",
+      "material": "ULTEM 9075",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "stegelmann2018_pei",
+      "origin": "measured",
+      "condition": "PEI/polycarbonate blend; SABIC grade investigated by Stegelmann et al. All specimens dried at 140 C for at least 9 h. Conductivity measured on 100 x 100 x 4 mm plates, equilibrated for 1 h at each test temperature; DSC measured separately on granulate. No transfer to another grade or printed porosity state.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_9075_cp_above_transition",
+      "material": "ULTEM 9075",
+      "family": "F3",
+      "property": "cp",
+      "kind": "table",
+      "source_id": "stegelmann2018_pei",
+      "origin": "measured",
+      "condition": "PEI/polycarbonate blend; SABIC grade investigated by Stegelmann et al. All specimens dried at 140 C for at least 9 h. Conductivity measured on 100 x 100 x 4 mm plates, equilibrated for 1 h at each test temperature; DSC measured separately on granulate. No transfer to another grade or printed porosity state.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "kurz2021_peek_plate_k",
+      "material": "PEEK, NASA THERMIC plate (grade unspecified)",
+      "family": "F3",
+      "property": "k",
+      "kind": "equation",
+      "source_id": "kurz2021_peek",
+      "origin": "inverse_estimated",
+      "condition": "PEEK plate used in NASA THERMIC testing; commercial grade, crystallinity and detailed processing history not specified. This identity is restricted to the tested plate/model and is not generic to every PEEK grade.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "kurz2021_peek_plate_cp",
+      "material": "PEEK, NASA THERMIC plate (grade unspecified)",
+      "family": "F3",
+      "property": "cp",
+      "kind": "equation",
+      "source_id": "kurz2021_peek",
+      "origin": "fitted",
+      "condition": "PEEK plate used in NASA THERMIC testing; commercial grade, crystallinity and detailed processing history not specified. This identity is restricted to the tested plate/model and is not generic to every PEEK grade.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_rtv_rho_ref",
+      "material": "RTV silicone adhesive",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Generic RTV engineering model from NASA report; commercial formulation and cure state not specified. Not identified with GE RTV-560 or DC 93-046.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_qfelt6_tabi_rho_ref",
+      "material": "Q-felt batting, 6 lb/ft3 (TABI engineering model)",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "6 lb/ft3 Q-felt batting properties used for TABI; not an effective property set for the complete fabric/coating/corrugated blanket assembly.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_li900_rho_ref",
+      "material": "LI-900 silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "9 lb/ft3 rigid silica tile engineering model; separate RCG coating, densified region and bonding layers are not included in these bulk properties.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_nomex_rtv_rho_ref",
+      "material": "Nomex felt (RTV-coated effective properties)",
+      "family": "F4",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Effective RTV-coated Nomex felt model; not neat Nomex and not uncoated SIP density from the weight tables.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_nomex_rtv_cp_constant",
+      "material": "Nomex felt (RTV-coated effective properties)",
+      "family": "F4",
+      "property": "cp",
+      "kind": "constant_model",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Effective RTV-coated Nomex felt model; not neat Nomex and not uncoated SIP density from the weight tables.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_rcg_rho_ref",
+      "material": "LI-900 reaction-cured glass (RCG) coating",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Separate RCG coating engineering model used on LI-900; bulk tile properties are not included.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_aetb8_rho_ref",
+      "material": "AETB-8 rigid tile",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "8 lb/ft3 alumina-enhanced thermal barrier tile engineering model; TUFI coating is separate.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_tufi_rho_ref",
+      "material": "TUFI coating (NASA engineering model)",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "50 lb/ft3 effective TUFI coating engineering layer for AETB; not a homogeneous bulk ceramic grade.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_aetb12_rho_ref",
+      "material": "AETB-12 rigid tile",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "12 lb/ft3 alumina-enhanced thermal barrier tile engineering model; TUFI coating is separate.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_ti64_rho_ref",
+      "material": "Ti-6Al-4V",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "NASA engineering table for Titanium 6-4; heat treatment not specified. Kept separate from high-temperature beta-phase calorimetry.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_in617_rho_ref",
+      "material": "Inconel 617",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Bulk Inconel 617 engineering table; not the honeycomb conductivity table. Processing condition not specified.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_saffil_rho_ref",
+      "material": "Saffil insulation, 3.12 lb/ft3",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "Advanced Saffil insulation engineering model used in second-generation superalloy honeycomb TPS.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "myers2000_cerrachrome_rho_ref",
+      "material": "Cerrachrome insulation, 6 lb/ft3",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "myers2000_tps",
+      "origin": "evaluated",
+      "condition": "6 lb/ft3 Cerrachrome insulation engineering model used in metallic TPS; no substitution for the 1971 rigidized alumina-silica-chromia specimen data.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "williams1992_li2200_rho_ref",
+      "material": "LI-2200 silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "williams1992_tps",
+      "origin": "evaluated",
+      "condition": "22 lb/ft3 silica LI-2200 engineering compilation; through-thickness conductivity at 1 atm. Not the separate Rockwell-test variant containing a trace of SiC.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "williams1992_al2024_rho_ref",
+      "material": "Aluminum 2024-T8XX",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "williams1992_tps",
+      "origin": "evaluated",
+      "condition": "Source designation 2024-T8XX; exact T8 temper suffix unspecified. Engineering reference data, not Aluminum 7039-T61.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "williams1992_al2219_rho_ref",
+      "material": "Aluminum 2219-T8XX",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "williams1992_tps",
+      "origin": "evaluated",
+      "condition": "Source designation 2219-T8XX; exact T8 temper suffix unspecified. Engineering reference data.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_m4_rho_25C",
+      "material": "M4 high-speed steel",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "jardin2020_steels",
+      "origin": "calculated",
+      "condition": "DED bulk material; laser power 1160 W, nozzle speed 462 mm/min, powder flow 86 mg/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "jardin2020_42crmo4_rho_25C",
+      "material": "42CrMo4 steel",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "jardin2020_steels",
+      "origin": "calculated",
+      "condition": "substrate bar; pearlitic state; measurements heating/cooling at 3 C/s",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_001_rho_top",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received.Fillerchanged from Gum Rubber to fiberfrax at 250 K",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_001_rho_bottom",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received.Fillerchanged from Gum Rubber to fiberfrax at 250 K",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_002_rho_top",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_002_rho_bottom",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_004_rho_value",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_005_rho_value",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_006_rho_top",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_006_rho_bottom",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_007_rho_top",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_007_rho_bottom",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_008_rho_value",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_009_rho_value",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_010_rho_value",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_011_rho_value",
+      "material": "Alumina-silica-chromia rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_012_rho_top",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_012_rho_bottom",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_013_rho_top",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_013_rho_bottom",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_014_rho_value",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_015_rho_value",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_016_rho_value",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_017_rho_value",
+      "material": "Mullite fiber rigidized insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_018_rho_value",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "nasa1971_insulators_019_rho_value",
+      "material": "LI-1500 rigidized silica insulation",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "nasa1971_insulators",
+      "origin": "measured",
+      "condition": "rigidized fibrous insulation, as received",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "zhang2018_aerogel_001_rho_ref",
+      "material": "20 wt% SiC\u2013silica fiber mat\u2013silica aerogel",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed; density specimen dried at 150 C for >12 h (Section 2.1); conductivity preparation separately reported at 120 C.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "zhang2018_aerogel_002_rho_ref",
+      "material": "30 wt% ZrO2\u2013silica fiber mat\u2013silica aerogel",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed; density specimen dried at 150 C for >12 h (Section 2.1); conductivity preparation separately reported at 120 C.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "zhang2018_aerogel_003_rho_ref",
+      "material": "30 wt% ZrO2 + 20 wt% SiC\u2013silica fiber mat\u2013silica aerogel",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed; density specimen dried at 150 C for >12 h (Section 2.1); conductivity preparation separately reported at 120 C.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "zhang2018_aerogel_004_rho_ref",
+      "material": "Silica fiber mat\u2013silica aerogel",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed; density specimen dried at 150 C for >12 h (Section 2.1); conductivity preparation separately reported at 120 C.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "zhang2018_aerogel_005_rho_ref",
+      "material": "Silica fiber mat",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "zhang2018_aerogel",
+      "origin": "measured",
+      "condition": "Commercial material; aerogel produced by sol\u2013gel and supercritical drying; specimens dried at 120 \u00b0C for >12 h and stored sealed; density specimen dried at 150 C for >12 h (Section 2.1); conductivity preparation separately reported at 120 C.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "tosto2022_alumina_001_rho_ref",
+      "material": "Alumina, FFF printed and sintered",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "tosto2022_alumina",
+      "origin": "measured",
+      "condition": "FFF alumina/polymer feedstock, debound; sintered 1550 C for 120 min in air; mean density 3.80 g/cm3",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1970_molybdenum_001_rho_ref",
+      "material": "Molybdenum Mo-1",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "cezairliyan1970_molybdenum",
+      "origin": "measured",
+      "condition": "First pulse-heating series; polished tubular Mo-1 specimen; fast pulses",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1971_tantalum_001_rho_ref",
+      "material": "Tantalum",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "cezairliyan1971_tantalum",
+      "origin": "measured",
+      "condition": "Ta-1; preheated approximately 30 pulses at 2200\u20133000 K before first series",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1971_tungsten_001_rho_ref",
+      "material": "Tungsten",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "cezairliyan1971_tungsten",
+      "origin": "measured",
+      "condition": "polished tube electro-eroded from rod; grain growth during experiments",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "cezairliyan1975_hf3zr_001_rho_ref",
+      "material": "Hf-3.12 wt% Zr",
+      "family": "F2",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "cezairliyan1975_hf3zr",
+      "origin": null,
+      "condition": "Tube electro-eroded from rod; 99.97% stated purity excluding Zr alloy content; pretreated by 10 pulses to 1700 K; specimen 1 first heating",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1973_pe_001_rho_ref",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "chang1973_pe",
+      "origin": "measured",
+      "condition": "As received; untreated ellipsoidal pellets",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1973_pe_002_rho_ref",
+      "material": "Branched polyethylene SRM 1476",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "chang1973_pe",
+      "origin": "measured",
+      "condition": "As received; cylindrical pellets",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1974_pe_001_rho_ref",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "chang1974_pe",
+      "origin": "measured",
+      "condition": "Slow melt-crystallized: 170 \u00b0C 1 h, 150 to 90 \u00b0C at 0.75 K/h; density 0.981 g/cm3 at 23 \u00b0C; annealed / slowly cooled",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "chang1974_pe_004_rho_ref",
+      "material": "Linear polyethylene SRM 1475",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "chang1974_pe",
+      "origin": "measured",
+      "condition": "Pressure crystallized near 5000 atm at 210 \u00b0C; density 0.993 g/cm3 at 23 \u00b0C; quenched",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_001_rho_bulk",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "biesuz2025_sioc",
+      "origin": "measured",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 700 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_004_rho_bulk",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "biesuz2025_sioc",
+      "origin": "measured",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 800 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_007_rho_bulk",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "biesuz2025_sioc",
+      "origin": "measured",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 900 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_003_rho_bulk",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "biesuz2025_sioc",
+      "origin": "measured",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 1250 \u00b0C for 1 h in Ar; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_005_rho_bulk",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "biesuz2025_sioc",
+      "origin": "measured",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 800 \u00b0C for 1 h in CO2; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_002_rho_bulk",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "biesuz2025_sioc",
+      "origin": "measured",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 900 \u00b0C for 1 h in CO2; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "szewczyk2025_sioc_data_006_rho_bulk",
+      "material": "Methyl-siloxane-derived SiOC",
+      "family": "F1",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "biesuz2025_sioc",
+      "origin": "measured",
+      "condition": "Silres MK methyl-polysiloxane pyrolyzed at 1250 \u00b0C for 1 h in CO2; heating 1 \u00b0C/min, cooling 2 \u00b0C/min",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7a_rho_ref",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7A (phenolic densified)",
+      "family": "F5",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "measured",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; phenolic-derived carbon densification; fiber heat treatment 2273 K; maximum fabrication temperature 1173 K; final conditioning 2273 K.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_larc7c_rho_ref",
+      "material": "Carbon-carbon T-300/3k, LaRC panel 7C (CVI densified)",
+      "family": "F5",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "measured",
+      "condition": "Uncoated, uninhibited carbon-carbon; Amoco T-300/3k fiber/tow; 8-harness satin weave, 24 x 23 tows/in.; 0/90 degree, 7-ply laminate; chemical vapor infiltration densification; fiber heat treatment 2273 K; maximum fabrication temperature 1923 K; final conditioning 2273 K.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "ohlhorst1997_boeing_rohr_t300_hybrid_rho_ref",
+      "material": "Carbon-carbon T-300/1k, Boeing/Rohr (hybrid densified, uncoated)",
+      "family": "F5",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "ohlhorst1997_carbon_carbon",
+      "origin": "measured",
+      "condition": "Uncoated carbon-carbon; Amoco T-300/1k fiber/tow; 8-harness satin weave, 35 x 35 tows/in.; 0/90 degree layup; hybrid CVI and low-pressure pitch impregnation and carbonization densification; inhibitor loading 0.2 fabric areal weight; fiber heat treatment 2423 K; maximum fabrication temperature 1923 K; no subsequent conditioning. Not the coated specimens 12 or 13.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "owen1972_rtv560_rho_standard",
+      "material": "GE RTV-560 silicone adhesive",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "owen1972_rsi_adhesives",
+      "origin": "measured",
+      "condition": "GE RTV-560, unmodified adhesive formulation; base:catalyst mass ratio 100:0.5; 7-day cure, with mixing and curing at 77 +/- 2 F and 50 +/- 5% relative humidity. Standard processing includes centrifugation. The thermal-test tables do not distinguish the separately measured standard and vacuum-deaerated density states; do not choose one implicitly. Exact thermal specimen lot is not assigned.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "owen1972_rtv560_rho_vacuum_deaerated",
+      "material": "GE RTV-560 silicone adhesive",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "owen1972_rsi_adhesives",
+      "origin": "measured",
+      "condition": "GE RTV-560, unmodified adhesive formulation; base:catalyst mass ratio 100:0.5; 7-day cure, with mixing and curing at 77 +/- 2 F and 50 +/- 5% relative humidity. Standard processing includes centrifugation. The thermal-test tables do not distinguish the separately measured standard and vacuum-deaerated density states; do not choose one implicitly. Exact thermal specimen lot is not assigned.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "owen1972_dc93046_rho_reference",
+      "material": "Dow Corning 93-046 silicone adhesive",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "owen1972_rsi_adhesives",
+      "origin": "measured",
+      "condition": "Dow Corning 93-046, unmodified adhesive formulation; base:catalyst mass ratio 10:1; 7-day cure, with mixing and curing at 77 +/- 2 F and 50 +/- 5% relative humidity; report describes vacuum degassing and centrifugation. Individual thermal and density measurements are from separate test specimens, not a single specimen.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "kurz2021_peek_plate_rho",
+      "material": "PEEK, NASA THERMIC plate (grade unspecified)",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "kurz2021_peek",
+      "origin": "measured",
+      "condition": "PEEK plate used in NASA THERMIC testing; commercial grade, crystallinity and detailed processing history not specified. This identity is restricted to the tested plate/model and is not generic to every PEEK grade.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "hanemann2025_pekk_a_rho",
+      "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "hanemann2025_pekk",
+      "origin": "measured",
+      "condition": "Kimya PEKK-A based on Kepstan R 6000; quasi-amorphous printed state studied by Hanemann et al.; APIUM P220, 375 C nozzle, 0.4 mm nozzle diameter, 100% infill and 0.1 mm layers. Thermal specimens are disks of diameter 12.7 mm and height 0.8 mm. Do not merge with annealed/crystallized specimens or another PEKK grade; mapping of disk thickness to build axes is not explicitly reported.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_1000_rho_ref",
+      "material": "ULTEM 1000",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "sabic_ultem_1000",
+      "origin": "manufacturer_reference",
+      "condition": "Nominal bulk resin density for this grade. No printed porosity correction.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_9075_rho_ref",
+      "material": "ULTEM 9075",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "sabic_ultem_9075",
+      "origin": "manufacturer_reference",
+      "condition": "Nominal bulk resin density for this grade. No printed porosity correction.",
+      "direction": null,
+      "effective_k": false
+    },
+    {
+      "id": "stegelmann2018_ultem_crs_5001_rho_ref",
+      "material": "ULTEM CRS 5001",
+      "family": "F3",
+      "property": "rho",
+      "kind": "constant",
+      "source_id": "sabic_ultem_crs_5001",
+      "origin": "manufacturer_reference",
+      "condition": "Nominal bulk resin density for this grade. No printed porosity correction.",
+      "direction": null,
+      "effective_k": false
+    }
+  ],
+  "figures": [
+    "figures/database_temperature_coverage.pdf"
+  ]
+}

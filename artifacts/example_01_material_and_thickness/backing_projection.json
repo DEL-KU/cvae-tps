@@ -1,0 +1,356 @@
+[
+  {
+    "point": [
+      0.0,
+      0.0
+    ],
+    "mass": 0.5158047070963196,
+    "x": [
+      1.6,
+      0.34909070332772973,
+      0.0,
+      1.0,
+      0.0,
+      0.9999999999999999,
+      0.0,
+      1.5889235281198448e-16
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 4.603708699927665,
+        "solves": 8,
+        "adjoints": 8,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 2.137439699959941,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  },
+  {
+    "point": [
+      0.97992617768,
+      0.0
+    ],
+    "mass": 0.5898364348186826,
+    "x": [
+      1.6,
+      0.3900181856340894,
+      0.0,
+      1.0,
+      0.4999999999976872,
+      0.5000000000023126,
+      2.120468588780483e-17,
+      0.0
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 0.17626480001490563,
+        "solves": 6,
+        "adjoints": 6,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.024760300060734153,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  },
+  {
+    "point": [
+      1.03464714931,
+      0.87457360574
+    ],
+    "mass": 0.5499277967169045,
+    "x": [
+      1.6,
+      0.5560434918379482,
+      0.0,
+      1.0,
+      0.0,
+      0.4999999999986196,
+      0.5000000000013802,
+      9.542740618064653e-17
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 0.1885370999807492,
+        "solves": 7,
+        "adjoints": 7,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.02329799998551607,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  },
+  {
+    "point": [
+      1.04188370983,
+      0.58011347345
+    ],
+    "mass": 0.5316409797368055,
+    "x": [
+      1.6,
+      0.6949159349637184,
+      0.0,
+      1.0,
+      0.0,
+      2.4927405625234798e-12,
+      0.0,
+      0.0
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 0.1902231000130996,
+        "solves": 7,
+        "adjoints": 7,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.2684724999126047,
+        "solves": 10,
+        "adjoints": 10,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.02431889995932579,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  },
+  {
+    "point": [
+      1.54119106739,
+      0.83551290592
+    ],
+    "mass": 0.523375796618869,
+    "x": [
+      1.5999999999999999,
+      0.5991884878957534,
+      0.0,
+      1.0,
+      0.1447097135471888,
+      5.551115123125783e-17,
+      0.0,
+      0.33506173292742447
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 0.20760119997430593,
+        "solves": 7,
+        "adjoints": 7,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.34976509993430227,
+        "solves": 12,
+        "adjoints": 12,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.023416199954226613,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  },
+  {
+    "point": [
+      1.95985235537,
+      0.0
+    ],
+    "mass": 0.613835970307135,
+    "x": [
+      1.6,
+      0.35118339748274,
+      0.0,
+      1.0,
+      0.9999999999999994,
+      1.896863036066467e-16,
+      0.0,
+      2.8851229284813887e-16
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 0.16503390006255358,
+        "solves": 6,
+        "adjoints": 6,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.02510129997972399,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  },
+  {
+    "point": [
+      2.04773498547,
+      0.79645220611
+    ],
+    "mass": 0.5210712047912752,
+    "x": [
+      1.6,
+      0.4190911682045717,
+      0.0,
+      1.0,
+      0.4999999999991789,
+      1.6946537078871064e-16,
+      1.3473471977464353e-16,
+      0.5000000000008207
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 0.2313770999899134,
+        "solves": 8,
+        "adjoints": 8,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.02223889995366335,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  },
+  {
+    "point": [
+      2.06929429862,
+      1.74914721148
+    ],
+    "mass": 0.4758049275847218,
+    "x": [
+      1.5234362394616698,
+      0.6684351331715662,
+      0.0,
+      1.0,
+      3.101827223270591e-17,
+      1.36126653128209e-16,
+      0.9999999999999994,
+      1.3817631466886194e-16
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 0.2761152000166476,
+        "solves": 10,
+        "adjoints": 10,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.02356909995432943,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  },
+  {
+    "point": [
+      2.10245595709,
+      1.67102581185
+    ],
+    "mass": 0.4731541410563245,
+    "x": [
+      1.5004431411161536,
+      0.6860967770510974,
+      0.0,
+      1.0,
+      1.9103087278199465e-17,
+      7.929432240910273e-17,
+      0.5000000000390731,
+      0.4999999999590664
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 0.2911250999895856,
+        "solves": 10,
+        "adjoints": 10,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.025111400056630373,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  },
+  {
+    "point": [
+      2.13561761557,
+      1.59290441222
+    ],
+    "mass": 0.4705298709779853,
+    "x": [
+      1.4791912981380972,
+      0.7020887174267794,
+      0.0,
+      1.0,
+      5.4317704161649445e-17,
+      0.0,
+      3.877162850182783e-12,
+      0.9999999999961229
+    ],
+    "status": "Feasible conditional optimum candidate",
+    "attempts": [
+      {
+        "seconds": 0.30131929996423423,
+        "solves": 10,
+        "adjoints": 10,
+        "success": true,
+        "status": "Optimization terminated successfully"
+      },
+      {
+        "seconds": 0.024052100023254752,
+        "solves": 1,
+        "adjoints": 0,
+        "success": true,
+        "status": "Independent forward feasibility validated"
+      }
+    ]
+  }
+]

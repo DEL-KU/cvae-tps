@@ -1,0 +1,571 @@
+{
+  "selected": "dz3_h32_beta0.001",
+  "protocol": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "split_seed": 42,
+    "folds": [
+      {
+        "training": [
+          "hanemann2025_pekk_a",
+          "jardin2020_42crmo4",
+          "jardin2020_m4",
+          "kurz2021_peek_plate",
+          "myers2000_aetb12",
+          "myers2000_aetb8",
+          "myers2000_cerrachrome",
+          "myers2000_in617",
+          "myers2000_li900",
+          "myers2000_qfelt6_tabi",
+          "myers2000_rcg",
+          "myers2000_rtv",
+          "myers2000_saffil",
+          "myers2000_ti64",
+          "ohlhorst1997_larc7a",
+          "ohlhorst1997_larc7c",
+          "stegelmann2018_ultem_crs_5001",
+          "williams1992_al2024",
+          "williams1992_al2219",
+          "williams1992_li2200"
+        ],
+        "validation": [
+          "myers2000_nomex_rtv",
+          "myers2000_tufi",
+          "ohlhorst1997_boeing_rohr_t300_hybrid",
+          "stegelmann2018_ultem_1000",
+          "stegelmann2018_ultem_9075"
+        ]
+      },
+      {
+        "training": [
+          "hanemann2025_pekk_a",
+          "jardin2020_42crmo4",
+          "jardin2020_m4",
+          "kurz2021_peek_plate",
+          "myers2000_aetb12",
+          "myers2000_aetb8",
+          "myers2000_li900",
+          "myers2000_nomex_rtv",
+          "myers2000_rcg",
+          "myers2000_rtv",
+          "myers2000_saffil",
+          "myers2000_ti64",
+          "myers2000_tufi",
+          "ohlhorst1997_boeing_rohr_t300_hybrid",
+          "ohlhorst1997_larc7c",
+          "stegelmann2018_ultem_1000",
+          "stegelmann2018_ultem_9075",
+          "stegelmann2018_ultem_crs_5001",
+          "williams1992_al2024",
+          "williams1992_al2219"
+        ],
+        "validation": [
+          "myers2000_cerrachrome",
+          "myers2000_in617",
+          "myers2000_qfelt6_tabi",
+          "ohlhorst1997_larc7a",
+          "williams1992_li2200"
+        ]
+      },
+      {
+        "training": [
+          "jardin2020_42crmo4",
+          "jardin2020_m4",
+          "myers2000_aetb12",
+          "myers2000_aetb8",
+          "myers2000_cerrachrome",
+          "myers2000_in617",
+          "myers2000_li900",
+          "myers2000_nomex_rtv",
+          "myers2000_qfelt6_tabi",
+          "myers2000_rcg",
+          "myers2000_saffil",
+          "myers2000_ti64",
+          "myers2000_tufi",
+          "ohlhorst1997_boeing_rohr_t300_hybrid",
+          "ohlhorst1997_larc7a",
+          "stegelmann2018_ultem_1000",
+          "stegelmann2018_ultem_9075",
+          "williams1992_al2024",
+          "williams1992_al2219",
+          "williams1992_li2200"
+        ],
+        "validation": [
+          "hanemann2025_pekk_a",
+          "kurz2021_peek_plate",
+          "myers2000_rtv",
+          "ohlhorst1997_larc7c",
+          "stegelmann2018_ultem_crs_5001"
+        ]
+      },
+      {
+        "training": [
+          "hanemann2025_pekk_a",
+          "jardin2020_42crmo4",
+          "kurz2021_peek_plate",
+          "myers2000_aetb12",
+          "myers2000_cerrachrome",
+          "myers2000_in617",
+          "myers2000_li900",
+          "myers2000_nomex_rtv",
+          "myers2000_qfelt6_tabi",
+          "myers2000_rtv",
+          "myers2000_saffil",
+          "myers2000_tufi",
+          "ohlhorst1997_boeing_rohr_t300_hybrid",
+          "ohlhorst1997_larc7a",
+          "ohlhorst1997_larc7c",
+          "stegelmann2018_ultem_1000",
+          "stegelmann2018_ultem_9075",
+          "stegelmann2018_ultem_crs_5001",
+          "williams1992_al2024",
+          "williams1992_li2200"
+        ],
+        "validation": [
+          "jardin2020_m4",
+          "myers2000_aetb8",
+          "myers2000_rcg",
+          "myers2000_ti64",
+          "williams1992_al2219"
+        ]
+      },
+      {
+        "training": [
+          "hanemann2025_pekk_a",
+          "jardin2020_m4",
+          "kurz2021_peek_plate",
+          "myers2000_aetb8",
+          "myers2000_cerrachrome",
+          "myers2000_in617",
+          "myers2000_nomex_rtv",
+          "myers2000_qfelt6_tabi",
+          "myers2000_rcg",
+          "myers2000_rtv",
+          "myers2000_ti64",
+          "myers2000_tufi",
+          "ohlhorst1997_boeing_rohr_t300_hybrid",
+          "ohlhorst1997_larc7a",
+          "ohlhorst1997_larc7c",
+          "stegelmann2018_ultem_1000",
+          "stegelmann2018_ultem_9075",
+          "stegelmann2018_ultem_crs_5001",
+          "williams1992_al2219",
+          "williams1992_li2200"
+        ],
+        "validation": [
+          "jardin2020_42crmo4",
+          "myers2000_aetb12",
+          "myers2000_li900",
+          "myers2000_saffil",
+          "williams1992_al2024"
+        ]
+      }
+    ],
+    "steps": 10000,
+    "record_every": 250,
+    "samples_per_material": 64,
+    "activation": "silu",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch": "all training materials",
+    "augmentation": "disabled",
+    "dtype": "float64",
+    "jax_version": "0.11.2",
+    "evaluation": "posterior means",
+    "best_checkpoint": "minimum validation reconstruction loss at steps 250, 500, ..., 10000; earliest tie",
+    "error": "100*sqrt(mean_valid(((prediction-target)/target)^2)); density once per material",
+    "variance": "population variance of posterior means across materials; mean posterior variance",
+    "database_sha256": "5aafcbab67d5fcc445efb887ec49071f814a51f47210c048f41334fe5e951fd3",
+    "manifest_sha256": "e722e67ecf8d4111f07dea8827ebefa9258e7fb4a9fa2a524edfd861a8380491",
+    "active_coordinate": "population Var_material(mu_j) > 0.01",
+    "optimizer_parameters": {
+      "b1": 0.9,
+      "b2": 0.999,
+      "eps": 1e-08
+    },
+    "loss_normalization": "mean_material((mean_valid_k(error^2) + mean_valid_cp(error^2) + density_error^2)/3); KL summed over coordinates"
+  },
+  "configurations": {
+    "dz2_h32_beta0.001": {
+      "latent_dim": 2,
+      "hidden_sizes": [
+        32
+      ],
+      "beta": 0.001,
+      "activation": "silu"
+    },
+    "dz3_h32_beta0.001": {
+      "latent_dim": 3,
+      "hidden_sizes": [
+        32
+      ],
+      "beta": 0.001,
+      "activation": "silu"
+    },
+    "dz4_h32_beta0.001": {
+      "latent_dim": 4,
+      "hidden_sizes": [
+        32
+      ],
+      "beta": 0.001,
+      "activation": "silu"
+    },
+    "dz6_h32_beta0.001": {
+      "latent_dim": 6,
+      "hidden_sizes": [
+        32
+      ],
+      "beta": 0.001,
+      "activation": "silu"
+    },
+    "dz8_h32_beta0.001": {
+      "latent_dim": 8,
+      "hidden_sizes": [
+        32
+      ],
+      "beta": 0.001,
+      "activation": "silu"
+    },
+    "dz3_h16_beta0.001": {
+      "latent_dim": 3,
+      "hidden_sizes": [
+        16
+      ],
+      "activation": "silu",
+      "beta": 0.001
+    },
+    "dz3_h64_beta0.001": {
+      "latent_dim": 3,
+      "hidden_sizes": [
+        64
+      ],
+      "activation": "silu",
+      "beta": 0.001
+    },
+    "dz3_h128_beta0.001": {
+      "latent_dim": 3,
+      "hidden_sizes": [
+        128
+      ],
+      "activation": "silu",
+      "beta": 0.001
+    },
+    "dz3_h32x32_beta0.001": {
+      "latent_dim": 3,
+      "hidden_sizes": [
+        32,
+        32
+      ],
+      "activation": "silu",
+      "beta": 0.001
+    },
+    "dz3_h32x32x32_beta0.001": {
+      "latent_dim": 3,
+      "hidden_sizes": [
+        32,
+        32,
+        32
+      ],
+      "activation": "silu",
+      "beta": 0.001
+    },
+    "dz3_h32_beta0": {
+      "latent_dim": 3,
+      "hidden_sizes": [
+        32
+      ],
+      "beta": 0.0,
+      "activation": "silu"
+    },
+    "dz3_h32_beta0.0001": {
+      "latent_dim": 3,
+      "hidden_sizes": [
+        32
+      ],
+      "beta": 0.0001,
+      "activation": "silu"
+    },
+    "dz3_h32_beta0.01": {
+      "latent_dim": 3,
+      "hidden_sizes": [
+        32
+      ],
+      "beta": 0.01,
+      "activation": "silu"
+    }
+  },
+  "studies": {
+    "latent": {
+      "axis": "latent_dim",
+      "values": [
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "configurations": [
+        "dz2_h32_beta0.001",
+        "dz3_h32_beta0.001",
+        "dz4_h32_beta0.001",
+        "dz6_h32_beta0.001",
+        "dz8_h32_beta0.001"
+      ]
+    },
+    "width": {
+      "axis": "width",
+      "values": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "configurations": [
+        "dz3_h16_beta0.001",
+        "dz3_h32_beta0.001",
+        "dz3_h64_beta0.001",
+        "dz3_h128_beta0.001"
+      ]
+    },
+    "depth": {
+      "axis": "depth",
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "configurations": [
+        "dz3_h32_beta0.001",
+        "dz3_h32x32_beta0.001",
+        "dz3_h32x32x32_beta0.001"
+      ]
+    },
+    "kl": {
+      "axis": "beta",
+      "values": [
+        0.0,
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "configurations": [
+        "dz3_h32_beta0",
+        "dz3_h32_beta0.0001",
+        "dz3_h32_beta0.001",
+        "dz3_h32_beta0.01"
+      ]
+    }
+  },
+  "normalizations": {
+    "1": {
+      "temperature_bounds_K": [
+        33.33333333333334,
+        1937.15
+      ],
+      "log_mean": [
+        0.14334232901175042,
+        2.995596230768571,
+        2.9535011573690766
+      ],
+      "log_scale": [
+        1.1170146940868595,
+        0.18400384932065758,
+        0.6853339845598861
+      ],
+      "property_order": [
+        "k",
+        "cp",
+        "rho"
+      ]
+    },
+    "2": {
+      "temperature_bounds_K": [
+        33.33333333333334,
+        1937.15
+      ],
+      "log_mean": [
+        0.08265656285328957,
+        3.0230268609851487,
+        3.0052983273014786
+      ],
+      "log_scale": [
+        1.080978771086848,
+        0.17320504078455343,
+        0.5859664089699528
+      ],
+      "property_order": [
+        "k",
+        "cp",
+        "rho"
+      ]
+    },
+    "3": {
+      "temperature_bounds_K": [
+        33.33333333333334,
+        1937.15
+      ],
+      "log_mean": [
+        0.13136560873802983,
+        2.9925156775699504,
+        2.904609778088708
+      ],
+      "log_scale": [
+        1.140096375027238,
+        0.1824351254087558,
+        0.698499765928509
+      ],
+      "property_order": [
+        "k",
+        "cp",
+        "rho"
+      ]
+    },
+    "4": {
+      "temperature_bounds_K": [
+        116.66666666666669,
+        1937.15
+      ],
+      "log_mean": [
+        -0.11715979876013194,
+        3.0509494886131403,
+        2.8701796659850514
+      ],
+      "log_scale": [
+        1.0007479973698428,
+        0.1541647838566993,
+        0.6088503777867488
+      ],
+      "property_order": [
+        "k",
+        "cp",
+        "rho"
+      ]
+    },
+    "5": {
+      "temperature_bounds_K": [
+        33.33333333333334,
+        1937.15
+      ],
+      "log_mean": [
+        0.012380374843816799,
+        3.0345329384482884,
+        3.0123117062261575
+      ],
+      "log_scale": [
+        0.9421032553150506,
+        0.17664190212621125,
+        0.552754784086845
+      ],
+      "property_order": [
+        "k",
+        "cp",
+        "rho"
+      ]
+    }
+  },
+  "materials": {
+    "hanemann2025_pekk_a": {
+      "family": "polymers",
+      "material_state_id": "hanemann2025_pekk_a"
+    },
+    "jardin2020_42crmo4": {
+      "family": "metals_alloys",
+      "material_state_id": "jardin2020_42crmo4"
+    },
+    "jardin2020_m4": {
+      "family": "metals_alloys",
+      "material_state_id": "jardin2020_m4"
+    },
+    "kurz2021_peek_plate": {
+      "family": "polymers",
+      "material_state_id": "kurz2021_peek_plate"
+    },
+    "myers2000_aetb12": {
+      "family": "ceramics_glasses",
+      "material_state_id": "myers2000_aetb12"
+    },
+    "myers2000_aetb8": {
+      "family": "ceramics_glasses",
+      "material_state_id": "myers2000_aetb8"
+    },
+    "myers2000_cerrachrome": {
+      "family": "ceramics_glasses",
+      "material_state_id": "myers2000_cerrachrome"
+    },
+    "myers2000_in617": {
+      "family": "metals_alloys",
+      "material_state_id": "myers2000_in617"
+    },
+    "myers2000_li900": {
+      "family": "ceramics_glasses",
+      "material_state_id": "myers2000_li900"
+    },
+    "myers2000_nomex_rtv": {
+      "family": "polymer_matrix_composites",
+      "material_state_id": "myers2000_nomex_rtv"
+    },
+    "myers2000_qfelt6_tabi": {
+      "family": "ceramics_glasses",
+      "material_state_id": "myers2000_qfelt6_tabi"
+    },
+    "myers2000_rcg": {
+      "family": "ceramics_glasses",
+      "material_state_id": "myers2000_rcg"
+    },
+    "myers2000_rtv": {
+      "family": "polymers",
+      "material_state_id": "myers2000_rtv"
+    },
+    "myers2000_saffil": {
+      "family": "ceramics_glasses",
+      "material_state_id": "myers2000_saffil"
+    },
+    "myers2000_ti64": {
+      "family": "metals_alloys",
+      "material_state_id": "myers2000_ti64"
+    },
+    "myers2000_tufi": {
+      "family": "ceramics_glasses",
+      "material_state_id": "myers2000_tufi"
+    },
+    "ohlhorst1997_boeing_rohr_t300_hybrid": {
+      "family": "carbon_graphite",
+      "material_state_id": "ohlhorst1997_boeing_rohr_t300_hybrid"
+    },
+    "ohlhorst1997_larc7a": {
+      "family": "carbon_graphite",
+      "material_state_id": "ohlhorst1997_larc7a"
+    },
+    "ohlhorst1997_larc7c": {
+      "family": "carbon_graphite",
+      "material_state_id": "ohlhorst1997_larc7c"
+    },
+    "stegelmann2018_ultem_1000": {
+      "family": "polymers",
+      "material_state_id": "stegelmann2018_ultem_1000"
+    },
+    "stegelmann2018_ultem_9075": {
+      "family": "polymers",
+      "material_state_id": "stegelmann2018_ultem_9075"
+    },
+    "stegelmann2018_ultem_crs_5001": {
+      "family": "polymers",
+      "material_state_id": "stegelmann2018_ultem_crs_5001"
+    },
+    "williams1992_al2024": {
+      "family": "metals_alloys",
+      "material_state_id": "williams1992_al2024"
+    },
+    "williams1992_al2219": {
+      "family": "metals_alloys",
+      "material_state_id": "williams1992_al2219"
+    },
+    "williams1992_li2200": {
+      "family": "ceramics_glasses",
+      "material_state_id": "williams1992_li2200"
+    }
+  }
+}

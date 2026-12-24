@@ -1,0 +1,15 @@
+{
+  "refinement": "Twice the elements in each layer and half the time steps",
+  "fixed_K": {
+    "max_petsc_scipy_difference_K": 1.1368683772161603e-13,
+    "refinement_max_nodal_difference_K": 1.5168339276075358,
+    "refinement_final_difference_K": 0.07118817834322044,
+    "refinement_max_average_difference_K": 0.36081875788806883
+  },
+  "dependent_K": {
+    "max_petsc_scipy_difference_K": 2.2737367544323206e-13,
+    "refinement_max_nodal_difference_K": 1.6297331596650793,
+    "refinement_final_difference_K": 0.10700316047763181,
+    "refinement_max_average_difference_K": 0.46196053763770806
+  }
+}

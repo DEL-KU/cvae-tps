@@ -1,0 +1,74 @@
+{
+  "quantity": "Minimum TPS areal mass normalized by the baseline mass",
+  "units": "dimensionless",
+  "baseline_mass_kg_m2": 8.818164087365055,
+  "latent_role": "backing",
+  "fixed_material": "myers2000_aetb8",
+  "optimization_variables": [
+    "thicknesses",
+    "backing weights giving the same projection"
+  ],
+  "material_order": [
+    [
+      "myers2000_li900",
+      "myers2000_aetb8",
+      "myers2000_aetb12"
+    ],
+    [
+      "myers2000_ti64",
+      "williams1992_al2219",
+      "kurz2021_peek_plate",
+      "hanemann2025_pekk_a",
+      "ohlhorst1997_larc7a"
+    ]
+  ],
+  "origin": [
+    0.16744001739862707,
+    0.2393644690172192,
+    -2.036803514963191
+  ],
+  "basis": [
+    [
+      0.25337212456218083,
+      -0.22607951727454306
+    ],
+    [
+      -0.12280946340235593,
+      0.9569229287879643
+    ],
+    [
+      0.9595417667791601,
+      0.18217178768616837
+    ]
+  ],
+  "hull": [
+    [
+      2.0692942986232365,
+      1.749147211475171
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1.9598523553690654,
+      1.507221528659911e-16
+    ],
+    [
+      2.135617615566017,
+      1.5929044122163887
+    ]
+  ],
+  "feasible": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}

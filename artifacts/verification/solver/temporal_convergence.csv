@@ -1,0 +1,11 @@
+case,size,error,resolution,fit_order,order_from_previous,reference_order,fixed_elements,error_norm,reference_error
+Exact-solution heat conduction benchmark,0.02,0.0047867927806024,10,0.9955931851357807,,1,1000,final spatial RMS,0.016
+Exact-solution heat conduction benchmark,0.01,0.0024263167731005796,20,0.9955931851357807,0.9802914364349581,1,1000,final spatial RMS,0.008
+Exact-solution heat conduction benchmark,0.005,0.001219734095172097,40,0.9955931851357807,0.9922012457257225,1,1000,final spatial RMS,0.004
+Exact-solution heat conduction benchmark,0.0025,0.0006097084345362511,80,0.9955931851357807,1.0003752621547541,1,1000,final spatial RMS,0.002
+Exact-solution heat conduction benchmark,0.00125,0.0003029983162142944,160,0.9955931851357807,1.0088097274232304,1,1000,final spatial RMS,0.001
+Uniform-temperature radiation benchmark,1.0,3.2607084085788074,100,0.9987859338776002,,1,,maximum over sampled times,0.8
+Uniform-temperature radiation benchmark,0.5,1.6334273583852905,200,0.9987859338776002,0.9972831358967106,1,,maximum over sampled times,0.4
+Uniform-temperature radiation benchmark,0.25,0.8174752627218709,400,0.9987859338776002,0.9986553172253239,1,,maximum over sampled times,0.2
+Uniform-temperature radiation benchmark,0.125,0.40892712563766054,800,0.9987859338776002,0.9993313091805353,1,,maximum over sampled times,0.1
+Uniform-temperature radiation benchmark,0.0625,0.20451081970838914,1600,0.9987859338776002,0.9996665938824992,1,,maximum over sampled times,0.05

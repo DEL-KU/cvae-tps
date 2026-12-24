@@ -1,0 +1,52 @@
+name: Tests
+
+on: [push, pull_request]
+
+env:
+  MPLBACKEND: Agg
+
+jobs:
+  reference:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            setup: '.\setup.ps1'
+            python: '.\run.ps1'
+          - os: ubuntu-latest
+            setup: bash setup.sh
+            python: bash run.sh
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: ${{ matrix.setup }}
+      - run: ${{ matrix.python }} -m pytest --junitxml=runs/ci/pytest.xml
+      - run: ${{ matrix.python }} -m workflows.cvae.study_cvae --verify
+      - run: ${{ matrix.python }} -m studies --list
+      - run: ${{ matrix.python }} -m workflows.verification.verify_solver --no-plots --output runs/ci/solver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-tests-${{ matrix.os }}
+          path: runs/ci/
+  petsc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PETSc and install the Python bindings
+        shell: bash
+        run: |
+          mkdir -p runs/ci
+          bash setup.sh --petsc 2>&1 | tee runs/ci/petsc-setup.log
+      - run: bash run.sh -m pytest tests/test_thermal1d.py tests/test_enthalpy1d.py tests/test_sizing.py --backend petsc --junitxml=runs/ci/pytest.xml
+      - run: bash run.sh -m workflows.verification.verify_linear --backend petsc --no-plots --output runs/ci/linear
+      - run: bash run.sh -m workflows.verification.verify_nonlinear --backend petsc --no-plots --output runs/ci/nonlinear
+      - run: bash run.sh -m workflows.thermal.thermal_response --backend petsc --no-plots --output runs/ci/thermal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thermal-verification
+          path: runs/ci/

@@ -1,0 +1,932 @@
+[
+  {
+    "key": "A_constant_300_A2_sqp",
+    "profile": "A",
+    "model": "constant",
+    "x": [
+      1.146677471730499,
+      0.49819630700217815,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "catalog": [
+      {
+        "id": "myers2000_aetb8",
+        "name": "AETB-8",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      },
+      {
+        "id": "hanemann2025_pekk_a",
+        "name": "Printed PEKK-A",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      }
+    ],
+    "mass_kg_m2": 3.1308064609432735,
+    "stationarity_residual": 0.0,
+    "own": {
+      "peak_exposed_K": 1023.5700573724806,
+      "peak_rear_K": 366.0724599055016,
+      "peak_rear_time_s": 240.0,
+      "final_rear_K": 315.00200883958206,
+      "horizon_s": 1800.0,
+      "KS_K": 368.0000000001617,
+      "reserve_K": 5,
+      "actual_margin_K": 6.927540094498397,
+      "actual_violation_K": 0.0,
+      "reserve_margin_K": -1.617195266589988e-10,
+      "reserve_violation_K": 1.617195266589988e-10,
+      "actual_thermal_feasible": true,
+      "reserve_thermal_feasible": true,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1774396.4992540986,
+      "net_absorbed_J_m2": 25603.500745901612,
+      "heating_radiated_J_m2": 1529145.4168394136,
+      "heating_absorbed_J_m2": 270854.5831605866,
+      "stored_J_m2": 25603.50074595846,
+      "energy_error_J_m2": -5.6847056839615107e-08,
+      "relative_energy_error": 3.1581698244230617e-14,
+      "max_step_energy_error_J_m2": 1.629501866773353e-09,
+      "max_residual_norm": 3.876937856585241e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 1023.5700573724806,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 366.07535673035073,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        17.200162075957486,
+        0.7472944605032673
+      ],
+      "mass_kg_m2": 3.1308064609432766,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 3.173201750744031e-14
+    },
+    "source": {
+      "peak_exposed_K": 995.1124233318573,
+      "peak_rear_K": 386.98352884339675,
+      "peak_rear_time_s": 258.0,
+      "final_rear_K": 321.5862865041833,
+      "horizon_s": 1800.0,
+      "KS_K": 388.67407467435896,
+      "reserve_K": 5,
+      "actual_margin_K": -13.983528843396755,
+      "actual_violation_K": 13.983528843396755,
+      "reserve_margin_K": -20.674074674358963,
+      "reserve_violation_K": 20.674074674358963,
+      "actual_thermal_feasible": false,
+      "reserve_thermal_feasible": false,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1758830.6876575258,
+      "net_absorbed_J_m2": 41169.3123424743,
+      "heating_radiated_J_m2": 1384460.5387112312,
+      "heating_absorbed_J_m2": 415539.46128876903,
+      "stored_J_m2": 41169.31234247598,
+      "energy_error_J_m2": -1.6807462088763714e-09,
+      "relative_energy_error": 9.337478938202063e-16,
+      "max_step_energy_error_J_m2": 5.534275260288268e-10,
+      "max_residual_norm": 4.185509589059817e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 995.1124233318573,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 386.99264146360434,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        17.200162075957486,
+        0.7472944605032673
+      ],
+      "mass_kg_m2": 3.1308064609432766,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 1.692468585032556e-14
+    }
+  },
+  {
+    "key": "A_dependent_300_A1_sqp",
+    "profile": "A",
+    "model": "dependent",
+    "x": [
+      1.3431175276947525,
+      0.6441757482429797,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "catalog": [
+      {
+        "id": "myers2000_aetb8",
+        "name": "AETB-8",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      },
+      {
+        "id": "hanemann2025_pekk_a",
+        "name": "Printed PEKK-A",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      }
+    ],
+    "mass_kg_m2": 3.779928362648212,
+    "stationarity_residual": 0.0,
+    "own": {
+      "peak_exposed_K": 995.1487461775009,
+      "peak_rear_K": 366.3151354309682,
+      "peak_rear_time_s": 342.0,
+      "final_rear_K": 325.52138636695065,
+      "horizon_s": 1800.0,
+      "KS_K": 368.0000000000597,
+      "reserve_K": 5,
+      "actual_margin_K": 6.684864569031788,
+      "actual_violation_K": 0.0,
+      "reserve_margin_K": -5.968558980384842e-11,
+      "reserve_violation_K": 5.968558980384842e-11,
+      "actual_thermal_feasible": true,
+      "reserve_thermal_feasible": true,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1739331.2554227891,
+      "net_absorbed_J_m2": 60668.744577210935,
+      "heating_radiated_J_m2": 1384640.152171093,
+      "heating_absorbed_J_m2": 415359.8478289073,
+      "stored_J_m2": 60668.74457721226,
+      "energy_error_J_m2": -1.3242242857813835e-09,
+      "relative_energy_error": 7.356801587674353e-16,
+      "max_step_energy_error_J_m2": 4.793037078343332e-10,
+      "max_residual_norm": 3.4588225488857003e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 995.1487461775009,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 366.3191431855955,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        20.146762915421284,
+        0.9662636223644696
+      ],
+      "mass_kg_m2": 3.779928362648216,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 2.7522320225317444e-14
+    },
+    "source": {
+      "peak_exposed_K": 995.1487461775009,
+      "peak_rear_K": 366.3151354309682,
+      "peak_rear_time_s": 342.0,
+      "final_rear_K": 325.52138636695065,
+      "horizon_s": 1800.0,
+      "KS_K": 368.0000000000597,
+      "reserve_K": 5,
+      "actual_margin_K": 6.684864569031788,
+      "actual_violation_K": 0.0,
+      "reserve_margin_K": -5.968558980384842e-11,
+      "reserve_violation_K": 5.968558980384842e-11,
+      "actual_thermal_feasible": true,
+      "reserve_thermal_feasible": true,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1739331.2554227891,
+      "net_absorbed_J_m2": 60668.744577210935,
+      "heating_radiated_J_m2": 1384640.152171093,
+      "heating_absorbed_J_m2": 415359.8478289073,
+      "stored_J_m2": 60668.74457721226,
+      "energy_error_J_m2": -1.3242242857813835e-09,
+      "relative_energy_error": 7.356801587674353e-16,
+      "max_step_energy_error_J_m2": 4.793037078343332e-10,
+      "max_residual_norm": 3.4588225488857003e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 995.1487461775009,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 366.3191431855955,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        20.146762915421284,
+        0.9662636223644696
+      ],
+      "mass_kg_m2": 3.779928362648216,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 2.7522320225317444e-14
+    }
+  },
+  {
+    "key": "B_constant_300_A2_sqp",
+    "profile": "B",
+    "model": "constant",
+    "x": [
+      1.310174523766301,
+      0.6072003578117555,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "catalog": [
+      {
+        "id": "myers2000_aetb8",
+        "name": "AETB-8",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      },
+      {
+        "id": "hanemann2025_pekk_a",
+        "name": "Printed PEKK-A",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      }
+    ],
+    "mass_kg_m2": 3.6478305802234003,
+    "stationarity_residual": 6.44001046934406e-10,
+    "own": {
+      "peak_exposed_K": 859.257198718398,
+      "peak_rear_K": 366.41658751409614,
+      "peak_rear_time_s": 336.0,
+      "final_rear_K": 321.8813476929904,
+      "horizon_s": 1800.0,
+      "KS_K": 368.00000000006196,
+      "reserve_K": 5,
+      "actual_margin_K": 6.583412485903864,
+      "actual_violation_K": 0.0,
+      "reserve_margin_K": -6.195932655828074e-11,
+      "reserve_violation_K": 6.195932655828074e-11,
+      "actual_thermal_feasible": true,
+      "reserve_thermal_feasible": true,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1753007.5337896133,
+      "net_absorbed_J_m2": 46992.46621038686,
+      "heating_radiated_J_m2": 1510540.0481657279,
+      "heating_absorbed_J_m2": 289459.95183427224,
+      "stored_J_m2": 46992.466210449085,
+      "energy_error_J_m2": -6.222398951649666e-08,
+      "relative_energy_error": 3.456888306472037e-14,
+      "max_step_energy_error_J_m2": 1.8326318240724504e-09,
+      "max_residual_norm": 3.603912977036908e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 859.257198718398,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 366.4225073664246,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        19.652617856494516,
+        0.9108005367176333
+      ],
+      "mass_kg_m2": 3.6478305802234043,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 3.4542608773335814e-14
+    },
+    "source": {
+      "peak_exposed_K": 838.9725744406136,
+      "peak_rear_K": 380.57828313936716,
+      "peak_rear_time_s": 360.0,
+      "final_rear_K": 329.342594472581,
+      "horizon_s": 1800.0,
+      "KS_K": 382.1699718382808,
+      "reserve_K": 5,
+      "actual_margin_K": -7.578283139367159,
+      "actual_violation_K": 7.578283139367159,
+      "reserve_margin_K": -14.169971838280787,
+      "reserve_violation_K": 14.169971838280787,
+      "actual_thermal_feasible": false,
+      "reserve_thermal_feasible": false,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1731360.713760335,
+      "net_absorbed_J_m2": 68639.28623966522,
+      "heating_radiated_J_m2": 1392715.0252912072,
+      "heating_absorbed_J_m2": 407284.9747087932,
+      "stored_J_m2": 68639.2862396718,
+      "energy_error_J_m2": -6.577465683221817e-09,
+      "relative_energy_error": 3.654147601789899e-15,
+      "max_step_energy_error_J_m2": 1.002263161353767e-09,
+      "max_residual_norm": 3.2902258826691158e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 838.9725744406136,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 380.587186487684,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        19.652617856494516,
+        0.9108005367176333
+      ],
+      "mass_kg_m2": 3.6478305802234043,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 2.730808369556649e-14
+    }
+  },
+  {
+    "key": "B_dependent_300_A1",
+    "profile": "B",
+    "model": "dependent",
+    "x": [
+      1.4895937286176006,
+      0.70660318375363,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "catalog": [
+      {
+        "id": "myers2000_aetb8",
+        "name": "AETB-8",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      },
+      {
+        "id": "hanemann2025_pekk_a",
+        "name": "Printed PEKK-A",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      }
+    ],
+    "mass_kg_m2": 4.177602231854758,
+    "stationarity_residual": 0.00020000954442639385,
+    "own": {
+      "peak_exposed_K": 838.993302345436,
+      "peak_rear_K": 366.21106255037506,
+      "peak_rear_time_s": 438.0,
+      "final_rear_K": 331.28821641159846,
+      "horizon_s": 1800.0,
+      "KS_K": 367.99999767577714,
+      "reserve_K": 5,
+      "actual_margin_K": 6.788937449624939,
+      "actual_violation_K": 0.0,
+      "reserve_margin_K": 2.3242228621711547e-06,
+      "reserve_violation_K": 0.0,
+      "actual_thermal_feasible": true,
+      "reserve_thermal_feasible": true,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1715919.0836459987,
+      "net_absorbed_J_m2": 84080.91635400124,
+      "heating_radiated_J_m2": 1392846.6198589993,
+      "heating_absorbed_J_m2": 407153.38014100067,
+      "stored_J_m2": 84080.91635400719,
+      "energy_error_J_m2": -5.951733328402042e-09,
+      "relative_energy_error": 3.3065185157789124e-15,
+      "max_step_energy_error_J_m2": 5.866240826435387e-10,
+      "max_residual_norm": 2.9309016775957817e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 838.993302345436,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 366.2152560941305,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        22.34390592926401,
+        1.059904775630445
+      ],
+      "mass_kg_m2": 4.177602231854762,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 3.7355979050820076e-14
+    },
+    "source": {
+      "peak_exposed_K": 838.993302345436,
+      "peak_rear_K": 366.21106255037506,
+      "peak_rear_time_s": 438.0,
+      "final_rear_K": 331.28821641159846,
+      "horizon_s": 1800.0,
+      "KS_K": 367.99999767577714,
+      "reserve_K": 5,
+      "actual_margin_K": 6.788937449624939,
+      "actual_violation_K": 0.0,
+      "reserve_margin_K": 2.3242228621711547e-06,
+      "reserve_violation_K": 0.0,
+      "actual_thermal_feasible": true,
+      "reserve_thermal_feasible": true,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1715919.0836459987,
+      "net_absorbed_J_m2": 84080.91635400124,
+      "heating_radiated_J_m2": 1392846.6198589993,
+      "heating_absorbed_J_m2": 407153.38014100067,
+      "stored_J_m2": 84080.91635400719,
+      "energy_error_J_m2": -5.951733328402042e-09,
+      "relative_energy_error": 3.3065185157789124e-15,
+      "max_step_energy_error_J_m2": 5.866240826435387e-10,
+      "max_residual_norm": 2.9309016775957817e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 838.993302345436,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 366.2152560941305,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        22.34390592926401,
+        1.059904775630445
+      ],
+      "mass_kg_m2": 4.177602231854762,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 3.7355979050820076e-14
+    }
+  },
+  {
+    "key": "C_constant_300_A1_sqp",
+    "profile": "C",
+    "model": "constant",
+    "x": [
+      1.5301614041495717,
+      0.6967748216906383,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "catalog": [
+      {
+        "id": "myers2000_aetb8",
+        "name": "AETB-8",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      },
+      {
+        "id": "hanemann2025_pekk_a",
+        "name": "Printed PEKK-A",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      }
+    ],
+    "mass_kg_m2": 4.2373012973786635,
+    "stationarity_residual": 0.0,
+    "own": {
+      "peak_exposed_K": 722.9436991510835,
+      "peak_rear_K": 366.2621296330428,
+      "peak_rear_time_s": 492.0,
+      "final_rear_K": 330.4966943517991,
+      "horizon_s": 1800.0,
+      "KS_K": 368.0000000000236,
+      "reserve_K": 5,
+      "actual_margin_K": 6.737870366957225,
+      "actual_violation_K": 0.0,
+      "reserve_margin_K": -2.3590018827235326e-11,
+      "reserve_violation_K": 2.3590018827235326e-11,
+      "actual_thermal_feasible": true,
+      "reserve_thermal_feasible": true,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1721590.8420181954,
+      "net_absorbed_J_m2": 78409.15798180476,
+      "heating_radiated_J_m2": 1499191.548630455,
+      "heating_absorbed_J_m2": 300808.4513695452,
+      "stored_J_m2": 78409.15798183685,
+      "energy_error_J_m2": -3.208697307854891e-08,
+      "relative_energy_error": 1.7826096154749393e-14,
+      "max_step_energy_error_J_m2": 2.0957600099791307e-09,
+      "max_residual_norm": 3.2479202882937174e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 722.9436991510835,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 366.2684752751077,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        22.952421062243577,
+        1.0451622325359575
+      ],
+      "mass_kg_m2": 4.237301297378667,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 1.795140431366033e-14
+    },
+    "source": {
+      "peak_exposed_K": 709.1604580097339,
+      "peak_rear_K": 374.79972908168315,
+      "peak_rear_time_s": 522.0,
+      "final_rear_K": 337.6972021238512,
+      "horizon_s": 1800.0,
+      "KS_K": 376.55315416236135,
+      "reserve_K": 5,
+      "actual_margin_K": -1.7997290816831537,
+      "actual_violation_K": 1.7997290816831537,
+      "reserve_margin_K": -8.553154162361352,
+      "reserve_violation_K": 8.553154162361352,
+      "actual_thermal_feasible": false,
+      "reserve_thermal_feasible": false,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1695387.0624874348,
+      "net_absorbed_J_m2": 104612.93751256514,
+      "heating_radiated_J_m2": 1408995.3793612737,
+      "heating_absorbed_J_m2": 391004.62063872616,
+      "stored_J_m2": 104612.93751256526,
+      "energy_error_J_m2": -1.1641532182693481e-10,
+      "relative_energy_error": 6.467517879274156e-17,
+      "max_step_energy_error_J_m2": 1.5370460459962487e-10,
+      "max_residual_norm": 3.227421189149937e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 709.1604580097339,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 374.80549946219696,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        22.952421062243577,
+        1.0451622325359575
+      ],
+      "mass_kg_m2": 4.237301297378667,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 3.117747837677598e-14
+    }
+  },
+  {
+    "key": "C_dependent_300_A1",
+    "profile": "C",
+    "model": "dependent",
+    "x": [
+      1.6,
+      0.8250320929714406,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "catalog": [
+      {
+        "id": "myers2000_aetb8",
+        "name": "AETB-8",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      },
+      {
+        "id": "hanemann2025_pekk_a",
+        "name": "Printed PEKK-A",
+        "status": "direct",
+        "distance": 0.0,
+        "distance_over_spacing": 0.0,
+        "existence_score": 1.0
+      }
+    ],
+    "mass_kg_m2": 4.61010466072722,
+    "stationarity_residual": 0.0,
+    "own": {
+      "peak_exposed_K": 709.165741953135,
+      "peak_rear_K": 366.21186916225105,
+      "peak_rear_time_s": 570.0,
+      "final_rear_K": 337.75523897211093,
+      "horizon_s": 1800.0,
+      "KS_K": 367.99257128773064,
+      "reserve_K": 5,
+      "actual_margin_K": 6.788130837748952,
+      "actual_violation_K": 0.0,
+      "reserve_margin_K": 0.007428712269359039,
+      "reserve_violation_K": 0.0,
+      "actual_thermal_feasible": true,
+      "reserve_thermal_feasible": true,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1684103.0405215612,
+      "net_absorbed_J_m2": 115896.95947843906,
+      "heating_radiated_J_m2": 1409106.064455761,
+      "heating_absorbed_J_m2": 390893.93554423883,
+      "stored_J_m2": 115896.95947843908,
+      "energy_error_J_m2": -1.4551915228366852e-11,
+      "relative_energy_error": 8.084397349092695e-18,
+      "max_step_energy_error_J_m2": 1.268745108973235e-10,
+      "max_residual_norm": 2.4186444567321194e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 709.165741953135,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 366.21815065244397,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        24.0,
+        1.237548139457161
+      ],
+      "mass_kg_m2": 4.6101046607272265,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 3.9217411540448664e-14
+    },
+    "source": {
+      "peak_exposed_K": 709.165741953135,
+      "peak_rear_K": 366.21186916225105,
+      "peak_rear_time_s": 570.0,
+      "final_rear_K": 337.75523897211093,
+      "horizon_s": 1800.0,
+      "KS_K": 367.99257128773064,
+      "reserve_K": 5,
+      "actual_margin_K": 6.788130837748952,
+      "actual_violation_K": 0.0,
+      "reserve_margin_K": 0.007428712269359039,
+      "reserve_violation_K": 0.0,
+      "actual_thermal_feasible": true,
+      "reserve_thermal_feasible": true,
+      "incident_J_m2": 1800000.0,
+      "radiated_J_m2": 1684103.0405215612,
+      "net_absorbed_J_m2": 115896.95947843906,
+      "heating_radiated_J_m2": 1409106.064455761,
+      "heating_absorbed_J_m2": 390893.93554423883,
+      "stored_J_m2": 115896.95947843908,
+      "energy_error_J_m2": -1.4551915228366852e-11,
+      "relative_energy_error": 8.084397349092695e-18,
+      "max_step_energy_error_J_m2": 1.268745108973235e-10,
+      "max_residual_norm": 2.4186444567321194e-09,
+      "layer_temperature_ranges": [
+        {
+          "layer": 0,
+          "material": "AETB-8 rigid tile",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1533.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 709.165741953135,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "Kimya PEKK-A, MEX-printed quasi-amorphous",
+          "supported_min_K": 300.0,
+          "supported_max_K": 413.15,
+          "property_basis": "explicit source-paired catalog model",
+          "min_K": 303.15,
+          "max_K": 366.21815065244397,
+          "within_range": true
+        }
+      ],
+      "material_ids": [
+        "myers2000_aetb8",
+        "hanemann2025_pekk_a"
+      ],
+      "thickness_mm": [
+        24.0,
+        1.237548139457161
+      ],
+      "mass_kg_m2": 4.6101046607272265,
+      "geometric_feasible": true,
+      "service_feasible": true,
+      "peak_captured": true,
+      "full_relative_energy_error": 3.9217411540448664e-14
+    }
+  }
+]

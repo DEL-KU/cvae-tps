@@ -1,0 +1,274 @@
+{
+  "source_report_sha256": "d677a2f23c237790bc851a6367e09096638e334d9d4382b77f4b61d4d6e41798",
+  "protocol": "alternating",
+  "grouping": "five_families",
+  "distance_mode": "anchor_normalized",
+  "points": [
+    {
+      "property": "k",
+      "model_id": "myers2000_aetb12",
+      "family": "F1",
+      "transfer_RMS_percent": 5.6711301180383344,
+      "n_held_out": 3
+    },
+    {
+      "property": "k",
+      "model_id": "myers2000_aetb8",
+      "family": "F1",
+      "transfer_RMS_percent": 1.4021946529882245,
+      "n_held_out": 3
+    },
+    {
+      "property": "k",
+      "model_id": "myers2000_cerrachrome",
+      "family": "F1",
+      "transfer_RMS_percent": 10.437111051420922,
+      "n_held_out": 4
+    },
+    {
+      "property": "k",
+      "model_id": "myers2000_li900",
+      "family": "F1",
+      "transfer_RMS_percent": 3.5299173117953297,
+      "n_held_out": 3
+    },
+    {
+      "property": "k",
+      "model_id": "myers2000_qfelt6_tabi",
+      "family": "F1",
+      "transfer_RMS_percent": 11.11638291707164,
+      "n_held_out": 3
+    },
+    {
+      "property": "k",
+      "model_id": "myers2000_rcg",
+      "family": "F1",
+      "transfer_RMS_percent": 20.035548458766744,
+      "n_held_out": 1
+    },
+    {
+      "property": "k",
+      "model_id": "myers2000_saffil",
+      "family": "F1",
+      "transfer_RMS_percent": 17.44464550292792,
+      "n_held_out": 4
+    },
+    {
+      "property": "k",
+      "model_id": "myers2000_tufi",
+      "family": "F1",
+      "transfer_RMS_percent": 55.91553849807698,
+      "n_held_out": 4
+    },
+    {
+      "property": "k",
+      "model_id": "williams1992_li2200",
+      "family": "F1",
+      "transfer_RMS_percent": 6.031683754444736,
+      "n_held_out": 3
+    },
+    {
+      "property": "k",
+      "model_id": "jardin2020_42crmo4",
+      "family": "F2",
+      "transfer_RMS_percent": 3.814307907281758,
+      "n_held_out": 1
+    },
+    {
+      "property": "k",
+      "model_id": "myers2000_in617",
+      "family": "F2",
+      "transfer_RMS_percent": 2.5751081054648015,
+      "n_held_out": 1
+    },
+    {
+      "property": "k",
+      "model_id": "williams1992_al2024",
+      "family": "F2",
+      "transfer_RMS_percent": 1.3009253902670426,
+      "n_held_out": 1
+    },
+    {
+      "property": "k",
+      "model_id": "williams1992_al2219",
+      "family": "F2",
+      "transfer_RMS_percent": 1.0754655368312958,
+      "n_held_out": 1
+    },
+    {
+      "property": "k",
+      "model_id": "hanemann2025_pekk_a",
+      "family": "F3",
+      "transfer_RMS_percent": 6.02585908902427,
+      "n_held_out": 3
+    },
+    {
+      "property": "k",
+      "model_id": "ohlhorst1997_boeing_rohr_t300_hybrid",
+      "family": "F5",
+      "transfer_RMS_percent": 5.008238398861825,
+      "n_held_out": 6
+    },
+    {
+      "property": "k",
+      "model_id": "ohlhorst1997_larc7a",
+      "family": "F5",
+      "transfer_RMS_percent": 8.727171764962414,
+      "n_held_out": 6
+    },
+    {
+      "property": "k",
+      "model_id": "ohlhorst1997_larc7c",
+      "family": "F5",
+      "transfer_RMS_percent": 7.555978403308478,
+      "n_held_out": 6
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_aetb12",
+      "family": "F1",
+      "transfer_RMS_percent": 4.365676182404519,
+      "n_held_out": 3
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_aetb8",
+      "family": "F1",
+      "transfer_RMS_percent": 1.8611098506369006,
+      "n_held_out": 3
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_cerrachrome",
+      "family": "F1",
+      "transfer_RMS_percent": 2.683363672335325,
+      "n_held_out": 4
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_li900",
+      "family": "F1",
+      "transfer_RMS_percent": 0.8809870618516599,
+      "n_held_out": 3
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_qfelt6_tabi",
+      "family": "F1",
+      "transfer_RMS_percent": 1.238116394914629,
+      "n_held_out": 3
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_rcg",
+      "family": "F1",
+      "transfer_RMS_percent": 0.6283889051213946,
+      "n_held_out": 1
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_saffil",
+      "family": "F1",
+      "transfer_RMS_percent": 1.6117291099099607,
+      "n_held_out": 3
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_tufi",
+      "family": "F1",
+      "transfer_RMS_percent": 22.696155166024603,
+      "n_held_out": 4
+    },
+    {
+      "property": "cp",
+      "model_id": "williams1992_li2200",
+      "family": "F1",
+      "transfer_RMS_percent": 1.017305564058697,
+      "n_held_out": 3
+    },
+    {
+      "property": "cp",
+      "model_id": "jardin2020_42crmo4",
+      "family": "F2",
+      "transfer_RMS_percent": 2.2246370013432646,
+      "n_held_out": 1
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_in617",
+      "family": "F2",
+      "transfer_RMS_percent": 1.5152833776531616,
+      "n_held_out": 1
+    },
+    {
+      "property": "cp",
+      "model_id": "williams1992_al2024",
+      "family": "F2",
+      "transfer_RMS_percent": 1.3529713962142136,
+      "n_held_out": 1
+    },
+    {
+      "property": "cp",
+      "model_id": "williams1992_al2219",
+      "family": "F2",
+      "transfer_RMS_percent": 0.8957469509370832,
+      "n_held_out": 1
+    },
+    {
+      "property": "cp",
+      "model_id": "hanemann2025_pekk_a",
+      "family": "F3",
+      "transfer_RMS_percent": 0.8394554568576459,
+      "n_held_out": 3
+    },
+    {
+      "property": "cp",
+      "model_id": "myers2000_rtv",
+      "family": "F3",
+      "transfer_RMS_percent": 12.663966957881092,
+      "n_held_out": 1
+    },
+    {
+      "property": "cp",
+      "model_id": "stegelmann2018_ultem_1000",
+      "family": "F3",
+      "transfer_RMS_percent": 2.2107520019102522,
+      "n_held_out": 1
+    },
+    {
+      "property": "cp",
+      "model_id": "stegelmann2018_ultem_9075",
+      "family": "F3",
+      "transfer_RMS_percent": 0.8073707050993078,
+      "n_held_out": 1
+    },
+    {
+      "property": "cp",
+      "model_id": "stegelmann2018_ultem_crs_5001",
+      "family": "F3",
+      "transfer_RMS_percent": 8.340848708841694,
+      "n_held_out": 1
+    },
+    {
+      "property": "cp",
+      "model_id": "ohlhorst1997_boeing_rohr_t300_hybrid",
+      "family": "F5",
+      "transfer_RMS_percent": 1.341282377254041,
+      "n_held_out": 6
+    },
+    {
+      "property": "cp",
+      "model_id": "ohlhorst1997_larc7a",
+      "family": "F5",
+      "transfer_RMS_percent": 0.630568566161688,
+      "n_held_out": 6
+    },
+    {
+      "property": "cp",
+      "model_id": "ohlhorst1997_larc7c",
+      "family": "F5",
+      "transfer_RMS_percent": 0.4279719885491243,
+      "n_held_out": 6
+    }
+  ]
+}

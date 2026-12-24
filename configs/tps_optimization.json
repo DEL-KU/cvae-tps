@@ -1,0 +1,90 @@
+{
+  "checkpoint_directory": "artifacts/cvae",
+  "rbf_bandwidths": {
+    "Thermal insulation": 0.18260978717849913,
+    "Structural backing": 4.361015817038986
+  },
+  "roles": {
+    "Thermal insulation": {
+      "myers2000_li900": {
+        "label": "LI-900",
+        "rationale": "Rigid silica insulation tile used in the existing verification stack.",
+        "service_max_K": 1533.15,
+        "service_basis": "Myers et al. source-system operational limit for LI-900."
+      },
+      "myers2000_aetb8": {
+        "label": "AETB-8",
+        "rationale": "Lower-density alumina-enhanced rigid thermal barrier tile.",
+        "service_max_K": 1644.261111111111,
+        "service_basis": "Myers et al. source-system operational limit for AETB-8."
+      },
+      "myers2000_aetb12": {
+        "label": "AETB-12",
+        "rationale": "Denser grade of the alumina-enhanced rigid thermal barrier tile.",
+        "service_max_K": 1644.261111111111,
+        "service_basis": "Myers et al. source-system operational limit for AETB-12."
+      }
+    },
+    "Structural backing": {
+      "myers2000_ti64": {
+        "label": "Ti-6Al-4V",
+        "rationale": "Protected metallic backing from the existing verification stack."
+      },
+      "williams1992_al2219": {
+        "label": "Al 2219-T8XX",
+        "rationale": "Alternative light alloy sheet for the protected backing position.",
+        "service_max_K": 450.0,
+        "service_basis": "Williams et al. source maximum of 810 degrees Rankine."
+      },
+      "kurz2021_peek_plate": {
+        "label": "NASA THERMIC PEEK",
+        "rationale": "Protected plate backing. The through-plate source fit describes the tested PEEK plate with unspecified grade and processing."
+      },
+      "hanemann2025_pekk_a": {
+        "label": "Printed PEKK-A",
+        "rationale": "Protected quasi-amorphous printed backing. Use the through-disk thermal fit for the reported material state."
+      },
+      "ohlhorst1997_larc7a": {
+        "label": "LaRC 7A carbon-carbon",
+        "rationale": "A representative seven-ply composite with through-thickness data. Screened as a protected backing in a stipulated nonoxidizing environment."
+      }
+    }
+  },
+  "layers": [
+    {
+      "role": "Thermal insulation",
+      "baseline_material": "myers2000_li900",
+      "baseline_thickness_mm": 15,
+      "thickness_bounds_mm": [8, 24],
+      "elements": 8
+    },
+    {
+      "role": "Structural backing",
+      "baseline_material": "myers2000_ti64",
+      "baseline_thickness_mm": 1.5,
+      "thickness_bounds_mm": [0.4, 2.5],
+      "elements": 3
+    }
+  ],
+  "loading": {
+    "initial_and_ambient_K": 303.15,
+    "peak_incident_flux_W_m2": 30000,
+    "pulse_duration_s": 120,
+    "emissivity": 0.85,
+    "time_segments_s": [[120, 6], [600, 12], [1800, 24]]
+  },
+  "constraints": {
+    "allowable_rear_K": 373,
+    "ks_kappa": 600,
+    "ks_reserve_K": 5,
+    "verification_ks_reserve_K": 4,
+    "minimum_support_width_K": 25,
+    "maximum_total_thickness_mm": 26
+  },
+  "optimizer": {
+    "move_fraction": 0.25,
+    "max_iterations": 38,
+    "step_tolerance": 0.00025,
+    "enthalpy_order": 32
+  }
+}

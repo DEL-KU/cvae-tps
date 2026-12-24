@@ -1,0 +1,256 @@
+{
+  "settings": {
+    "base_config": "configs/tps_optimization.json",
+    "example1_starts": "artifacts/example_01_material_and_thickness/design_summary.csv",
+    "reference_temperature_K": 300,
+    "duration_scale": {
+      "A": 0.5,
+      "B": 1.0,
+      "C": 2.0
+    },
+    "time_segments_s": [
+      [
+        240,
+        3
+      ],
+      [
+        600,
+        12
+      ],
+      [
+        1800,
+        24
+      ]
+    ],
+    "extended_horizon_s": 3600,
+    "spatial_refinement": 2,
+    "temporal_refinement": 2
+  },
+  "base_config": {
+    "checkpoint_directory": "artifacts/cvae",
+    "rbf_bandwidths": {
+      "Thermal insulation": 0.18260978717849913,
+      "Structural backing": 4.361015817038986
+    },
+    "roles": {
+      "Thermal insulation": {
+        "myers2000_li900": {
+          "label": "LI-900",
+          "rationale": "Rigid silica insulation tile used in the existing verification stack.",
+          "service_max_K": 1533.15,
+          "service_basis": "Myers et al. source-system operational limit for LI-900."
+        },
+        "myers2000_aetb8": {
+          "label": "AETB-8",
+          "rationale": "Lower-density alumina-enhanced rigid thermal barrier tile.",
+          "service_max_K": 1644.261111111111,
+          "service_basis": "Myers et al. source-system operational limit for AETB-8."
+        },
+        "myers2000_aetb12": {
+          "label": "AETB-12",
+          "rationale": "Denser grade of the alumina-enhanced rigid thermal barrier tile.",
+          "service_max_K": 1644.261111111111,
+          "service_basis": "Myers et al. source-system operational limit for AETB-12."
+        }
+      },
+      "Structural backing": {
+        "myers2000_ti64": {
+          "label": "Ti-6Al-4V",
+          "rationale": "Protected metallic backing from the existing verification stack."
+        },
+        "williams1992_al2219": {
+          "label": "Al 2219-T8XX",
+          "rationale": "Alternative light alloy sheet for the protected backing position.",
+          "service_max_K": 450.0,
+          "service_basis": "Williams et al. source maximum of 810 degrees Rankine."
+        },
+        "kurz2021_peek_plate": {
+          "label": "NASA THERMIC PEEK",
+          "rationale": "Protected plate backing. The through-plate source fit describes the tested PEEK plate with unspecified grade and processing."
+        },
+        "hanemann2025_pekk_a": {
+          "label": "Printed PEKK-A",
+          "rationale": "Protected quasi-amorphous printed backing. Use the through-disk thermal fit for the reported material state."
+        },
+        "ohlhorst1997_larc7a": {
+          "label": "LaRC 7A carbon-carbon",
+          "rationale": "A representative seven-ply composite with through-thickness data. Screened as a protected backing in a stipulated nonoxidizing environment."
+        }
+      }
+    },
+    "layers": [
+      {
+        "role": "Thermal insulation",
+        "baseline_material": "myers2000_li900",
+        "baseline_thickness_mm": 15,
+        "thickness_bounds_mm": [
+          8,
+          24
+        ],
+        "elements": 8
+      },
+      {
+        "role": "Structural backing",
+        "baseline_material": "myers2000_ti64",
+        "baseline_thickness_mm": 1.5,
+        "thickness_bounds_mm": [
+          0.4,
+          2.5
+        ],
+        "elements": 3
+      }
+    ],
+    "loading": {
+      "initial_and_ambient_K": 303.15,
+      "peak_incident_flux_W_m2": 30000,
+      "pulse_duration_s": 120,
+      "emissivity": 0.85,
+      "time_segments_s": [
+        [
+          120,
+          6
+        ],
+        [
+          600,
+          12
+        ],
+        [
+          1800,
+          24
+        ]
+      ]
+    },
+    "constraints": {
+      "allowable_rear_K": 373,
+      "ks_kappa": 600,
+      "ks_reserve_K": 5,
+      "verification_ks_reserve_K": 4,
+      "minimum_support_width_K": 25,
+      "maximum_total_thickness_mm": 26
+    },
+    "optimizer": {
+      "move_fraction": 0.25,
+      "max_iterations": 38,
+      "step_tolerance": 0.00025,
+      "enthalpy_order": 32
+    }
+  },
+  "sha256": {
+    "configs/tps_optimization.json": "ed2007f4b26c7864edbb4f30c647a48b452c66d89f9703180daf5f86b960496f",
+    "artifacts/example_01_material_and_thickness/design_summary.csv": "6e27d01b0d1e701069ba5404f7b67ab89a256baae19ca847341d44653e254a8c",
+    "artifacts/cvae/model.pt": "39eb710c960b262f5f9e4273cc2f159150b59352b601f69a3808c2f6ca975353"
+  },
+  "material_ids": [
+    [
+      "myers2000_li900",
+      "myers2000_aetb8",
+      "myers2000_aetb12"
+    ],
+    [
+      "myers2000_ti64",
+      "williams1992_al2219",
+      "kurz2021_peek_plate",
+      "hanemann2025_pekk_a",
+      "ohlhorst1997_larc7a"
+    ]
+  ],
+  "material_support_K": {
+    "myers2000_li900": [
+      116.66666666666669,
+      1533.15
+    ],
+    "myers2000_aetb8": [
+      255.55555555555554,
+      1644.261111111111
+    ],
+    "myers2000_aetb12": [
+      255.55555555555554,
+      1644.261111111111
+    ],
+    "myers2000_ti64": [
+      33.33333333333334,
+      1144.4444444444443
+    ],
+    "williams1992_al2219": [
+      297.22222222222223,
+      450.0
+    ],
+    "kurz2021_peek_plate": [
+      300.0,
+      525.0
+    ],
+    "hanemann2025_pekk_a": [
+      298.15,
+      413.15
+    ],
+    "ohlhorst1997_larc7a": [
+      296.15,
+      1937.15
+    ]
+  },
+  "role_support_K": [
+    [
+      255.55555555555554,
+      1533.15
+    ],
+    [
+      300.0,
+      413.15
+    ]
+  ],
+  "matched_initial_designs": {
+    "A1": [
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "A2": [
+      1.4161399167920876,
+      1.1509968254375575,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "A3": [
+      1.3419602560910655,
+      0.7630030220484825,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "profiles": {
+    "A": {
+      "scale": 0.5,
+      "pulse_s": 60.0,
+      "peak_W_m2": 60000.0
+    },
+    "B": {
+      "scale": 1.0,
+      "pulse_s": 120.0,
+      "peak_W_m2": 30000.0
+    },
+    "C": {
+      "scale": 2.0,
+      "pulse_s": 240.0,
+      "peak_W_m2": 15000.0
+    }
+  },
+  "mma": {
+    "move_fraction": 0.25,
+    "max_iterations": 40,
+    "step_tolerance": 0.00025
+  },
+  "max_solves": 50
+}

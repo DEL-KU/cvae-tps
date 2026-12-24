@@ -1,0 +1,178 @@
+{
+  "backend": "scipy",
+  "source": "https://ntrs.nasa.gov/api/citations/20000062016/downloads/20000062016.pdf",
+  "layer_labels": [
+    "RCG coating",
+    "LI-900",
+    "RTV (hot)",
+    "Nomex felt",
+    "RTV (rear)",
+    "Ti-6Al-4V"
+  ],
+  "coating_thickness_source": "NASA/TM-2000-210289, Table 47: top coating 0.012 in",
+  "thicknesses_m": [
+    0.00030480000000000004,
+    0.025,
+    0.0002,
+    0.004,
+    0.0002,
+    0.0015
+  ],
+  "elements": [
+    4,
+    60,
+    4,
+    12,
+    4,
+    6
+  ],
+  "initial_K": 298.15,
+  "ambient_K": 298.15,
+  "emissivity": 0.85,
+  "pulse": {
+    "shape": "synthetic sin^2",
+    "peak_W_m2": 60000.0,
+    "duration_s": 180.0
+  },
+  "final_time_s": 1200.0,
+  "boundary_conditions": "absorbed flux minus radiation; adiabatic rear",
+  "average_definition": "integral T dx / total thickness",
+  "cases": {
+    "fixed": {
+      "range_audit": [
+        {
+          "layer": 0,
+          "material": "LI-900 reaction-cured glass (RCG) coating",
+          "supported_min_K": 294.44444444444446,
+          "supported_max_K": 1366.6666666666667,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 1036.6048579250619,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "LI-900 silica insulation",
+          "supported_min_K": 116.66666666666667,
+          "supported_max_K": 1922.2222222222222,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 1035.054255239132,
+          "within_range": true
+        },
+        {
+          "layer": 2,
+          "material": "RTV silicone adhesive",
+          "supported_min_K": 177.77777777777777,
+          "supported_max_K": 533.3333333333334,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 347.78696592737066,
+          "within_range": true
+        },
+        {
+          "layer": 3,
+          "material": "Nomex felt (RTV-coated effective properties)",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1372.2222222222222,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 347.61537498388964,
+          "within_range": true
+        },
+        {
+          "layer": 4,
+          "material": "RTV silicone adhesive",
+          "supported_min_K": 177.77777777777777,
+          "supported_max_K": 533.3333333333334,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 329.4167143213717,
+          "within_range": true
+        },
+        {
+          "layer": 5,
+          "material": "Ti-6Al-4V backing",
+          "supported_min_K": 33.333333333333336,
+          "supported_max_K": 1144.4444444444443,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 329.4165719014289,
+          "within_range": true
+        }
+      ],
+      "relative_energy_balance_error": 1.1183416332911562e-14,
+      "peak_surface_C": 763.4548579250619,
+      "peak_backing_C": 56.266542605531924,
+      "final_average_C": 49.02340453643484
+    },
+    "dependent": {
+      "range_audit": [
+        {
+          "layer": 0,
+          "material": "LI-900 reaction-cured glass (RCG) coating",
+          "supported_min_K": 294.44444444444446,
+          "supported_max_K": 1366.6666666666667,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 1016.5908667606949,
+          "within_range": true
+        },
+        {
+          "layer": 1,
+          "material": "LI-900 silica insulation",
+          "supported_min_K": 116.66666666666667,
+          "supported_max_K": 1922.2222222222222,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 1014.9321961631248,
+          "within_range": true
+        },
+        {
+          "layer": 2,
+          "material": "RTV silicone adhesive",
+          "supported_min_K": 177.77777777777777,
+          "supported_max_K": 533.3333333333334,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 371.39600496845384,
+          "within_range": true
+        },
+        {
+          "layer": 3,
+          "material": "Nomex felt (RTV-coated effective properties)",
+          "supported_min_K": 255.55555555555554,
+          "supported_max_K": 1372.2222222222222,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 371.0873233968371,
+          "within_range": true
+        },
+        {
+          "layer": 4,
+          "material": "RTV silicone adhesive",
+          "supported_min_K": 177.77777777777777,
+          "supported_max_K": 533.3333333333334,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 346.26049500031365,
+          "within_range": true
+        },
+        {
+          "layer": 5,
+          "material": "Ti-6Al-4V backing",
+          "supported_min_K": 33.333333333333336,
+          "supported_max_K": 1144.4444444444443,
+          "property_basis": "published engineering tables",
+          "min_K": 298.15,
+          "max_K": 346.2601733499524,
+          "within_range": true
+        }
+      ],
+      "relative_energy_balance_error": 1.4088409780352203e-14,
+      "peak_surface_C": 743.4408667606949,
+      "peak_backing_C": 73.11015505352185,
+      "final_average_C": 62.30431004235129
+    }
+  }
+}

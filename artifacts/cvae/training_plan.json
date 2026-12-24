@@ -1,0 +1,96 @@
+{
+  "status": "final_fixed_duration_fit",
+  "architecture": {
+    "latent_dim": 3,
+    "hidden_sizes": [
+      32
+    ],
+    "activation": "silu",
+    "beta": 0.001
+  },
+  "steps": 9000,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "optimizer_parameters": {
+    "b1": 0.9,
+    "b2": 0.999,
+    "eps": 1e-08
+  },
+  "record_every": 250,
+  "batch": "full catalog",
+  "samples_per_material": 64,
+  "jax_version": "0.11.2",
+  "dtype": "float64",
+  "checkpoint_selection": "fixed final step; no validation set or checkpoint selection",
+  "catalog_file": "catalog.json",
+  "catalog_sha256": "506d02094d8a934fce14dd967287bc930cfe2a83fee53b11af8de3e291317efb",
+  "parameter_count": 783,
+  "format": "cvae-jax-npz-v1",
+  "seed": 42,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "preprocessing": {
+    "temperature_bounds_K": [
+      33.33333333333334,
+      1937.15
+    ],
+    "log_mean": [
+      0.5303439928763226,
+      2.868331338711631,
+      3.2342588277828055
+    ],
+    "log_scale": [
+      1.2050533940357713,
+      0.3279682262672253,
+      0.7163950240386062
+    ],
+    "property_order": [
+      "k",
+      "cp",
+      "rho"
+    ],
+    "fitted_material_ids": [
+      "hanemann2025_pekk_a",
+      "jardin2020_42crmo4",
+      "jardin2020_m4",
+      "kurz2021_peek_plate",
+      "myers2000_aetb12",
+      "myers2000_aetb8",
+      "myers2000_cerrachrome",
+      "myers2000_in617",
+      "myers2000_li900",
+      "myers2000_nomex_rtv",
+      "myers2000_qfelt6_tabi",
+      "myers2000_rcg",
+      "myers2000_rtv",
+      "myers2000_saffil",
+      "myers2000_ti64",
+      "myers2000_tufi",
+      "ohlhorst1997_boeing_rohr_t300_hybrid",
+      "ohlhorst1997_larc7a",
+      "ohlhorst1997_larc7c",
+      "stegelmann2018_ultem_1000",
+      "stegelmann2018_ultem_9075",
+      "stegelmann2018_ultem_crs_5001",
+      "williams1992_al2024",
+      "williams1992_al2219",
+      "williams1992_li2200",
+      "hust1971_aerospace_004",
+      "hust1971_aerospace_003",
+      "hay2022_refractory_004",
+      "hay2022_refractory_006",
+      "cezairliyan1970_molybdenum_001_cp_mass",
+      "cezairliyan1971_niobium_001_cp_mass",
+      "cezairliyan1971_tantalum_001_cp_mass",
+      "hust1971_aerospace_001",
+      "cezairliyan1971_tungsten_001_cp_mass",
+      "hay2022_refractory_005"
+    ],
+    "fitted_catalog_sha256": "506d02094d8a934fce14dd967287bc930cfe2a83fee53b11af8de3e291317efb",
+    "temperature_transform": "(T - lower_bound) / (upper_bound - lower_bound)",
+    "property_transform": "(log10(property_SI) - log_mean) / log_scale"
+  }
+}

@@ -1,0 +1,26 @@
+study,metric,value,units,quadrature_points
+spatial convergence,Estimated time step error fraction,0.007110742498724068,dimensionless,
+temporal convergence,Estimated element size error fraction,0.020356712118952607,dimensionless,
+CVAE energy balance,Maximum normalized cumulative energy imbalance,4.1782075035853525e-14,dimensionless,
+LI-900 silica insulation,Minimum temperature across verified cases,298.15,K,
+LI-900 silica insulation,Maximum temperature across verified cases,836.0868800252787,K,
+Ti-6Al-4V,Minimum temperature across verified cases,298.15,K,
+Ti-6Al-4V,Maximum temperature across verified cases,360.15729167024523,K,
+Enthalpy quadrature,Time-averaged rear temperature,333.4418971863999,K,32
+Enthalpy quadrature,Latent-only directional derivative,-9.291969828961427,K,32
+Enthalpy quadrature,Thickness-only directional derivative,-40.90324712471592,K,32
+Enthalpy quadrature,Combined directional derivative,-35.4933782910752,K,32
+Enthalpy quadrature,Absolute response difference vs. 128 points,5.684341886080802e-14,K,32
+Enthalpy quadrature,Relative gradient difference vs. 128 points,5.012214366428497e-14,dimensionless,32
+Enthalpy quadrature,Time-averaged rear temperature,333.44189718639996,K,64
+Enthalpy quadrature,Latent-only directional derivative,-9.291969828961356,K,64
+Enthalpy quadrature,Thickness-only directional derivative,-40.90324712471575,K,64
+Enthalpy quadrature,Combined directional derivative,-35.49337829107503,K,64
+Enthalpy quadrature,Absolute response difference vs. 128 points,0.0,K,64
+Enthalpy quadrature,Relative gradient difference vs. 128 points,4.468196746929992e-14,dimensionless,64
+Enthalpy quadrature,Time-averaged rear temperature,333.44189718639996,K,128
+Enthalpy quadrature,Latent-only directional derivative,-9.29196982896096,K,128
+Enthalpy quadrature,Thickness-only directional derivative,-40.90324712471409,K,128
+Enthalpy quadrature,Combined directional derivative,-35.49337829107358,K,128
+Enthalpy quadrature,Absolute response difference vs. 128 points,0.0,K,128
+Enthalpy quadrature,Relative gradient difference vs. 128 points,0.0,dimensionless,128

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvae-tps"
+version = "0.1.0"
+description = "Thermal material models, finite element analysis, and TPS design in JAX"
+requires-python = ">=3.11"
+dependencies = ["jax>=0.4.35,<0.12", "numpy>=1.26,<3", "scipy>=1.12,<2"]
+
+[project.optional-dependencies]
+gpu = ["jax[cuda13]>=0.11.2,<0.12; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version >= '3.12'"]
+petsc = ["petsc4py>=3.19,<4; sys_platform == 'linux'"]
+test = ["pytest>=8,<10", "matplotlib>=3.8,<4"]
+plot = ["matplotlib>=3.8,<4", "pypdf>=5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cvae_tps*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src", "."]
+
+# Resolve the Linux-only extra on Windows without compiling PETSc for metadata.
+# Keep these requirements in sync with the petsc4py wheel metadata.
+[tool.uv]
+build-constraint-dependencies = ["petsc==3.26.0"]
+
+[[tool.uv.dependency-metadata]]
+name = "petsc4py"
+version = "3.26.0"
+requires-dist = ["numpy>=1.19", "petsc>=3.26,<3.27"]

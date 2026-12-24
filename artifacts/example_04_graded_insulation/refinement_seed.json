@@ -1,0 +1,170 @@
+{
+  "source": "../example_03_layer_sequencing/scalability.json",
+  "discretization": {
+    "fixed_elements": [
+      4,
+      4,
+      12,
+      4,
+      6
+    ],
+    "elements_per_sublayer": 60,
+    "time_segments_s": [
+      [
+        180,
+        1
+      ],
+      [
+        3600,
+        5
+      ]
+    ]
+  },
+  "discrete": {
+    "1": {
+      "best": {
+        "ids": [
+          0
+        ],
+        "sequence": [
+          "LI-900"
+        ],
+        "thickness_mm": [
+          25.0
+        ],
+        "insulation_mass": 3.604154259141031,
+        "peak_K": 346.26015505352177,
+        "active_minimum": 0,
+        "converged": true,
+        "tps_mass": 12.117634358362666,
+        "total_mm": 25.0,
+        "merged": [
+          [
+            "LI-900",
+            25.0
+          ]
+        ],
+        "physical_regions": 1,
+        "delta_to_cap_K": -5.684341886080802e-14,
+        "thermal_feasible": true,
+        "geometry_feasible": true,
+        "geometry_residuals": {
+          "total_mm": 0.0,
+          "minimum_mm": [
+            -24.0
+          ],
+          "upper_mm": [
+            0.0
+          ]
+        }
+      }
+    },
+    "2": {
+      "best": {
+        "ids": [
+          2,
+          0
+        ],
+        "sequence": [
+          "AETB-8",
+          "LI-900"
+        ],
+        "thickness_mm": [
+          9.79185315362629,
+          15.208146846373712
+        ],
+        "insulation_mass": 3.447303818036472,
+        "peak_K": 346.2601550535219,
+        "active_minimum": 0,
+        "converged": true,
+        "tps_mass": 11.960783917258107,
+        "total_mm": 25.0,
+        "merged": [
+          [
+            "AETB-8",
+            9.79185315362629
+          ],
+          [
+            "LI-900",
+            15.208146846373712
+          ]
+        ],
+        "physical_regions": 2,
+        "delta_to_cap_K": 5.684341886080802e-14,
+        "thermal_feasible": true,
+        "geometry_feasible": true,
+        "geometry_residuals": {
+          "total_mm": 0.0,
+          "minimum_mm": [
+            -8.79185315362629,
+            -14.208146846373712
+          ],
+          "upper_mm": [
+            -14.20814684637371,
+            -8.791853153626288
+          ]
+        }
+      }
+    },
+    "3": {
+      "best": {
+        "ids": [
+          3,
+          2,
+          0
+        ],
+        "sequence": [
+          "AETB-12",
+          "AETB-8",
+          "LI-900"
+        ],
+        "thickness_mm": [
+          1.0702370490702457,
+          15.967211275760729,
+          7.962551675169029
+        ],
+        "insulation_mass": 3.399814729051936,
+        "peak_K": 346.2601550631224,
+        "active_minimum": 0,
+        "converged": false,
+        "tps_mass": 11.913294828273571,
+        "total_mm": 25.000000000000004,
+        "merged": [
+          [
+            "AETB-12",
+            1.0702370490702457
+          ],
+          [
+            "AETB-8",
+            15.967211275760729
+          ],
+          [
+            "LI-900",
+            7.962551675169029
+          ]
+        ],
+        "physical_regions": 3,
+        "delta_to_cap_K": 9.60056922849617e-09,
+        "thermal_feasible": true,
+        "geometry_feasible": true,
+        "geometry_residuals": {
+          "total_mm": 3.552713678800501e-15,
+          "minimum_mm": [
+            -0.07023704907024575,
+            -14.967211275760729,
+            -6.962551675169029
+          ],
+          "upper_mm": [
+            -21.929762950929753,
+            -7.032788724239271,
+            -15.037448324830972
+          ]
+        }
+      }
+    }
+  },
+  "interface_locations_mm": [
+    1.0702370490702457,
+    17.037448324830976
+  ]
+}

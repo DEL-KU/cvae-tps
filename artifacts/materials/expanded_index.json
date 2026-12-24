@@ -1,0 +1,2067 @@
+{
+  "catalog": "../cvae/catalog.json",
+  "catalog_sha256": "506d02094d8a934fce14dd967287bc930cfe2a83fee53b11af8de3e291317efb",
+  "material_count": 35,
+  "families": {
+    "F3": 6,
+    "F2": 15,
+    "F1": 9,
+    "F4": 1,
+    "F5": 4
+  },
+  "reference_temperature_K": 300.0,
+  "style": {
+    "family_colors": {
+      "F1": "#B88710",
+      "F2": "#0072B2",
+      "F3": "#009E73",
+      "F4": "#AA4499",
+      "F5": "#D55E00"
+    },
+    "reference_temperature": 300.0,
+    "elevation": 20,
+    "azimuth": -63,
+    "envelope_alpha": 0.055,
+    "source_linewidth": 0.65,
+    "augmented_linewidth": 1.28,
+    "reference_linewidth": 1.4,
+    "grid_color": "#D9E0E5",
+    "grid_linewidth": 0.35,
+    "pane_color": "#FCFDFE"
+  },
+  "occupancy_step_K": 5,
+  "occupancy_policy": "Count 5 K slices containing each mesh vertex in the 300 K hull. Scale from each family's minimum and maximum count, then interpolate alpha. A constant count gives full opacity.",
+  "marker_policy": "Large filled circles and open diamonds mark 300 K. Small circles mark source table rows of displayed properties. Small open diamonds mark documented family-guided anchors of displayed properties.",
+  "envelope_policy": "Loft convex hulls between supported slices in log-property space. Split at every support boundary and require three distinct non-collinear points.",
+  "density_policy": "Fixed nominal density from the catalog.",
+  "display_units": {
+    "rho": "kg/m3",
+    "k": "W/(m K)",
+    "cp": "kJ/(kg K)",
+    "T": "K"
+  },
+  "projections": {
+    "expanded_ashby_rho_k_T": {
+      "materials": [
+        {
+          "model_id": "hanemann2025_pekk_a",
+          "family": "F3",
+          "temperature_range_K": [
+            298.15,
+            413.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            313.15,
+            333.15,
+            353.15,
+            373.15,
+            393.15,
+            413.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "jardin2020_42crmo4",
+          "family": "F2",
+          "temperature_range_K": [
+            298.15,
+            573.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            323.15,
+            373.15,
+            423.15,
+            473.15,
+            523.15,
+            573.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "jardin2020_m4",
+          "family": "F2",
+          "temperature_range_K": [
+            298.15,
+            573.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            373.15,
+            473.15,
+            573.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "kurz2021_peek_plate",
+          "family": "F3",
+          "temperature_range_K": [
+            300.0,
+            525.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_aetb12",
+          "family": "F1",
+          "temperature_range_K": [
+            255.55555555555554,
+            1644.261111111111
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            255.55555555555554,
+            394.44444444444446,
+            533.3333333333334,
+            672.2222222222222,
+            811.1111111111111,
+            950.0,
+            1088.888888888889,
+            1227.7777777777778,
+            1366.666666666667,
+            1505.5555555555557
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_aetb8",
+          "family": "F1",
+          "temperature_range_K": [
+            255.55555555555554,
+            1644.261111111111
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            255.55555555555554,
+            394.44444444444446,
+            533.3333333333334,
+            672.2222222222222,
+            811.1111111111111,
+            950.0,
+            1088.888888888889,
+            1227.7777777777778,
+            1366.666666666667,
+            1505.5555555555557
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_cerrachrome",
+          "family": "F1",
+          "temperature_range_K": [
+            366.6666666666667,
+            1588.8888888888891
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            366.6666666666667,
+            477.77777777777777,
+            588.8888888888889,
+            700.0,
+            811.1111111111111,
+            922.2222222222222,
+            1033.3333333333333,
+            1144.4444444444443,
+            1255.5555555555557,
+            1366.666666666667,
+            1477.7777777777778,
+            1588.8888888888891
+          ],
+          "reference_marker": null
+        },
+        {
+          "model_id": "myers2000_in617",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            1366.666666666667
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.8888888888889,
+            366.6666666666667,
+            477.77777777777777,
+            588.8888888888889,
+            700.0,
+            811.1111111111111,
+            922.2222222222222,
+            1033.3333333333333,
+            1144.4444444444443,
+            1255.5555555555557,
+            1366.666666666667
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_li900",
+          "family": "F1",
+          "temperature_range_K": [
+            116.66666666666669,
+            1533.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            116.66666666666669,
+            255.55555555555554,
+            394.44444444444446,
+            533.3333333333334,
+            672.2222222222222,
+            811.1111111111111,
+            950.0,
+            1088.888888888889,
+            1227.7777777777778,
+            1366.666666666667
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_nomex_rtv",
+          "family": "F4",
+          "temperature_range_K": [
+            255.55555555555554,
+            1372.2222222222222
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            255.55555555555554,
+            477.77777777777777,
+            588.8888888888889,
+            1372.2222222222222
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_qfelt6_tabi",
+          "family": "F1",
+          "temperature_range_K": [
+            144.44444444444446,
+            1255.5555555555557
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            144.44444444444446,
+            255.55555555555554,
+            311.1111111111111,
+            422.22222222222223,
+            533.3333333333334,
+            644.4444444444445,
+            755.5555555555555,
+            894.4444444444445,
+            977.7777777777778,
+            1088.888888888889,
+            1255.5555555555557
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_rcg",
+          "family": "F1",
+          "temperature_range_K": [
+            294.44444444444446,
+            1366.666666666667
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            294.44444444444446,
+            533.3333333333334,
+            811.1111111111111,
+            1088.888888888889,
+            1366.666666666667
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_rtv",
+          "family": "F3",
+          "temperature_range_K": [
+            177.77777777777777,
+            533.3333333333334
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            200.0,
+            255.55555555555554,
+            366.6666666666667,
+            477.77777777777777,
+            533.3333333333334
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_saffil",
+          "family": "F1",
+          "temperature_range_K": [
+            366.6666666666667,
+            1166.6666666666667
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            366.6666666666667,
+            477.77777777777777,
+            588.8888888888889,
+            700.0,
+            811.1111111111111,
+            922.2222222222222,
+            1033.3333333333333,
+            1144.4444444444443
+          ],
+          "reference_marker": null
+        },
+        {
+          "model_id": "myers2000_ti64",
+          "family": "F2",
+          "temperature_range_K": [
+            33.33333333333334,
+            1144.4444444444443
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            33.33333333333334,
+            144.44444444444446,
+            255.55555555555554,
+            366.6666666666667,
+            477.77777777777777,
+            588.8888888888889,
+            700.0,
+            811.1111111111111,
+            922.2222222222222,
+            1033.3333333333333,
+            1144.4444444444443
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_tufi",
+          "family": "F1",
+          "temperature_range_K": [
+            255.55555555555554,
+            1700.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            255.55555555555554,
+            366.6666666666667,
+            477.77777777777777,
+            588.8888888888889,
+            700.0,
+            811.1111111111111,
+            922.2222222222222,
+            1033.3333333333333,
+            1144.4444444444443,
+            1255.5555555555557,
+            1366.666666666667,
+            1477.7777777777778,
+            1588.8888888888891,
+            1700.0
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "ohlhorst1997_boeing_rohr_t300_hybrid",
+          "family": "F5",
+          "temperature_range_K": [
+            291.15,
+            1937.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            291.15,
+            400.15,
+            478.15,
+            577.15,
+            678.15,
+            794.15,
+            878.15,
+            989.15,
+            1076.15,
+            1182.15,
+            1284.15,
+            1494.15,
+            1729.15,
+            1937.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "ohlhorst1997_larc7a",
+          "family": "F5",
+          "temperature_range_K": [
+            296.15,
+            1937.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            296.15,
+            397.15,
+            479.15,
+            577.15,
+            675.15,
+            772.15,
+            869.15,
+            979.15,
+            1077.15,
+            1188.15,
+            1277.15,
+            1514.15,
+            1736.15,
+            1937.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "ohlhorst1997_larc7c",
+          "family": "F5",
+          "temperature_range_K": [
+            296.15,
+            1891.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            296.15,
+            480.15,
+            577.15,
+            676.15,
+            807.15,
+            897.15,
+            981.15,
+            1087.15,
+            1195.15,
+            1294.15,
+            1527.15,
+            1740.15,
+            1891.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "stegelmann2018_ultem_1000",
+          "family": "F3",
+          "temperature_range_K": [
+            298.15,
+            448.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            373.15,
+            423.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "stegelmann2018_ultem_9075",
+          "family": "F3",
+          "temperature_range_K": [
+            298.15,
+            448.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            373.15,
+            423.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "stegelmann2018_ultem_crs_5001",
+          "family": "F3",
+          "temperature_range_K": [
+            298.15,
+            448.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            373.15,
+            423.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "williams1992_al2024",
+          "family": "F2",
+          "temperature_range_K": [
+            298.15,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            366.6666666666667,
+            422.22222222222223
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "williams1992_al2219",
+          "family": "F2",
+          "temperature_range_K": [
+            297.22222222222223,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            311.1111111111111,
+            366.6666666666667,
+            422.22222222222223
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "williams1992_li2200",
+          "family": "F1",
+          "temperature_range_K": [
+            116.66666666666669,
+            1755.5555555555557
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "source_supported"
+          },
+          "observation_temperatures_K": [
+            116.66666666666669,
+            255.55555555555554,
+            394.44444444444446,
+            533.3333333333334,
+            672.2222222222222,
+            811.1111111111111,
+            950.0,
+            1088.888888888889,
+            1227.7777777777778,
+            1366.666666666667,
+            1533.3333333333335,
+            1644.4444444444443
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "hust1971_aerospace_004",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [
+            373.15
+          ],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hust1971_aerospace_003",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hay2022_refractory_004",
+          "family": "F5",
+          "temperature_range_K": [
+            296.15,
+            1891.15
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [
+            773.15
+          ],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hay2022_refractory_006",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "cezairliyan1970_molybdenum_001_cp_mass",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "cezairliyan1971_niobium_001_cp_mass",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "cezairliyan1971_tantalum_001_cp_mass",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hust1971_aerospace_001",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [
+            373.15
+          ],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "cezairliyan1971_tungsten_001_cp_mass",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hay2022_refractory_005",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "rho": "source_supported",
+            "k": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        }
+      ],
+      "envelopes": {
+        "F1": [
+          {
+            "interval_K": [
+              116.66666666666669,
+              144.44444444444446
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              144.44444444444446,
+              255.55555555555554
+            ],
+            "members": 3,
+            "valid_slabs": 8
+          },
+          {
+            "interval_K": [
+              255.55555555555554,
+              294.44444444444446
+            ],
+            "members": 6,
+            "valid_slabs": 3
+          },
+          {
+            "interval_K": [
+              294.44444444444446,
+              366.6666666666667
+            ],
+            "members": 7,
+            "valid_slabs": 5
+          },
+          {
+            "interval_K": [
+              366.6666666666667,
+              1166.6666666666667
+            ],
+            "members": 9,
+            "valid_slabs": 54
+          },
+          {
+            "interval_K": [
+              1166.6666666666667,
+              1255.5555555555557
+            ],
+            "members": 8,
+            "valid_slabs": 6
+          },
+          {
+            "interval_K": [
+              1255.5555555555557,
+              1366.666666666667
+            ],
+            "members": 7,
+            "valid_slabs": 8
+          },
+          {
+            "interval_K": [
+              1366.666666666667,
+              1533.15
+            ],
+            "members": 6,
+            "valid_slabs": 12
+          },
+          {
+            "interval_K": [
+              1533.15,
+              1588.8888888888891
+            ],
+            "members": 5,
+            "valid_slabs": 4
+          },
+          {
+            "interval_K": [
+              1588.8888888888891,
+              1644.261111111111
+            ],
+            "members": 4,
+            "valid_slabs": 4
+          },
+          {
+            "interval_K": [
+              1644.261111111111,
+              1700.0
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              1700.0,
+              1755.5555555555557
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          }
+        ],
+        "F2": [
+          {
+            "interval_K": [
+              33.33333333333334,
+              297.22222222222223
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              297.22222222222223,
+              298.15
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              298.15,
+              298.8888888888889
+            ],
+            "members": 5,
+            "valid_slabs": 1
+          },
+          {
+            "interval_K": [
+              298.8888888888889,
+              450.0
+            ],
+            "members": 15,
+            "valid_slabs": 11
+          },
+          {
+            "interval_K": [
+              450.0,
+              573.15
+            ],
+            "members": 4,
+            "valid_slabs": 9
+          },
+          {
+            "interval_K": [
+              573.15,
+              1144.4444444444443
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              1144.4444444444443,
+              1366.666666666667
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          }
+        ],
+        "F3": [
+          {
+            "interval_K": [
+              177.77777777777777,
+              298.15
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              298.15,
+              300.0
+            ],
+            "members": 5,
+            "valid_slabs": 1
+          },
+          {
+            "interval_K": [
+              300.0,
+              413.15
+            ],
+            "members": 6,
+            "valid_slabs": 8
+          },
+          {
+            "interval_K": [
+              413.15,
+              448.15
+            ],
+            "members": 5,
+            "valid_slabs": 3
+          },
+          {
+            "interval_K": [
+              448.15,
+              525.0
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              525.0,
+              533.3333333333334
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          }
+        ],
+        "F4": [
+          {
+            "interval_K": [
+              255.55555555555554,
+              1372.2222222222222
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          }
+        ],
+        "F5": [
+          {
+            "interval_K": [
+              291.15,
+              296.15
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              296.15,
+              1891.15
+            ],
+            "members": 4,
+            "valid_slabs": 107
+          },
+          {
+            "interval_K": [
+              1891.15,
+              1937.15
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          }
+        ]
+      },
+      "occupancy_count_ranges": {
+        "F1": [
+          1,
+          212
+        ],
+        "F2": [
+          1,
+          55
+        ],
+        "F3": [
+          1,
+          30
+        ],
+        "F4": null,
+        "F5": [
+          1,
+          319
+        ]
+      },
+      "axis_limits_log10": {
+        "rho": [
+          1.45,
+          4.55
+        ],
+        "k": [
+          -2.05,
+          2.55
+        ]
+      },
+      "temperature_limits_K": [
+        0.0,
+        2000.0
+      ]
+    },
+    "expanded_ashby_k_cp_T": {
+      "materials": [
+        {
+          "model_id": "hanemann2025_pekk_a",
+          "family": "F3",
+          "temperature_range_K": [
+            298.15,
+            413.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            313.15,
+            333.15,
+            353.15,
+            373.15,
+            393.15,
+            413.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "jardin2020_42crmo4",
+          "family": "F2",
+          "temperature_range_K": [
+            298.15,
+            573.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            323.15,
+            373.15,
+            423.15,
+            473.15,
+            523.15,
+            573.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "jardin2020_m4",
+          "family": "F2",
+          "temperature_range_K": [
+            298.15,
+            573.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            373.15,
+            473.15,
+            573.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "kurz2021_peek_plate",
+          "family": "F3",
+          "temperature_range_K": [
+            300.0,
+            525.0
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_aetb12",
+          "family": "F1",
+          "temperature_range_K": [
+            255.55555555555554,
+            1644.261111111111
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            255.55555555555554,
+            394.44444444444446,
+            533.3333333333334,
+            672.2222222222222,
+            811.1111111111111,
+            950.0,
+            1088.888888888889,
+            1227.7777777777778,
+            1366.666666666667,
+            1505.5555555555557
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_aetb8",
+          "family": "F1",
+          "temperature_range_K": [
+            255.55555555555554,
+            1644.261111111111
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            255.55555555555554,
+            394.44444444444446,
+            533.3333333333334,
+            672.2222222222222,
+            811.1111111111111,
+            950.0,
+            1088.888888888889,
+            1227.7777777777778,
+            1366.666666666667,
+            1505.5555555555557
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_cerrachrome",
+          "family": "F1",
+          "temperature_range_K": [
+            366.6666666666667,
+            1588.8888888888891
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            366.6666666666667,
+            477.77777777777777,
+            588.8888888888889,
+            700.0,
+            811.1111111111111,
+            922.2222222222222,
+            1033.3333333333333,
+            1144.4444444444443,
+            1255.5555555555557,
+            1366.666666666667,
+            1477.7777777777778,
+            1588.8888888888891
+          ],
+          "reference_marker": null
+        },
+        {
+          "model_id": "myers2000_in617",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            1366.666666666667
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.8888888888889,
+            366.6666666666667,
+            477.77777777777777,
+            588.8888888888889,
+            700.0,
+            811.1111111111111,
+            922.2222222222222,
+            1033.3333333333333,
+            1144.4444444444443,
+            1255.5555555555557,
+            1366.666666666667
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_li900",
+          "family": "F1",
+          "temperature_range_K": [
+            116.66666666666669,
+            1533.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            116.66666666666669,
+            172.22222222222223,
+            255.55555555555554,
+            394.44444444444446,
+            533.3333333333334,
+            672.2222222222222,
+            811.1111111111111,
+            950.0,
+            1088.888888888889,
+            1200.0,
+            1227.7777777777778,
+            1366.666666666667
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_nomex_rtv",
+          "family": "F4",
+          "temperature_range_K": [
+            255.55555555555554,
+            1372.2222222222222
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            255.55555555555554,
+            477.77777777777777,
+            588.8888888888889,
+            1372.2222222222222
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_qfelt6_tabi",
+          "family": "F1",
+          "temperature_range_K": [
+            144.44444444444446,
+            1255.5555555555557
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            144.44444444444446,
+            172.22222222222223,
+            255.55555555555554,
+            311.1111111111111,
+            394.44444444444446,
+            422.22222222222223,
+            533.3333333333334,
+            644.4444444444445,
+            672.2222222222222,
+            755.5555555555555,
+            811.1111111111111,
+            894.4444444444445,
+            950.0,
+            977.7777777777778,
+            1088.888888888889,
+            1200.0,
+            1255.5555555555557
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_rcg",
+          "family": "F1",
+          "temperature_range_K": [
+            294.44444444444446,
+            1366.666666666667
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            294.44444444444446,
+            533.3333333333334,
+            811.1111111111111,
+            1088.888888888889,
+            1366.666666666667
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_rtv",
+          "family": "F3",
+          "temperature_range_K": [
+            177.77777777777777,
+            533.3333333333334
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            177.77777777777777,
+            200.0,
+            227.77777777777777,
+            255.55555555555554,
+            311.1111111111111,
+            366.6666666666667,
+            477.77777777777777,
+            533.3333333333334
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_saffil",
+          "family": "F1",
+          "temperature_range_K": [
+            366.6666666666667,
+            1166.6666666666667
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            366.6666666666667,
+            388.8888888888889,
+            477.77777777777777,
+            500.0,
+            588.8888888888889,
+            611.1111111111111,
+            700.0,
+            722.2222222222222,
+            811.1111111111111,
+            833.3333333333334,
+            922.2222222222222,
+            944.4444444444445,
+            1033.3333333333333,
+            1144.4444444444443,
+            1166.6666666666667
+          ],
+          "reference_marker": null
+        },
+        {
+          "model_id": "myers2000_ti64",
+          "family": "F2",
+          "temperature_range_K": [
+            33.33333333333334,
+            1144.4444444444443
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            33.33333333333334,
+            144.44444444444446,
+            255.55555555555554,
+            366.6666666666667,
+            477.77777777777777,
+            588.8888888888889,
+            700.0,
+            811.1111111111111,
+            922.2222222222222,
+            1033.3333333333333,
+            1144.4444444444443
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "myers2000_tufi",
+          "family": "F1",
+          "temperature_range_K": [
+            255.55555555555554,
+            1700.0
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            255.55555555555554,
+            366.6666666666667,
+            477.77777777777777,
+            588.8888888888889,
+            700.0,
+            811.1111111111111,
+            922.2222222222222,
+            1033.3333333333333,
+            1144.4444444444443,
+            1255.5555555555557,
+            1366.666666666667,
+            1477.7777777777778,
+            1588.8888888888891,
+            1700.0
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "ohlhorst1997_boeing_rohr_t300_hybrid",
+          "family": "F5",
+          "temperature_range_K": [
+            291.15,
+            1937.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            291.15,
+            400.15,
+            478.15,
+            577.15,
+            678.15,
+            794.15,
+            878.15,
+            989.15,
+            1076.15,
+            1182.15,
+            1284.15,
+            1494.15,
+            1729.15,
+            1937.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "ohlhorst1997_larc7a",
+          "family": "F5",
+          "temperature_range_K": [
+            296.15,
+            1937.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            296.15,
+            397.15,
+            479.15,
+            577.15,
+            675.15,
+            772.15,
+            869.15,
+            979.15,
+            1077.15,
+            1188.15,
+            1277.15,
+            1514.15,
+            1736.15,
+            1937.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "ohlhorst1997_larc7c",
+          "family": "F5",
+          "temperature_range_K": [
+            296.15,
+            1891.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            296.15,
+            480.15,
+            577.15,
+            676.15,
+            807.15,
+            897.15,
+            981.15,
+            1087.15,
+            1195.15,
+            1294.15,
+            1527.15,
+            1740.15,
+            1891.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "stegelmann2018_ultem_1000",
+          "family": "F3",
+          "temperature_range_K": [
+            298.15,
+            448.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            323.15,
+            373.15,
+            423.15,
+            448.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "stegelmann2018_ultem_9075",
+          "family": "F3",
+          "temperature_range_K": [
+            298.15,
+            448.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            323.15,
+            373.15,
+            423.15,
+            448.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "stegelmann2018_ultem_crs_5001",
+          "family": "F3",
+          "temperature_range_K": [
+            298.15,
+            448.15
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            298.15,
+            323.15,
+            373.15,
+            423.15,
+            448.15
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "williams1992_al2024",
+          "family": "F2",
+          "temperature_range_K": [
+            298.15,
+            450.0
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            366.6666666666667,
+            422.22222222222223
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "williams1992_al2219",
+          "family": "F2",
+          "temperature_range_K": [
+            297.22222222222223,
+            450.0
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            297.22222222222223,
+            311.1111111111111,
+            366.6666666666667,
+            422.22222222222223
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "williams1992_li2200",
+          "family": "F1",
+          "temperature_range_K": [
+            116.66666666666669,
+            1755.5555555555557
+          ],
+          "property_status": {
+            "k": "source_supported",
+            "cp": "source_supported"
+          },
+          "observation_temperatures_K": [
+            116.66666666666669,
+            172.22222222222223,
+            255.55555555555554,
+            394.44444444444446,
+            533.3333333333334,
+            672.2222222222222,
+            811.1111111111111,
+            950.0,
+            1088.888888888889,
+            1200.0,
+            1227.7777777777778,
+            1366.666666666667,
+            1533.3333333333335,
+            1644.4444444444443
+          ],
+          "reference_marker": "filled_circle"
+        },
+        {
+          "model_id": "hust1971_aerospace_004",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [
+            373.15
+          ],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hust1971_aerospace_003",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hay2022_refractory_004",
+          "family": "F5",
+          "temperature_range_K": [
+            296.15,
+            1891.15
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [
+            773.15
+          ],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hay2022_refractory_006",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "cezairliyan1970_molybdenum_001_cp_mass",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "cezairliyan1971_niobium_001_cp_mass",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "cezairliyan1971_tantalum_001_cp_mass",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hust1971_aerospace_001",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [
+            373.15
+          ],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "cezairliyan1971_tungsten_001_cp_mass",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        },
+        {
+          "model_id": "hay2022_refractory_005",
+          "family": "F2",
+          "temperature_range_K": [
+            298.8888888888889,
+            450.0
+          ],
+          "property_status": {
+            "k": "family_guided",
+            "cp": "family_guided"
+          },
+          "observation_temperatures_K": [],
+          "reference_marker": "open_diamond"
+        }
+      ],
+      "envelopes": {
+        "F1": [
+          {
+            "interval_K": [
+              116.66666666666669,
+              144.44444444444446
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              144.44444444444446,
+              255.55555555555554
+            ],
+            "members": 3,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              255.55555555555554,
+              294.44444444444446
+            ],
+            "members": 6,
+            "valid_slabs": 3
+          },
+          {
+            "interval_K": [
+              294.44444444444446,
+              366.6666666666667
+            ],
+            "members": 7,
+            "valid_slabs": 5
+          },
+          {
+            "interval_K": [
+              366.6666666666667,
+              1166.6666666666667
+            ],
+            "members": 9,
+            "valid_slabs": 54
+          },
+          {
+            "interval_K": [
+              1166.6666666666667,
+              1255.5555555555557
+            ],
+            "members": 8,
+            "valid_slabs": 6
+          },
+          {
+            "interval_K": [
+              1255.5555555555557,
+              1366.666666666667
+            ],
+            "members": 7,
+            "valid_slabs": 8
+          },
+          {
+            "interval_K": [
+              1366.666666666667,
+              1533.15
+            ],
+            "members": 6,
+            "valid_slabs": 12
+          },
+          {
+            "interval_K": [
+              1533.15,
+              1588.8888888888891
+            ],
+            "members": 5,
+            "valid_slabs": 4
+          },
+          {
+            "interval_K": [
+              1588.8888888888891,
+              1644.261111111111
+            ],
+            "members": 4,
+            "valid_slabs": 4
+          },
+          {
+            "interval_K": [
+              1644.261111111111,
+              1700.0
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              1700.0,
+              1755.5555555555557
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          }
+        ],
+        "F2": [
+          {
+            "interval_K": [
+              33.33333333333334,
+              297.22222222222223
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              297.22222222222223,
+              298.15
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              298.15,
+              298.8888888888889
+            ],
+            "members": 5,
+            "valid_slabs": 1
+          },
+          {
+            "interval_K": [
+              298.8888888888889,
+              450.0
+            ],
+            "members": 15,
+            "valid_slabs": 11
+          },
+          {
+            "interval_K": [
+              450.0,
+              573.15
+            ],
+            "members": 4,
+            "valid_slabs": 9
+          },
+          {
+            "interval_K": [
+              573.15,
+              1144.4444444444443
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              1144.4444444444443,
+              1366.666666666667
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          }
+        ],
+        "F3": [
+          {
+            "interval_K": [
+              177.77777777777777,
+              298.15
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              298.15,
+              300.0
+            ],
+            "members": 5,
+            "valid_slabs": 1
+          },
+          {
+            "interval_K": [
+              300.0,
+              413.15
+            ],
+            "members": 6,
+            "valid_slabs": 8
+          },
+          {
+            "interval_K": [
+              413.15,
+              448.15
+            ],
+            "members": 5,
+            "valid_slabs": 3
+          },
+          {
+            "interval_K": [
+              448.15,
+              525.0
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              525.0,
+              533.3333333333334
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          }
+        ],
+        "F4": [
+          {
+            "interval_K": [
+              255.55555555555554,
+              1372.2222222222222
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          }
+        ],
+        "F5": [
+          {
+            "interval_K": [
+              291.15,
+              296.15
+            ],
+            "members": 1,
+            "valid_slabs": 0
+          },
+          {
+            "interval_K": [
+              296.15,
+              1891.15
+            ],
+            "members": 4,
+            "valid_slabs": 107
+          },
+          {
+            "interval_K": [
+              1891.15,
+              1937.15
+            ],
+            "members": 2,
+            "valid_slabs": 0
+          }
+        ]
+      },
+      "occupancy_count_ranges": {
+        "F1": [
+          1,
+          31
+        ],
+        "F2": [
+          1,
+          55
+        ],
+        "F3": [
+          1,
+          14
+        ],
+        "F4": null,
+        "F5": [
+          1,
+          1
+        ]
+      },
+      "axis_limits_log10": {
+        "k": [
+          -2.05,
+          2.55
+        ],
+        "cp": [
+          -1.55,
+          0.55
+        ]
+      },
+      "temperature_limits_K": [
+        0.0,
+        2000.0
+      ]
+    }
+  },
+  "figures": [
+    "figures/expanded_ashby_combined.pdf"
+  ]
+}

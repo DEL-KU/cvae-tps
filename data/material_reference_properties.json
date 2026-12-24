@@ -1,0 +1,202 @@
+{
+  "nasa1971_insulators_008": {
+    "cp": {
+      "value": 1172.304,
+      "T": 699.82,
+      "source": "https://ntrs.nasa.gov/api/citations/19750021093/downloads/19750021093.pdf#page=31"
+    }
+  },
+  "owen1972_rtv560": {
+    "k": {
+      "value": 0.31,
+      "T": 298.15,
+      "source": "https://www.conro.com/downloads/Manuals/Momentive-RTV577-DBT-Catalyst-White-Silicone-Rubber-Compound-TDS.pdf#page=2",
+      "condition": "RTV560 with 0.5 wt.% DBT; cured 7 days at 25 C and 50% RH."
+    }
+  },
+  "cezairliyan1970_molybdenum_001_cp_mass": {
+    "k": {
+      "value": 138.03,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=122"
+    },
+    "cp": {
+      "value": 249,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=122"
+    }
+  },
+  "cezairliyan1971_tungsten_001_cp_mass": {
+    "k": {
+      "value": 175.33,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=199"
+    },
+    "cp": {
+      "value": 133,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=199"
+    }
+  },
+  "cezairliyan1971_tantalum_001_cp_mass": {
+    "k": {
+      "value": 57.5,
+      "T": 300,
+      "source": "https://srd.nist.gov/jpcrdreprint/1.3253100.pdf#page=122",
+      "condition": "Well-annealed, high-purity tantalum."
+    },
+    "cp": {
+      "value": 139.86,
+      "T": 300,
+      "source": "https://janaf.nist.gov/tables/Ta-001.html"
+    }
+  },
+  "herzog2025_hdpe_001": {
+    "rho": {
+      "value": 949,
+      "T": 298.15,
+      "source": "https://www.borealisgroup.com/products/product-catalogue/borsafe-he3493-ls-h"
+    }
+  },
+  "hust1971_aerospace_004": {
+    "k": {
+      "value": 11.2,
+      "T": 373.15,
+      "source": "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/hastelloy-x/"
+    },
+    "cp": {
+      "value": 487,
+      "T": 373.15,
+      "source": "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/hastelloy-x/"
+    },
+    "rho": {
+      "value": 8220,
+      "T": 295.15,
+      "source": "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/hastelloy-x/"
+    }
+  },
+  "hust1971_aerospace_003": {
+    "k": {
+      "value": 11.03,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=100"
+    },
+    "cp": {
+      "value": 421,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=100"
+    },
+    "rho": {
+      "value": 8219,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=100"
+    }
+  },
+  "cezairliyan1971_niobium_001_cp_mass": {
+    "k": {
+      "value": 53.7,
+      "T": 300,
+      "source": "https://srd.nist.gov/jpcrdreprint/1.3253100.pdf#page=94",
+      "condition": "Well-annealed, high-purity niobium."
+    },
+    "cp": {
+      "value": 265.98,
+      "T": 300,
+      "source": "https://janaf.nist.gov/tables/Nb-001.html"
+    },
+    "rho": {
+      "value": 8570,
+      "T": 298.15,
+      "source": "https://www.rembar.com/resources-technical-information-on-refractory-metals/technical-data/"
+    }
+  },
+  "cezairliyan1973_nb1zr_001": {
+    "k": {
+      "value": 41.8,
+      "T": 298.15,
+      "source": "https://niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_the-physical-mechanical-and-irradiation-behavior-of-niobium-and-niobium-base-alloys.pdf#page=4",
+      "condition": "Commercial Nb-1Zr alloy."
+    },
+    "cp": {
+      "value": 270,
+      "T": 298.15,
+      "source": "https://niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_the-physical-mechanical-and-irradiation-behavior-of-niobium-and-niobium-base-alloys.pdf#page=4"
+    },
+    "rho": {
+      "value": 8660,
+      "T": 298.15,
+      "source": "https://niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_the-physical-mechanical-and-irradiation-behavior-of-niobium-and-niobium-base-alloys.pdf#page=4"
+    }
+  },
+  "hust1971_aerospace_001": {
+    "k": {
+      "value": 9.6,
+      "T": 373.15,
+      "source": "https://www.alloyhit.com/titanium-alloys/ti-5al-2-5sn.html",
+      "condition": "Annealed Ti-5Al-2.5Sn (A-110 AT)."
+    },
+    "cp": {
+      "value": 503,
+      "T": 373.15,
+      "source": "https://www.alloyhit.com/titanium-alloys/ti-5al-2-5sn.html"
+    },
+    "rho": {
+      "value": 4420,
+      "T": 298.15,
+      "source": "https://www.alloyhit.com/titanium-alloys/ti-5al-2-5sn.html"
+    }
+  },
+  "hay2022_refractory_004": {
+    "k": {
+      "value": 68.3,
+      "T": 773.15,
+      "source": "https://doi.org/10.1007/s10765-021-02928-4"
+    },
+    "cp": {
+      "value": 1549,
+      "T": 773.15,
+      "source": "https://doi.org/10.1007/s10765-021-02928-4"
+    },
+    "rho": {
+      "value": 1781,
+      "T": 773.15,
+      "source": "https://doi.org/10.1007/s10765-021-02928-4"
+    }
+  },
+  "hay2022_refractory_005": {
+    "k": {
+      "value": 175.33,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=199",
+      "condition": "Dense, unalloyed tungsten reference."
+    },
+    "cp": {
+      "value": 133,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=199"
+    },
+    "rho": {
+      "value": 19248,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=199"
+    }
+  },
+  "hay2022_refractory_006": {
+    "k": {
+      "value": 138.03,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=122",
+      "condition": "Dense, unalloyed molybdenum reference."
+    },
+    "cp": {
+      "value": 249,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=122"
+    },
+    "rho": {
+      "value": 10280,
+      "T": 300,
+      "source": "https://ntrs.nasa.gov/api/citations/20240004217/downloads/SNP-HDBK-0008_SNP-Material-Handbook.pdf#page=122"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# WSL/Linux setup scripts must remain executable by bash on Windows checkouts.
+*.sh text eol=lf
+# Frozen JSON provenance hashes depend on the original bytes, including line endings.
+*.json -text whitespace=cr-at-eol
