@@ -1,14 +1,7 @@
-"""Run the material and thickness optimization study.
-
-Run from the repository root with `python -m studies.example_01_material_and_thickness.run`.
-Use --output to run again in a fresh directory.
-"""
+"""Example 1. Material and thickness optimization."""
 
 import argparse
-from cvae_tps.paths import ROOT
-
 from contextlib import ExitStack
-import csv
 from dataclasses import replace
 import json
 from pathlib import Path
@@ -21,10 +14,16 @@ from cvae_tps.optimization.multistart import (
     ScreenedStart, describe, forward, latent_diameters, reported_iteration, sample_starts, select_starts,
 )
 from cvae_tps.optimization.tps_design import (
-    MATERIAL_ONLY, ROOT, SIMULTANEOUS, THICKNESS_ONLY, evaluator_factory, optimize,
+    MATERIAL_ONLY, SIMULTANEOUS, THICKNESS_ONLY, evaluator_factory, optimize,
 )
 from cvae_tps.optimization.mma import FEASIBILITY_TOLERANCE, MMAResult, _stationarity
 from cvae_tps.optimization.tps_optimization import RejectedDesign
+from cvae_tps.paths import ROOT
+
+if __package__:
+    from .results import Results
+else:
+    from results import Results
 
 
 STRATEGIES = {THICKNESS_ONLY: "Size only", MATERIAL_ONLY: "Material only", SIMULTANEOUS: "Simultaneous"}
@@ -33,71 +32,8 @@ SEED, MAX_ITERATIONS, MAX_SOLVES = 42, 40, 50
 VERTEX_WEIGHT_TOL = 1e-8
 TOLERANCE = FEASIBILITY_TOLERANCE
 
-DESIGN_FIELDS = """
-phase start_id strategy sampling selection initial_mass_kg_m2 final_mass_kg_m2 baseline_mass_kg_m2
-normalized_mass thickness_mm weights latent_coordinates discreteness material_ids_by_layer
-selected_material_ids selected_materials peak_rear_K peak_rear_time_s end_rear_K final_time_s
-allowable_rear_K ks_reserve_K rear_KS_with_reserve constraints thermal_feasible geometric_feasible
-physical_feasible reported_iteration terminal_mass_kg_m2 terminal_feasible converged stationary
-stationarity_residual stationarity_tolerance termination_reason spatial_refinement time_refinement
-delta_peak_vs_base_K late_peak_rear_K peak_captured refinement_feasible refinement_reserve_feasible
-source_status source_peak_difference_K verified_physical_feasible size_only_kg_m2 material_only_kg_m2
-simultaneous_kg_m2 savings_over_size_pct savings_over_material_pct mass_range_kg_m2 thickness_range_mm
-latent_coordinate_range max_pairwise_latent_distance
-""".split()
-HISTORY_FIELDS = """
-start_id strategy iteration status trial_fraction normalized_mass areal_mass_kg_m2
-constraint_feasible reported termination_reason thickness_mm weights latent_coordinates
-""".split()
-TIMING_FIELDS = """
-task start_id strategy elapsed_s elapsed_from_start_s mma_iterations forward_solves adjoint_evaluations
-jax_compilation status
-""".split()
 
-
-class Results:
-    """Flush each completed task to the requested CSV files."""
-
-    def __init__(self, output, stack):
-        self.started = perf_counter()
-        self.csv_seconds = 0.
-        self.outputs = {}
-        for name, fields in (("design_summary", DESIGN_FIELDS), ("optimization_history", HISTORY_FIELDS),
-                             ("timing_summary", TIMING_FIELDS)):
-            stream = stack.enter_context((output / f"{name}.csv").open("x", newline="", encoding="utf-8"))
-            writer = csv.DictWriter(stream, fieldnames=fields)
-            writer.writeheader()
-            stream.flush()
-            self.outputs[name] = stream, writer
-
-    def write(self, name, rows):
-        started = perf_counter()
-        stream, writer = self.outputs[name]
-        writer.writerows({k: json.dumps(v, separators=(",", ":")) if isinstance(v, (list, dict)) else v
-                          for k, v in row.items()} for row in rows)
-        stream.flush()
-        if name != "timing_summary":
-            self.csv_seconds += perf_counter() - started
-
-    def done(self, task, started, *, key=None, evaluator=None, iterations=None, status="completed",
-             compilation="none", seconds=None):
-        now = perf_counter()
-        elapsed = now - started if seconds is None else seconds
-        total = now - self.started
-        key = key or {}
-        work = {}
-        if evaluator is not None:
-            work = dict(forward_solves=evaluator.solves, adjoint_evaluations=evaluator.adjoints)
-        if iterations is not None:
-            work["mma_iterations"] = iterations
-        self.write("timing_summary", [dict(task=task, elapsed_s=elapsed, elapsed_from_start_s=total,
-                                           jax_compilation=compilation, status=status, **key, **work)])
-        label = " / ".join([task, *key.values()])
-        counts = ", ".join(f"{n} {name.replace('_', ' ')}" for name, n in work.items())
-        details = f" | {counts}" if counts else ""
-        print(f"{label} | {elapsed:.2f} s ({total:.2f} s total){details} | {status}", flush=True)
-
-
+# Extract layer thicknesses, material weights and latent coordinates.
 def design_data(evaluator, x):
     design = evaluator.variables.design(x)
     return dict(thickness_mm=(np.asarray(design.thickness) * 1000.).tolist(),
@@ -105,6 +41,7 @@ def design_data(evaluator, x):
                 latent_coordinates=np.asarray(design.latent).tolist())
 
 
+# Summarize mass, material choices, rear temperature and feasibility for one design.
 def summarize(evaluator, x, evaluation, groups, labels):
     row = describe(evaluator, x, evaluation, TOLERANCE)
     ids = []
@@ -126,13 +63,14 @@ def summarize(evaluator, x, evaluation, groups, labels):
     return row
 
 
-def screen(results, evaluator, groups, baseline, labels):
+# Evaluate five candidates and select up to three feasible starting designs.
+def select_initial_designs(results, evaluator, groups, baseline, labels):
     started = perf_counter()
     variables = evaluator.variables
     n = len(groups)
     samples = list(sample_starts(variables, groups, baseline, np.ones(n), SEED, vary_thickness=True))
     results.done("Initial design generation", started)
-    starts = []
+    candidates = []
     for i, (kind, x) in enumerate(samples, 1):
         started = perf_counter()
         evaluator.reset_evaluations()
@@ -140,21 +78,22 @@ def screen(results, evaluator, groups, baseline, labels):
         row = summarize(evaluator, x, evaluation, groups, labels)
         row.update(phase="screening", start_id=f"A{i}", sampling=kind,
                    initial_mass_kg_m2=row["final_mass_kg_m2"], termination_reason=reason)
-        starts.append(ScreenedStart(x, evaluation, row))
+        candidates.append(ScreenedStart(x, evaluation, row))
         results.done("Initial thermal screening", started, key={"start_id": row["start_id"]},
                      evaluator=evaluator, status=reason, compilation="included if triggered")
     started = perf_counter()
     spans = (variables.upper[:n] - variables.lower[:n]) * variables.baseline_m * 1000.
-    selected = select_starts(starts, latent_diameters(variables.coordinates), spans)
+    selected = select_starts(candidates, latent_diameters(variables.coordinates), spans)
     for start, reason in selected:
         start.row["selection"] = reason
-    results.write("design_summary", [start.row for start in starts])
+    results.write("design_summary", [start.row for start in candidates])
     results.done("Feasible start selection", started,
                  status=", ".join(start.row["start_id"] for start, _ in selected) or "No feasible starts")
     return [start for start, _ in selected]
 
 
-def stationarity(evaluator, x, evaluation, mode, tolerance):
+# Compute the stationarity residual using only the variables free to change.
+def check_stationarity(evaluator, x, evaluation, mode, tolerance):
     if evaluation is None or evaluation.jacobian is None:
         return None
     variables = evaluator.variables
@@ -165,6 +104,7 @@ def stationarity(evaluator, x, evaluation, mode, tolerance):
     return max(0., _stationarity(x[free], restricted, lower, upper, upper - lower, tolerance))
 
 
+# Run MMA for one starting design and strategy, then record the iteration history.
 def run_optimization(results, evaluator, start, mode, options, groups, labels):
     started = perf_counter()
     key = dict(start_id=start.row["start_id"], strategy=STRATEGIES[mode])
@@ -195,7 +135,7 @@ def run_optimization(results, evaluator, start, mode, options, groups, labels):
     evaluation = evaluator.evaluate(x) if result.iterates else None
     row = summarize(evaluator, x, evaluation, groups, labels)
     tolerance = options["step_tolerance"]
-    residual = stationarity(evaluator, x, evaluation, mode, tolerance)
+    residual = check_stationarity(evaluator, x, evaluation, mode, tolerance)
     terminal = result.iterates[-1][1] if result.iterates else None
     row.update(phase="optimization", **key, sampling=start.row["sampling"], selection=start.row["selection"],
                initial_mass_kg_m2=start.row["initial_mass_kg_m2"], converged=result.success,
@@ -212,6 +152,7 @@ def run_optimization(results, evaluator, start, mode, options, groups, labels):
     return x, row, trace
 
 
+# Reevaluate a fixed design and compare its peak rear temperature with the original.
 def verify_case(results, evaluator, x, base, groups, labels, phase, spatial, temporal, horizon, started):
     key = {k: base[k] for k in ("start_id", "strategy")}
     evaluator.reset_evaluations()
@@ -238,6 +179,7 @@ def verify_case(results, evaluator, x, base, groups, labels, phase, spatial, tem
     return row
 
 
+# Check each design on finer grids, over a longer duration and with source properties when available.
 def verify(results, make_evaluator, completed, groups, labels, horizon):
     grids = (("spatial_refinement", 2, 1, None), ("temporal_refinement", 1, 2, None),
              ("combined_refinement", 2, 2, None), ("extended_duration", 2, 2, 2 * horizon))
@@ -282,9 +224,10 @@ def verify(results, make_evaluator, completed, groups, labels, horizon):
             verified_physical_feasible=verified)])
 
 
-def compare(results, starts, completed):
+# Compare mass savings across strategies and design variation across starting points.
+def compare(results, initial_designs, completed):
     rows = []
-    for start in starts:
+    for start in initial_designs:
         key = start.row["start_id"]
         size, material, simultaneous = [completed[key, mode][1]["final_mass_kg_m2"] for mode in STRATEGIES]
         rows.append(dict(phase="comparison", start_id=key, initial_mass_kg_m2=start.row["initial_mass_kg_m2"],
@@ -304,13 +247,14 @@ def compare(results, starts, completed):
     results.write("design_summary", rows)
 
 
+# Set up the study, run the optimizations, compare and verify designs, and optionally plot results.
 def main(argv=None):
     from cvae_tps.paths import output_directory
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--quick", action="store_true", help="Run the three strategies for the first selected start")
-    parser.add_argument("--plots", action="store_true", help="Also export convergence and latent trajectories")
+    parser.add_argument("--plots", action="store_true", help="Also export the convergence plot (Figure 14)")
     args = parser.parse_args(argv)
     args.output = output_directory(args.output, "example_01_material_and_thickness")
     args.output.mkdir(parents=True, exist_ok=True)
@@ -323,23 +267,23 @@ def main(argv=None):
         try:
             started = perf_counter()
             config = json.loads((ROOT / "configs/tps_optimization.json").read_text(encoding="utf-8"))
-            make_evaluator, groups, sites, _ = evaluator_factory(config)
+            make_evaluator, groups, _, _ = evaluator_factory(config)
             evaluator = make_evaluator()
             labels = {key: entry["label"] for role in config["roles"].values() for key, entry in role.items()}
             baseline = [layer["baseline_material"] for layer in config["layers"]]
             jax.effects_barrier()
             results.done("Model loading and RBF preparation", started, compilation="included if triggered")
-            starts = screen(results, evaluator, groups, baseline, labels)
+            initial_designs = select_initial_designs(results, evaluator, groups, baseline, labels)
             if args.quick:
-                starts = starts[:1]
+                initial_designs = initial_designs[:1]
             options = {k: v for k, v in config["optimizer"].items() if k != "enthalpy_order"}
             options["max_iterations"] = MAX_ITERATIONS
             completed = {}
-            for start in starts:
+            for start in initial_designs:
                 for mode in STRATEGIES:
                     completed[start.row["start_id"], mode] = run_optimization(
                         results, evaluator, start, mode, options, groups, labels)
-            compare(results, starts, completed)
+            compare(results, initial_designs, completed)
             verify(results, make_evaluator, completed, groups, labels, evaluator.times[-1])
             if completed and args.plots:
                 started = perf_counter()
@@ -347,8 +291,7 @@ def main(argv=None):
 
                 figures = args.output / "figures"
                 figures.mkdir()
-                plot_results(figures, starts, completed, ROOT / config["checkpoint_directory"],
-                             groups, sites, STRATEGIES, MAX_ITERATIONS)
+                plot_results(figures, args.output)
                 results.done("Figure generation", started)
             results.done("Incremental numerical CSV export", results.started, seconds=results.csv_seconds)
         except Exception:

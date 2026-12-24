@@ -1,7 +1,4 @@
-"""Render saved configuration snapshots or compute them in an explicit step.
-
-Run from the repository root with `python -m studies.example_01_material_and_thickness.plot_configurations`.
-"""
+"""Figure 13. Optimized configurations and through-thickness temperatures."""
 
 import argparse
 import csv
@@ -73,13 +70,8 @@ def solve_snapshots(config, designs, refined):
     return evaluator.times[index], np.stack(coordinates), np.stack(histories)[:, index], evaluator.stack.offsets
 
 
-def plot_configurations(designs, bounds, temperatures, norm, *, coordinates=None, peak_labels=None):
-    """Draw nodal temperatures or reuse rendered RGB strips with their original norm."""
-    if peak_labels is None:
-        if coordinates is None:
-            raise ValueError("Supply peak temperature labels when reusing rendered strips")
-        peak_labels = [rf"$T_{{\max}} = {temperature.max():.2f}$ K" for temperature in temperatures]
-
+def plot_configurations(designs, bounds, temperatures, norm, coordinates):
+    peak_labels = [rf"$T_{{\max}} = {temperature.max():.2f}$ K" for temperature in temperatures]
     fig, ax = plt.subplots(figsize=(6.08, 3.55), layout="none")
     fig.subplots_adjust(left=.055, right=.915, bottom=.26, top=.98)
     row_pitch, strip_height, strip_gap = 1.85, .20, .05
@@ -91,13 +83,8 @@ def plot_configurations(designs, bounds, temperatures, norm, *, coordinates=None
         header = bottom + 1.22
         strip_top = bottom - strip_gap
         strip_bottom = strip_top - strip_height
-        if coordinates is None:
-            ax.imshow(temperature, extent=(edges[0], edges[-1], strip_bottom, strip_top),
-                      aspect="auto", interpolation="none")
-            ax.vlines(edges[1:-1], strip_bottom, strip_top, color="white", linewidth=.8, alpha=.85)
-        else:
-            draw_temperature_strip(ax, coordinates[i], temperature, edges, norm,
-                                   bottom=strip_bottom, height=strip_height)
+        draw_temperature_strip(ax, coordinates[i], temperature, edges, norm,
+                               bottom=strip_bottom, height=strip_height)
         ax.text(max_thickness + .30, (strip_bottom + strip_top) / 2, peak_label,
                 va="center", fontsize=8)
         materials = json.loads(row["selected_material_ids"])
@@ -148,7 +135,6 @@ def save_configurations(fig, output, time):
     with rc_context({"figure.constrained_layout.use": False, "figure.autolayout": False}):
         fig.savefig(stem.with_suffix(".pdf"), metadata={"Subject": caption})
         fig.savefig(stem.with_suffix(".png"), dpi=600, metadata={"Description": caption})
-
 
 
 def main():

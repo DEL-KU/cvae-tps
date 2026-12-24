@@ -10,7 +10,7 @@ import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, minimize
 
 from studies.example_01_material_and_thickness.run import (
-    MAX_ITERATIONS, MAX_SOLVES, VERTEX_WEIGHT_TOL, stationarity,
+    MAX_ITERATIONS, MAX_SOLVES, VERTEX_WEIGHT_TOL, check_stationarity,
 )
 from cvae_tps.optimization.multistart import describe, reported_iteration
 from cvae_tps.optimization.tps_design import ROOT, SETTINGS, SIMULTANEOUS, evaluator_factory, incident_flux, optimize
@@ -161,7 +161,7 @@ def optimize_design(evaluator, start, mode, options):
     x = result.x if report is None else result.iterates[report][0]
     evaluation = evaluator.evaluate(x) if result.iterates else None
     row = describe(evaluator, x, evaluation, TOL)
-    residual = stationarity(evaluator, x, evaluation, mode, options["step_tolerance"])
+    residual = check_stationarity(evaluator, x, evaluation, mode, options["step_tolerance"])
     row.update(x=x, initial_x=start, iterations=result.nit, success=result.success,
                message=result.message, stationary=residual is not None and residual <= options["step_tolerance"],
                stationarity_residual=residual if residual is not None and np.isfinite(residual) else None,
@@ -213,7 +213,7 @@ def certificate(study, evaluator, x):
     if vertex is None:
         return None
     result = evaluator.evaluate(vertex, sensitivities=True)
-    residual = stationarity(evaluator, vertex, result, SIMULTANEOUS, study.options["step_tolerance"])
+    residual = check_stationarity(evaluator, vertex, result, SIMULTANEOUS, study.options["step_tolerance"])
     record = describe(evaluator, vertex, result, TOL)
     record.update(x=vertex, catalog=study.catalog_matches(evaluator, vertex),
                   stationarity_residual=residual if np.isfinite(residual) else None,
@@ -285,7 +285,7 @@ def polish(study, checkpoint, convergence):
                                  options={"ftol": 1e-12, "maxiter": study.options["max_iterations"]})
             x = variables.roundoff(optimized.x)
             result = response(x)
-            residual = stationarity(evaluator, x, result, SIMULTANEOUS, study.options["step_tolerance"])
+            residual = check_stationarity(evaluator, x, result, SIMULTANEOUS, study.options["step_tolerance"])
             stationary = residual is not None and residual <= study.options["step_tolerance"]
             row.update(describe(evaluator, x, result, TOL))
             row.update(x=x, iterations=optimized.nit, message=optimized.message, stationary=stationary,

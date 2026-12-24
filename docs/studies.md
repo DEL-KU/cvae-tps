@@ -88,8 +88,8 @@ The following commands use the reference data by default. Each writes to a
 new directory under `runs/`. See [plotting dependencies](workflows.md#plotting).
 
 ```bash
-python -m studies.example_01_material_and_thickness.plot
 python -m studies.example_01_material_and_thickness.plot_configurations --compute-snapshots
+python -m studies.example_01_material_and_thickness.plot
 python -m studies.example_01_material_and_thickness.plot_trajectories
 python -m studies.example_02_temperature_dependence.plot
 python -m studies.example_03_layer_sequencing.plot --compute-history
@@ -101,11 +101,21 @@ For fresh results, pass `--results PATH` with the run directory for Examples 1 a
 `scalability.json` for Example 3 or `results.json` for Example 4. Pass the standalone grayness run's
 `results.json` to `python -m studies.example_04_graded_insulation.plot --results PATH`
 to regenerate its PDFs and GIFs without rerunning the optimizer.
-Example 1's conditional mass fields can be calculated separately with
-`python -m studies.example_01_material_and_thickness.mass_contours backing-projection`
-or the `backing-slice` and `insulation-projection` views. Plotting consumes
-those samples without calling the optimizer. Example 1 configuration strips
-use `plot_configurations --compute-snapshots` once, then `--snapshots PATH`.
+
+Example 1 writes the masses in Table 2 to the `comparison` rows of
+`design_summary.csv`. The three plotting commands above produce Figures 13,
+14 and 15 in order. For Figure 13, use `--snapshots PATH` to reuse saved
+temperature snapshots. The example driver's `--plots` flag exports Figure 14.
+
+Figure 15 uses the saved mass fields by default. To recompute both fields
+and plot them, run
+
+```bash
+python -m studies.example_01_material_and_thickness.mass_contours insulation-projection --cache runs/fields/insulation.json
+python -m studies.example_01_material_and_thickness.mass_contours backing-projection --cache runs/fields/backing.json
+python -m studies.example_01_material_and_thickness.plot_trajectories --insulation-field runs/fields/insulation.json --backing-field runs/fields/backing.json
+```
+
 Example 3's architecture view uses `--compute-history` once, then
 `--history PATH`. The default Example 3 plot displays the saved cost and
 mass comparisons.
