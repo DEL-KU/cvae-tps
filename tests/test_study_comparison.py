@@ -86,17 +86,31 @@ def test_refuses_reference_as_output(monkeypatch):
         dispatcher.main(["1", "--output", str(dispatcher.ARTIFACTS / "example_01_material_and_thickness")])
 
 
-def test_independent_projection_does_not_require_interface_seed(tmp_path, monkeypatch):
-    from studies.example_04_graded_insulation import run
+def test_graded_refinement_and_grayness_are_independent(tmp_path, monkeypatch):
+    from studies.example_04_graded_insulation import grayness, run
 
-    independent = {"independent_verification": {"layouts": [{}, {}]}}
-    seed = tmp_path / "independent.json"
-    seed.write_text(json.dumps(independent), encoding="utf-8")
-    output = tmp_path / "projection"
+    seed = tmp_path / "seed.json"
+    seed.write_text(json.dumps({"discrete": {}}), encoding="utf-8")
+    output = tmp_path / "graded"
     calls = []
     monkeypatch.setattr(run, "load_case", lambda: "case")
-    monkeypatch.setattr(run, "projection_continuation",
-                        lambda case, data, layout, path, *, betas: calls.append((case, data, layout, path, betas)))
-    run.main(["--power-continuation", "both", "--projection-seed", str(seed),
-              "--refinement-seed", str(tmp_path / "absent.json"), "--output", str(output)])
-    assert calls == [("case", independent, layout, output / "results.json", run.PROJECTION_BETAS) for layout in (0, 1)]
+    monkeypatch.setattr(run, "parameterization_refinement", lambda case, data: [data["discrete"]])
+    monkeypatch.setattr(grayness, "run", lambda path, case: calls.append((path, case)))
+    run.main(["--refinement-seed", str(seed), "--output", str(output)])
+    assert json.loads((output / "results.json").read_bytes())["parameterization_refinement"] == [{}]
+    assert calls == [(output / "grayness" / "results.json", "case")]
+
+
+def test_graded_comparison_checks_grayness(tmp_path):
+    from studies.example_04_graded_insulation import comparison
+
+    (tmp_path / "results.json").write_text("{}", encoding="utf-8")
+    row = dict(limit=.2, materials=["A", "B"], interfaces_mm=[3.], widths_10_90_mm=[1.],
+               discreteness_percent=60., refined=dict(mass_kg_m2=3., rear_peak_K=345., feasible=True))
+    reference = tmp_path / "grayness.json"
+    reference.write_text(json.dumps({"stages": [row]}), encoding="utf-8")
+    expected = comparison.measurements(tmp_path)
+    (tmp_path / "grayness").mkdir()
+    reference.rename(tmp_path / "grayness" / "results.json")
+    assert comparison.measurements(tmp_path) == expected
+    assert expected["grayness/0.2"]["widths"].value == [1.]

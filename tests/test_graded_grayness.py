@@ -106,6 +106,15 @@ def test_grayness_exports_two_animated_paper_panels(tmp_path):
                                      optimization=dict(thickness_mm=25., control_weights=controls),
                                      refined=values, materials=["LI-900"], widths_10_90_mm=[],
                                      discreteness_percent=0.))
+    discrete = dict(sequence=["AETB-8", "LI-900"], thickness_mm=[8., 17.],
+                    insulation_mass=3.402, peak_K=346.26)
+    distribution = plot.grayness_distribution(report, discrete)
+    assert [bar.get_width() for bar in distribution.axes[-1].patches] == discrete["thickness_mm"]
+    chart = plot.grayness_mass_temperature(report, discrete)
+    initial = report["stages"][0]["history"][0]
+    assert chart.axes[0].lines[1].get_ydata()[0] == discrete["insulation_mass"]
+    assert chart.axes[1].lines[1].get_ydata()[0] == discrete["peak_K"]
+    assert chart.axes[2].get_yticklabels()[0].get_text() == f"{initial['mass_kg_m2']:.4f}"
     plot.export_grayness(report, tmp_path)
     for stem, count in [("grayness-distribution", 4), ("grayness-mass-temperature", 2)]:
         assert (tmp_path / f"{stem}.pdf").read_bytes().startswith(b"%PDF")

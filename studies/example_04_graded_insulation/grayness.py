@@ -1,4 +1,4 @@
-"""Optimize clustered insulation at fixed beta using only grayness continuation."""
+"""Optimize the insulation as the grayness limit decreases."""
 
 import argparse
 from pathlib import Path
@@ -21,14 +21,14 @@ CELLS_PER_SPAN = 32
 
 
 def grayness(variables, x):
-    """Average 1 - sum(w_projected**2) over normalized thickness, using mass quadrature."""
+    """Average grayness over the insulation thickness."""
     raw = variables.integration_basis @ jnp.stack(variables.weights(x))
     projected = study.power_projection(raw, variables.beta)
     return variables.integration_weights @ (1. - jnp.sum(projected**2, axis=1))
 
 
 class GraynessStage:
-    """Keep the nonlinear grayness row before the exact affine simplex constraints."""
+    """Add the grayness limit to the thermal and weight constraints."""
 
     def __init__(self, thermal, limit):
         self.thermal = thermal
@@ -36,6 +36,7 @@ class GraynessStage:
         self.limit = limit
         self.value_grad = jax.jit(jax.value_and_grad(lambda x: grayness(self.variables, x)))
 
+    # Include the grayness constraint and its gradient.
     def evaluate(self, x, *, sensitivities=False):
         response = self.thermal.evaluate(x, sensitivities=sensitivities)
         value, grad = self.value_grad(x)
@@ -56,6 +57,7 @@ def select_iterate(iterates, tolerances, verify):
     raise RuntimeError("No iterate satisfied the grayness and thermal constraints on both grids")
 
 
+# Check mass, peak rear temperature and grayness on the finer grid.
 def refined_check(fine, x, limit):
     mass, _, peak, _ = study.response_metrics(fine, x, fine.evaluate(x))
     value = float(grayness(fine.variables, x))
@@ -77,7 +79,7 @@ def fixed_grids(case):
 
 
 def iteration_history(iterates, coarse, limit, tolerances):
-    """Record accepted MMA designs in physical units, with no additional thermal solves."""
+    """Convert the MMA history to physical units for the animations."""
     return [dict(variables=x.tolist(), mass_kg_m2=float(values[0]*coarse.mass_scale),
                  rear_peak_K=float(study.CAP*(1.+values[1])), grayness=float(values[2]+limit),
                  feasible=bool(np.all(values[1:] <= tolerances))) for x, values in iterates]
@@ -134,10 +136,8 @@ def run(output, *, case=None):
                    widths_10_90_mm=widths, discreteness_percent=100*pure, seconds=perf_counter()-start)
         report["stages"].append(row)
         study.save_result(output, report)
-        print(f"  {reason} | iterate {index}/{len(iterates)-1} | G={state['grayness']:.8f} | "
-              f"mass={state['mass_kg_m2']:.8f} | feasible={state['feasible']} stationary={state['stationary']} | "
-              f"refined G={refined['grayness']:.8f} peak={refined['rear_peak_K']:.8f} | "
-              f"D={100*pure:.3f}% | {row['materials']} widths={widths} | {row['seconds']:.1f} s", flush=True)
+        print(f"  Iteration {index}/{len(iterates)-1} | {refined['mass_kg_m2']:.8f} kg/m^2 | "
+              f"{refined['rear_peak_K']:.8f} K | grayness {refined['grayness']:.6f}", flush=True)
         coarse.reset_evaluations()
         fine.reset_evaluations()
 

@@ -1,25 +1,4 @@
 {
-  "source": "../example_03_layer_sequencing/scalability.json",
-  "discretization": {
-    "fixed_elements": [
-      4,
-      4,
-      12,
-      4,
-      6
-    ],
-    "elements_per_sublayer": 60,
-    "time_segments_s": [
-      [
-        180,
-        1
-      ],
-      [
-        3600,
-        5
-      ]
-    ]
-  },
   "discrete": {
     "1": {
       "best": {
@@ -162,6 +141,18 @@
         }
       }
     }
+  },
+  "discretization": {
+    "time_segments_s": [
+      [
+        180,
+        1
+      ],
+      [
+        3600,
+        5
+      ]
+    ]
   },
   "interface_locations_mm": [
     1.0702370490702457,

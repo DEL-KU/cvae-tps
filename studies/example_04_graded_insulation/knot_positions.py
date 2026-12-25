@@ -32,10 +32,12 @@ def study_positions():
     return uniform, clustered, np.r_[nodes.ravel(), edges[-1]]
 
 
+# Place a label at the given coordinates.
 def label(ax, x, y, text, color=INK, size=8, align="center"):
     ax.text(x, y, text, ha=align, va="center", color=color, fontsize=size)
 
 
+# Enlarge one knot span to show the finite elements.
 def draw_span(ax, nodes, left, right):
     """Expand the interval between adjacent clustered knots to the column width."""
     start, stop = np.searchsorted(nodes, [left, right])
@@ -52,6 +54,7 @@ def draw_span(ax, nodes, left, right):
     label(ax, .5, 189, f"{stop-start} finite elements in one knot span", INK, 9.5)
 
 
+# Compare uniform and clustered knots in Figure 21.
 def knot_figure(uniform, clustered, nodes):
     # Use normalized positions horizontally and typographic points vertically.
     height = 204
@@ -85,6 +88,7 @@ def knot_figure(uniform, clustered, nodes):
     return fig
 
 
+# Save the knot diagram as PDF, SVG and PNG.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Directory for the PDF, SVG and PNG exports")

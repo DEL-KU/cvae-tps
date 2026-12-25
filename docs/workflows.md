@@ -32,8 +32,8 @@ SciPy is available on Windows and Linux.
 | Verify linear or nonlinear solver cases | `python -m workflows.verification.verify_linear --backend scipy --no-plots` or `python -m workflows.verification.verify_nonlinear --backend scipy --no-plots` | Independent reference solutions → convergence reports and histories |
 | Run one material or sizing optimization | `python -m workflows.optimization.optimize --mode simultaneous` | Use `thickness-only`, `material-only`, or `--enumerate-catalog` for the other modes |
 | Run sequencing stages separately | `python -m studies.example_03_layer_sequencing.run --scalability --phase discrete` | Use `continuous` for continuous-only runs, `--resume --output PATH` to extend a discrete run, or `--layer-reversal` for the fixed-design order check |
-| Run independent graded projection | `python -m studies.example_04_graded_insulation.run --power-continuation both` | Computes fresh 15-control fits. Use `--projection-seed PATH` only to reuse specific fits. |
-| Run only the clustered grayness study | `python -m studies.example_04_graded_insulation.grayness` | One equal-weight start, fixed β = 32 and five decreasing limits. Produces two PDFs and two GIFs. |
+| Run only spline refinement | `python -m studies.example_04_graded_insulation.run --parameterization-refinement` | Use `--refinement-seed PATH` to reuse saved discrete designs. |
+| Run only the grayness study | `python -m studies.example_04_graded_insulation.grayness` | Saves the results, figures and animations. |
 
 ## Material definitions
 
