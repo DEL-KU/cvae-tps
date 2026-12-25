@@ -1,32 +1,28 @@
-"""Run from the repository root with python -m studies.example_03_layer_sequencing.plot."""
+"""Figures 18 and 19. Layer configurations, insulation mass and search time."""
 
-from dataclasses import dataclass
 import argparse
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from cvae_tps.paths import output_directory
-
 from matplotlib import rc_context
 from matplotlib.colors import Normalize
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
 from matplotlib.ticker import FixedLocator, MultipleLocator
 
+from cvae_tps.paths import output_directory
+from cvae_tps.plotting import FAMILY_COLORS, plt
+from cvae_tps.thermal.enthalpy1d import Enthalpy1D
 from studies.example_03_layer_sequencing import run as study
 from workflows.thermal.thermal_response import (
     AMBIENT_K, ELEMENTS, EMISSIVITY, INITIAL_K, THICKNESSES, absorbed_flux, draw_temperature_strip,
 )
-from cvae_tps.plotting import FAMILY_COLORS, plt
-from cvae_tps.thermal.enthalpy1d import Enthalpy1D
-
 
 CONTINUOUS_N = study.CONTINUOUS_COUNTS
 DISCRETE_N = (1, 2, 3, 4)
-SNAPSHOT_S = 600  # Early cooling gives stronger profile contrast than the 1200 s snapshot.
-# The baseline stack provides the LI-900, RTV, Nomex, and titanium fills.
-# Use the current stack utility's ceramic teal for the explicit RCG coating.
+SNAPSHOT_S = 600
 MATERIAL_COLORS = {
     "RCG coating": FAMILY_COLORS["F1"],
     "LI-900": "#E9D4A8",
@@ -44,7 +40,6 @@ METHODS = {
 }
 BASELINE_STYLE = dict(color="#888888", linewidth=.75, linestyle=":")
 PLOT_STYLE = {
-    # Embed the Computer Modern faces directly in both exports.
     "text.usetex": False, "font.serif": ["cmr10"], "mathtext.fontset": "cm", "pdf.fonttype": 42,
     "font.size": 8.5, "axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8,
     "legend.fontsize": 8, "axes.edgecolor": "#65717C", "lines.linewidth": 1.12,
@@ -68,6 +63,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
+# Check the saved materials, thicknesses, mass and temperature.
 def source_design(row, n, case, data):
     ids = tuple(row["ids"])
     names = [study.NAMES[i] for i in ids]
@@ -88,10 +84,11 @@ def source_design(row, n, case, data):
     require(row["geometry_feasible"] and thickness_mm.min() >= lower - tol
             and thickness_mm.sum() <= upper + tol, f"Infeasible sublayer thicknesses for N={n}")
     require(row["thermal_feasible"] and residual <= data["thermal_tolerance_K"],
-            f"Infeasible source-model rear temperature for N={n}")
+            f"Rear temperature exceeds the limit using the original material properties for N={n}")
     return Configuration(n, ids, thickness_mm, row["insulation_mass"], row["peak_K"], row.get("peak_time_s"))
 
 
+# Collect the best feasible designs and their search times.
 def read_results(case, path=study.REFERENCE_RESULTS):
     data = json.loads(path.read_bytes())
     require(data["status"] == "complete" and data["materials"] == list(study.NAMES)
@@ -137,7 +134,7 @@ def read_results(case, path=study.REFERENCE_RESULTS):
                     and e.get("existence_feasible") and s.get("thermal_feasible") and s.get("geometry_feasible")):
                 point = source_design(s, n, case, data)
                 require(e["direct_ids"] == list(point.ids) and e["final"] == s["sequence"],
-                        f"CVAE and source assignments disagree for N={n}")
+                        f"CVAE and database material assignments disagree for N={n}")
                 np.testing.assert_allclose(e["thickness_mm"], point.thickness_mm, rtol=0., atol=0.)
                 np.testing.assert_allclose(e["insulation_mass"], point.mass, rtol=1e-12)
                 require(e["peak_K"] - data["rear_cap_K"] <= data["thermal_tolerance_K"],
@@ -149,13 +146,13 @@ def read_results(case, path=study.REFERENCE_RESULTS):
             require(start == section["best_source_verified_both"],
                     f"CVAE winner changes after merging sublayers for N={n}")
         continuous.append(point)
-        # The five-start search total already includes the completed repeat after checkpoint recovery.
         continuous_time.append(section["total"]["wall_s"])
         print(f"N={n}: start {start}, {point.mass:.9f} kg/m^2, five-start search "
               f"{section['total']['wall_s']:.3f} s", flush=True)
     return [baseline, *continuous], discrete, np.array(continuous_time), np.array(discrete_time)
 
 
+# Recompute the temperature profiles for the selected designs.
 def forward_histories(case, configurations):
     _, _, _, materials, fixed, thickness, elements, times, flux, initial, emissivity = case
     np.testing.assert_allclose(thickness, THICKNESSES, rtol=0., atol=1e-14)
@@ -173,7 +170,7 @@ def forward_histories(case, configurations):
         peak_idx = np.argmax(history[:, -1])
         np.testing.assert_allclose(history[peak_idx, -1], row.peak_K, rtol=0., atol=2e-9)
         require(history[peak_idx, -1] - study.CAP <= study.THERMAL_TOLERANCE_K,
-                f"Recomputed source peak exceeds the cap for N={row.n}")
+                f"Recomputed peak rear temperature exceeds the limit for N={row.n}")
         if row.peak_time_s is not None:
             np.testing.assert_allclose(times[peak_idx], row.peak_time_s, rtol=0., atol=1e-9)
         coordinates = np.asarray(model.mesh.coords)*1000
@@ -181,26 +178,17 @@ def forward_histories(case, configurations):
         expected_mm = np.r_[0., np.cumsum(np.r_[thickness[0]*1000, row.thickness_mm, thickness[2:]*1000])]
         np.testing.assert_allclose(edges, expected_mm, rtol=0., atol=1e-10)
         fields.append((coordinates, edges, history))
-        print(f"Source forward N={row.n}: peak {history[peak_idx, -1]:.10f} K at {times[peak_idx]:g} s", flush=True)
+        print(f"N={row.n}: peak rear temperature {history[peak_idx, -1]:.10f} K at {times[peak_idx]:g} s", flush=True)
     return times, fields
 
 
-def snapshot_diagnostics(times, fields):
-    depth = np.linspace(0., min(x[-1] for x, _, _ in fields), 1501)
-    for time in (90, 180, 300, 600, 1200):
-        i = np.flatnonzero(times == time).item()
-        temperature = np.array([np.interp(depth, x, history[i]) for x, _, history in fields])
-        difference = temperature - temperature[0]
-        print(f"{time:4d} s: common span {np.ptp(temperature):.2f} K, baseline-to-CVAE max "
-              f"{np.abs(difference).max():.2f} K, CVAE-to-CVAE max {np.ptp(temperature[1:], axis=0).max():.2f} K, "
-              f"mean abs. depth differences {np.mean(np.abs(difference[1:]), axis=1).round(2)} K", flush=True)
-
-
+# Include the fixed outer and backing layers.
 def full_material_order(row):
     return ["RCG coating", *(study.NAMES[i] for i in row.ids), "RTV silicone", "Nomex felt",
             "RTV silicone", "Ti-6Al-4V"]
 
 
+# Plot the layer layouts and temperature profiles in Figure 18.
 def plot_architecture(configurations, times, fields, snapshot_s=SNAPSHOT_S):
     fig = plt.figure(figsize=(7, 3.85), layout="none")
     ax = fig.add_axes([.158, .286, .644, .614])
@@ -256,6 +244,7 @@ def plot_architecture(configurations, times, fields, snapshot_s=SNAPSHOT_S):
     return fig
 
 
+# Compare mass and optimization time in Figure 19.
 def plot_scalability(results):
     configurations, discrete, continuous_time, discrete_time = results
     baseline, *continuous = configurations
@@ -292,19 +281,21 @@ def plot_scalability(results):
     return fig
 
 
+# Save the figure as PDF and PNG.
 def save_study_figure(figure, output, stem):
     figure.savefig(output / f"{stem}.pdf")
     figure.savefig(output / f"{stem}.png", dpi=600)
     plt.close(figure)
 
 
+# Generate Figure 19 and include Figure 18 when histories are available.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=study.REFERENCE_RESULTS)
     parser.add_argument("--history", type=Path, help="Previously saved architecture histories")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--compute-history", action="store_true",
-                        help="Evaluate source temperature histories at the saved geometries")
+                        help="Compute temperature histories using the original material properties")
     args = parser.parse_args()
     if args.compute_history and args.history:
         parser.error("Choose --compute-history or --history")
@@ -318,7 +309,6 @@ def main():
         arrays = {f"{key}_{i}": values for i, field in enumerate(fields)
                   for key, values in zip(("x_mm", "edges_mm", "temperature_K"), field)}
         np.savez_compressed(output / "architecture_history.npz", times_s=times, **arrays)
-        snapshot_diagnostics(times, fields)
     if args.history:
         with np.load(args.history, allow_pickle=False) as saved:
             times = saved["times_s"]

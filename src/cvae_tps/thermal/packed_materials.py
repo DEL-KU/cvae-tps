@@ -223,7 +223,7 @@ class PackedStack:
         return self.kernel.history(field, dt, loads, problem)
 
 
-class SourceCatalogTransient:
+class DatabaseTransient:
     """Reuse compiled source kernels across assignments of discrete material IDs."""
 
     def __init__(self, materials, layer_ids, variable_layers, thickness, elements, times,

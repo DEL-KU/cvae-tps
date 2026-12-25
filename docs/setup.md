@@ -80,7 +80,7 @@ unavailable. It does not launch an optimization.
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false \
 XLA_FLAGS=--xla_gpu_enable_command_buffer= \
-bash run.sh -m studies.example_03_layer_sequencing.benchmark_devices
+bash run.sh -m workflows.verification.benchmark_devices
 ```
 
 These settings allocate GPU memory on demand and disable XLA GPU command

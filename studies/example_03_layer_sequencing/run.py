@@ -1,12 +1,11 @@
-"""Run the source-verified baseline stack insulation studies from the repository root."""
+"""Example 3. Compare discrete and CVAE-based insulation layer sequencing."""
 
 import argparse
-
-from itertools import product
 import json
 import os
-from pathlib import Path
 import platform
+from itertools import product
+from pathlib import Path
 from time import perf_counter
 
 import jax
@@ -16,14 +15,9 @@ from scipy.optimize import minimize
 
 from cvae_tps.optimization.tps_design import incident_flux, time_grid
 from cvae_tps.thermal.cvae_enthalpy import CVAEEnthalpy1D
-from cvae_tps.thermal.enthalpy1d import Enthalpy1D
-from cvae_tps.thermal.packed_materials import SourceCatalogTransient
+from cvae_tps.thermal.packed_materials import DatabaseTransient
 from cvae_tps.optimization.mma import FEASIBILITY_TOLERANCE, _stationarity, minimize_mma
-from cvae_tps.optimization.tps_optimization import (
-    Evaluation, LayerVariables, RejectedDesign,
-)
-
-
+from cvae_tps.optimization.tps_optimization import Evaluation, LayerVariables, RejectedDesign
 from cvae_tps.optimization.layered_insulation import (
     CAP, GEOMETRY_TOLERANCE_MM, IDS, NAMES, SETTINGS, THERMAL_TOLERANCE_K,
     PeakEvaluator, load_case, thermal_status,
@@ -34,20 +28,19 @@ TASK = "example_03_layer_sequencing"
 REFERENCE_RESULTS = ARTIFACTS / TASK / "scalability.json"
 CONTINUOUS_COUNTS = (2, 3, 4, 6, 8)
 
-BENCHMARK = np.array([9.791853153625667, 15.208146846374332])
-BENCHMARK_MASS = 3.447303818036482
-BENCHMARK_THREE = (1.070061250332435, 15.96668379453467, 7.963254955132867)
 THRESHOLDS = (0., .9, .99, 1.)
 VERTEX_TOLERANCE = 32 * np.finfo(float).eps
 
-class ExistenceStage:
-    """Apply the repository's nearest-site Gaussian score as an MMA constraint."""
+
+class MaterialProximityStage:
+    """Apply the material proximity constraint to each sublayer."""
 
     def __init__(self, thermal, threshold):
         self.thermal = thermal
         self.variables = thermal.variables
         self.threshold = threshold
 
+    # Add the material constraints and their gradients to the thermal response.
     def evaluate(self, x, *, sensitivities=False):
         result = self.thermal.evaluate(x, sensitivities=sensitivities)
         band = self.thermal.decoder.bandwidth
@@ -62,8 +55,7 @@ class ExistenceStage:
             if self.threshold == 0.:
                 value = -1.
             elif self.threshold == 1.:
-                # Zero distance is exactly the nearest vertex of the simplex.
-                # Its barycentric deficit stays well scaled at that vertex.
+                # Use the weight deficit at the final threshold to avoid a zero-distance gradient.
                 value = 1. - float(weights[nearest])
                 gradient[s] = 1. if nearest == len(sites)-1 else 0.
                 if nearest < len(sites)-1:
@@ -81,13 +73,13 @@ class ExistenceStage:
         return Evaluation(combined, jacobian, result.history, result.layer_extrema_K)
 
 
-class SourceTransient(SourceCatalogTransient):
-    """Configure the shared discrete catalog evaluator for the baseline stack load."""
+class SourceTransient(DatabaseTransient):
+    """Compute temperatures using the original material properties from the database."""
 
     backend = "packed"
 
     def __init__(self, study, space=1, time=1, sublayer_elements=None):
-        stack = study.reference.stack
+        stack = study.evaluator.stack
         materials = [*study.materials, *study.fixed_before, *study.fixed_after]
         ids = np.arange(len(materials), dtype=np.int32)[len(study.materials):]
         layer_ids = np.r_[ids[:1], np.zeros(study.count, dtype=np.int32), ids[1:]]
@@ -102,6 +94,7 @@ class SourceTransient(SourceCatalogTransient):
         self.times = times
         self.forwards = self.adjoints = 0
 
+    # Compute the temperature field for a given layer order and thicknesses.
     def run(self, ids, d):
         self.forwards += 1
         field, okay = self.forward(jnp.asarray(ids, dtype=jnp.int32), jnp.asarray(d))
@@ -109,6 +102,7 @@ class SourceTransient(SourceCatalogTransient):
             raise RejectedDesign("Packed source Newton did not converge within material ranges")
         return field
 
+    # Compute the peak temperature gradient with respect to layer thicknesses.
     def differentiate(self, ids, d, field):
         self.adjoints += 1
         return np.asarray(self.adjoint(jnp.asarray(ids, dtype=jnp.int32), jnp.asarray(d), field))
@@ -123,6 +117,7 @@ class SourceSizing:
         self.cache = {}
         self.last = None
 
+    # Reuse the last temperature field for the adjoint solve.
     def evaluate(self, d, adjoint=False):
         d = np.asarray(d, dtype=float)
         key = d.tobytes()
@@ -136,59 +131,42 @@ class SourceSizing:
             stored[1] = self.kernel.differentiate(self.ids, d, self.last[1])
         return stored[1] if adjoint else stored[0]
 
+    # Collect the sizing results for one candidate.
     def row(self, d, success):
         return dict(ids=self.ids, sequence=[NAMES[i] for i in self.ids], thickness_mm=np.asarray(d).tolist(),
                     insulation_mass=float(self.density @ d), peak_K=self.evaluate(d),
                     active_minimum=int(np.count_nonzero(np.asarray(d)<=1.+1e-5)), converged=bool(success))
 
 
-def optimize_source(sizing, seeds, transform=None, seek_feasibility=True, *, polish=True, detailed=False):
-    """Use analytic SQP thickness derivatives, retaining only audited feasible designs."""
+# Minimize thickness-dependent mass for one fixed material sequence.
+def optimize_source(sizing, seeds):
     count = len(sizing.ids)
-    mapping = np.eye(count) if transform is None else transform
-    floor = 1./mapping.max(axis=0)
-    upper = 25.-floor.sum()+floor
-    bounds = list(zip(floor, upper))
-    mass_gradient = sizing.density @ mapping
+    bounds = [(1., 26. - count)] * count
+    mass_gradient = sizing.density
     candidates, starts = [], []
 
     def fit_geometry(y):
-        y = np.clip(y, floor, upper)
+        y = np.clip(y, 1., 26. - count)
         if y.sum() > 25.:
-            y[np.argmax(y-floor)] -= y.sum()-25.
+            y[np.argmax(y - 1.)] -= y.sum()-25.
         return y
 
     def peak(y):
-        return sizing.evaluate(mapping @ y)
+        return sizing.evaluate(y)
 
     def gradient(y):
-        return sizing.evaluate(mapping @ y, adjoint=True) @ mapping
+        return sizing.evaluate(y, adjoint=True)
 
     packing = {"type": "ineq", "fun": lambda y: 25.-y.sum(), "jac": lambda y: -np.ones(len(y))}
     thermal = {"type": "ineq", "fun": lambda y: CAP-peak(y), "jac": lambda y: -gradient(y)}
 
     def retain(y, success):
-        y = fit_geometry(y) if polish else y
-        if np.any(y < floor-GEOMETRY_TOLERANCE_MM) or y.sum() > 25.+GEOMETRY_TOLERANCE_MM:
+        if np.any(y < 1. - GEOMETRY_TOLERANCE_MM) or y.sum() > 25. + GEOMETRY_TOLERANCE_MM:
             return
-        if polish and thermal_status(peak(y)) == "infeasible" and peak(y)-CAP <= 5e-6:
-            # Move an active optimizer endpoint to the feasible side of the
-            # exact peak inequality, without introducing a temperature reserve.
-            basis = np.eye(len(y))
-            directions = [di for di, slack in zip(basis, upper-y) if min(25.-y.sum(), slack)>1e-7]
-            directions += [basis[i]-basis[j] for i in range(len(y)) for j in range(len(y))
-                           if i != j and upper[i]-y[i]>1e-7 and y[j]-floor[j]>1e-7]
-            if directions:
-                grad = gradient(y)
-                direction = min(directions, key=lambda d: grad @ d)
-                slope = float(grad @ direction)
-                if slope < -1e-6:
-                    delta = min(1e-4, (peak(y)-CAP+2e-9)/(-slope))
-                    y = fit_geometry(y+delta*direction)
         if thermal_status(peak(y)) != "infeasible":
-            candidates.append(sizing.row(mapping @ y, success))
+            candidates.append(sizing.row(y, success))
 
-    def run(seed, mass):
+    def run(seed, minimize_mass):
         began = perf_counter()
         f, a = sizing.kernel.forwards, sizing.kernel.adjoints
         iterations = 0
@@ -198,22 +176,21 @@ def optimize_source(sizing, seeds, transform=None, seek_feasibility=True, *, pol
             iterations += 1
 
         def record(success, nit, message, final=None):
-            if detailed:
-                starts.append(dict(phase="mass" if mass else "minimum_peak", success=bool(success),
-                                   iterations=int(nit), status=str(message), seed_mm=(mapping @ seed).tolist(),
-                                   final_mm=None if final is None else (mapping @ final).tolist(),
-                                   forwards=sizing.kernel.forwards-f, adjoints=sizing.kernel.adjoints-a,
-                                   wall_s=perf_counter()-began))
-            else:
-                starts.append((mass, bool(success), int(nit), str(message)))
+            starts.append(dict(
+                phase="mass" if minimize_mass else "minimum_peak", success=bool(success),
+                iterations=int(nit), status=str(message), seed_mm=seed.tolist(),
+                final_mm=None if final is None else final.tolist(),
+                forwards=sizing.kernel.forwards - f, adjoints=sizing.kernel.adjoints - a,
+                wall_s=perf_counter() - began,
+            ))
 
         try:
-            result = minimize((lambda y: mass_gradient @ y) if mass else peak, fit_geometry(seed),
-                              jac=(lambda _: mass_gradient) if mass else gradient, bounds=bounds,
-                              constraints=(packing, thermal) if mass else (packing,),
-                              callback=count_iteration if detailed else None,
+            result = minimize((lambda y: mass_gradient @ y) if minimize_mass else peak, fit_geometry(seed),
+                              jac=(lambda _: mass_gradient) if minimize_mass else gradient, bounds=bounds,
+                              constraints=(packing, thermal) if minimize_mass else (packing,),
+                              callback=count_iteration,
                               method="SLSQP", options={"ftol": 2e-9, "maxiter": 45})
-            retain(result.x, result.success and mass)
+            retain(result.x, result.success and minimize_mass)
             record(result.success, result.nit, result.message, result.x)
             return result.x
         except RejectedDesign as error:
@@ -221,152 +198,32 @@ def optimize_source(sizing, seeds, transform=None, seek_feasibility=True, *, pol
             return None
 
     for seed in seeds:
-        run(seed, True)
-    if seek_feasibility and not candidates and sizing.cache:
+        run(seed, minimize_mass=True)
+
+    # Try lowering the peak first if none of the starts was feasible.
+    if not candidates and sizing.cache:
         best = min(sizing.cache, key=lambda key: sizing.cache[key][0])
-        nearest = np.linalg.lstsq(mapping, np.frombuffer(best), rcond=None)[0]
+        nearest = np.frombuffer(best)
         for seed in (nearest, seeds[0]):
-            restored = run(seed, False)
+            restored = run(seed, minimize_mass=False)
             if restored is not None and thermal_status(peak(fit_geometry(restored))) != "infeasible":
-                run(restored, True)
+                run(restored, minimize_mass=True)
                 break
-    # An earlier evaluable iterate can be useful when the final SQP step fails.
+
+    # Keep feasible iterates even if the final SLSQP step fails.
     for key, (value, _) in sizing.cache.items():
         thickness = np.frombuffer(key)
         if (thermal_status(value) != "infeasible" and thickness.min() >= 1.
                 and thickness.sum() <= 25.+5e-13):
             candidates.append(sizing.row(thickness, False))
-    if candidates:
-        best = min(candidates, key=lambda item: item["insulation_mass"])
-        equivalent = [row for row in candidates if row["converged"]
-                      and row["insulation_mass"] <= best["insulation_mass"]+2e-8]
-        if equivalent and not detailed:
-            best = min(equivalent, key=lambda item: item["insulation_mass"])
-    else:
-        best = None
+    best = min(candidates, key=lambda item: item["insulation_mass"], default=None)
     return best, starts
 
 
-LEGACY_DESIGNS = (
-    ((0,), (25.,)), ((3,), (23.99044335812189,)),
-    ((0, 1), (23.725524112667753, 1.)), ((0, 3), (23.992861426687117, 1.)),
-    ((2, 0), tuple(BENCHMARK)), ((2, 1), (22.249680772293225, 2.7503192277067754)),
-    ((2, 3), (12.089113400493522, 12.910886599506465)),
-    ((3, 0), (1., 23.62810998058395)), ((3, 1), (22.774149947304398, 1.0000011039967132)),
-    ((3, 2), (7.425881696968339, 17.57411830303166)),
-)
-
-
-def legacy_embeddings():
-    """Represent every feasible Step 2 design, splitting either eligible pair member."""
-    for ids, thickness in LEGACY_DESIGNS:
-        if len(ids) == 1:
-            yield ids, thickness, ids*3, np.full((3, 1), 1./3.)
-        else:
-            for index, value in enumerate(thickness):
-                if value >= 2.:
-                    labels = [0, 1]
-                    labels.insert(index, index)
-                    mapping = np.eye(2)[labels]
-                    mapping[:, index] /= 2.
-                    yield ids, thickness, tuple(ids[i] for i in labels), mapping
-
-
-def verify_source_kernel(study, kernel):
-    before = perf_counter()
-    ids = (2, 0, 0)
-    d = np.r_[BENCHMARK[0], BENCHMARK[1]/2, BENCHMARK[1]/2]
-    for pair, lengths in ((ids, d), ((3, 1, 2), np.array([7.5, 9., 8.5]))):
-        sizing = SourceSizing(kernel, pair)
-        peak = sizing.evaluate(lengths)
-        peak_reference = study.source(pair, lengths, backend="reference")["peak_K"]
-        adjoint = sizing.evaluate(lengths, adjoint=True)
-        signs = np.eye(3)*2e-4
-        finite = np.array([(sizing.evaluate(lengths+step)-sizing.evaluate(lengths-step))/4e-4 for step in signs])
-        np.testing.assert_allclose(peak, peak_reference, atol=2e-8, rtol=0.)
-        np.testing.assert_allclose(adjoint, finite, atol=8e-5, rtol=3e-4)
-        print("SOURCE_CHECK", json.dumps(dict(ids=pair, peak_delta_K=peak-peak_reference,
-                                               max_adjoint_fd_error_K_mm=float(np.max(abs(adjoint-finite))))), flush=True)
-    print("SOURCE_PREFLIGHT", json.dumps(dict(forwards=kernel.forwards, adjoints=kernel.adjoints,
-                                               seconds=perf_counter()-before)), flush=True)
-
-
-def refine_comparison(study, best_three, best_two):
-    """Recheck the two architecture classes on doubled space/time resolution."""
-    kernel = SourceTransient(study, space=2, time=2)
-    started = perf_counter()
-    rows = []
-    for row in (best_three, best_two):
-        sizing = SourceSizing(kernel, row["ids"])
-        d = np.asarray(row["thickness_mm"])
-        fixed = sizing.row(d, False)
-        mapping = np.eye(3)
-        ids = row["ids"]
-        if (ids[0] == ids[1]) or (ids[1] == ids[2]):
-            mapping = (np.array([[.5, 0.], [.5, 0.], [0., 1.]]) if ids[0] == ids[1]
-                       else np.array([[1., 0.], [0., .5], [0., .5]]))
-        warm = np.linalg.lstsq(mapping, d, rcond=None)[0]
-        tuned, _ = optimize_source(sizing, [warm], transform=mapping)
-        rows.append(dict(fixed=fixed, retuned=tuned, fixed_peak_change_K=fixed["peak_K"]-row["peak_K"]))
-    print("REFINED_COMPARISON", json.dumps(dict(results=rows, forwards=kernel.forwards, adjoints=kernel.adjoints,
-                                                seconds=perf_counter()-started,
-                                                compile_s=kernel.compile_forward_s+kernel.compile_adjoint_s)), flush=True)
-    return rows
-
-
-def enumerate_three(study):
-    kernel = SourceTransient(study)
-    print("SOURCE_COMPILE", json.dumps(dict(forward_s=kernel.compile_forward_s,
-                                             adjoint_s=kernel.compile_adjoint_s)), flush=True)
-    verify_source_kernel(study, kernel)
-    kernel.forwards = kernel.adjoints = 0
-    seeds = [np.full(3, 25./3), *(np.full(3, 4.)+13.*row for row in np.eye(3))]
-    started = perf_counter()
-    feasible, attempts = [], []
-    sequences = [ids for ids in product(range(4), repeat=3) if ids[0] != ids[1] and ids[1] != ids[2]]
-    for index, ids in enumerate(sequences, 1):
-        sizing = SourceSizing(kernel, ids)
-        best, starts = optimize_source(sizing, seeds)
-        attempts.extend(starts)
-        if best is not None:
-            feasible.append(best)
-        if index % 6 == 0:
-            print(f"Discrete orders checked {index}/{len(sequences)}, feasible {len(feasible)}", flush=True)
-    print("DISCRETE_SEARCH_TOTAL", json.dumps(dict(sequences=len(sequences), feasible=len(feasible),
-                                                    forwards=kernel.forwards, adjoints=kernel.adjoints,
-                                                    optimization_attempts=len(attempts),
-                                                    unsuccessful_attempts=sum(not item[1] for item in attempts),
-                                                    seconds=perf_counter()-started)), flush=True)
-    feasible.sort(key=lambda row: row["insulation_mass"])
-    print("THREE_TOP_FIVE", json.dumps(feasible[:5]), flush=True)
-
-    started, forwards, adjoints = perf_counter(), kernel.forwards, kernel.adjoints
-    legacy, embeddings = [], 0
-    for ids, thickness, representation, transform in legacy_embeddings():
-        sizing = SourceSizing(kernel, representation)
-        thickness = np.asarray(thickness)
-        fixed = sizing.row(transform @ thickness, False)
-        tuned, _ = optimize_source(sizing, [thickness], transform=transform, seek_feasibility=False)
-        record = dict(original_ids=ids, fixed=fixed, retuned=tuned)
-        embeddings += 1
-        if ids in ((0,), (2, 0)):
-            print("LEGACY_EMBEDDING", json.dumps(record), flush=True)
-        if tuned is not None:
-            legacy.append((ids, tuned))
-    print("LEGACY_TOTAL", json.dumps(dict(embeddings=embeddings, forwards=kernel.forwards-forwards,
-                                           adjoints=kernel.adjoints-adjoints,
-                                           seconds=perf_counter()-started)), flush=True)
-    best_two = min((row for ids,row in legacy if len(ids)==2), key=lambda row: row["insulation_mass"])
-    overall = min([*feasible, *(row for _,row in legacy)], key=lambda row: row["insulation_mass"])
-    print("DISCRETE_BENCHMARK", json.dumps(dict(overall=overall, best_two=best_two,
-                                                 improvement_vs_two_pct=100*(1.-overall["insulation_mass"]/best_two["insulation_mass"]))), flush=True)
-    if feasible:
-        refine_comparison(study, feasible[0], best_two)
-    return overall, best_two
-
-
 class Study:
-    def __init__(self, project=True, count=2, case=None):
+    """Build the insulation model for a given number of sublayers."""
+
+    def __init__(self, count, case=None):
         (self.options, self.sites, self.decoder, self.materials, fixed, thickness, elements,
          self.times, self.flux, self.initial, self.emissivity) = load_case() if case is None else case
         self.fixed_before, self.fixed_after = fixed[:1], fixed[2:]
@@ -374,255 +231,32 @@ class Study:
         self.sublayers = tuple(range(1, count+1))
         self.elements = np.r_[elements[0], np.repeat(elements[1], count), elements[2:]]
         self.thickness = np.r_[thickness[0], np.repeat(thickness[1]/count, count), thickness[2:]]
-        self.thermal_benchmark_mass = BENCHMARK_MASS
-        self.source_stacks = {}
         self.fixed_mass = sum(m.density * d for m, d in zip(fixed, thickness)) - fixed[1].density * thickness[1]
         self.mass_scale = self.materials[0].density * thickness[1]
         self.variables = LayerVariables([self.sites] * count, self.thickness[1:count+1],
                                         [[.001, .025-(count-1)*.001]] * count, .025)
-        def make_stack(backend):
-            materials = [*self.fixed_before, *([None]*count), *self.fixed_after]
-            fixed = {i: m for i, m in enumerate(materials) if m is not None}
-            decoders = [None if i in fixed else self.decoder for i in range(len(materials))]
-            bounds = [m.bounds if m is not None else self.decoder.bounds for m in materials]
-            return CVAEEnthalpy1D(
-                self.decoder.model, self.decoder.parameters, self.decoder.normalization,
-                np.tile(self.sites[0], (len(materials), 1)), bounds, self.thickness, self.elements,
-                reference_temperature=self.initial, enthalpy_order=self.options["enthalpy_order"],
-                catalog_decoder=decoders, fixed_materials=fixed, project_conductivity=project,
-                projected_heat_capacity=True, backend=backend, solver_settings=SETTINGS)
-        self.reference = self.make_evaluator(make_stack("reference"))
-        self.evaluator = self.make_evaluator(make_stack("packed"))
 
-    def make_evaluator(self, stack):
-        return PeakEvaluator(stack, self.variables, self.times, self.flux, self.initial,
-                             self.emissivity, self.mass_scale, self.sublayers, self.decoder)
+        materials = [*self.fixed_before, *([None]*count), *self.fixed_after]
+        fixed_layers = {i: m for i, m in enumerate(materials) if m is not None}
+        decoders = [None if i in fixed_layers else self.decoder for i in range(len(materials))]
+        bounds = [m.bounds if m is not None else self.decoder.bounds for m in materials]
+        stack = CVAEEnthalpy1D(
+            self.decoder.model, self.decoder.parameters, self.decoder.normalization,
+            np.tile(self.sites[0], (len(materials), 1)), bounds, self.thickness, self.elements,
+            reference_temperature=self.initial, enthalpy_order=self.options["enthalpy_order"],
+            database_decoder=decoders, fixed_materials=fixed_layers, project_conductivity=True,
+            projected_heat_capacity=True, backend="packed", solver_settings=SETTINGS)
+        self.evaluator = PeakEvaluator(stack, self.variables, self.times, self.flux, self.initial,
+                                       self.emissivity, self.mass_scale, self.sublayers, self.decoder)
 
-    def start(self, pair, thickness_mm=None):
-        if thickness_mm is None:
-            thickness_mm = self.thickness[1:self.count+1] * 1000.
-        weights = np.eye(len(NAMES))[list(pair)] if np.ndim(pair) == 1 else pair
+    # Start with equal thicknesses and the supplied material choices or weights.
+    def start(self, materials):
+        thickness_mm = self.thickness[1:self.count+1] * 1000.
+        weights = np.eye(len(NAMES))[list(materials)] if np.ndim(materials) == 1 else materials
         return self.variables.pack(np.array(thickness_mm) / 1000. / self.variables.baseline_m, weights)
 
-    def source(self, pair, thickness_mm, backend="packed"):
-        if (pair, backend) not in self.source_stacks:
-            materials = [*self.fixed_before, *(self.materials[i] for i in pair), *self.fixed_after]
-            self.source_stacks[pair, backend] = Enthalpy1D(
-                materials, self.thickness, self.elements, solver_settings=SETTINGS, backend=backend)
-        stack = self.source_stacks[pair, backend]
-        design = stack.design._replace(
-            thickness=stack.design.thickness.at[1:self.count+1].set(np.asarray(thickness_mm)/1000.))
-        result = stack.run(self.initial, self.times, incident_flux=self.flux, ambient=self.initial,
-                           emissivity=self.emissivity, design=design)
-        peak = float(result.temperature[:, -1].max())
-        mass = sum(self.materials[i].density * d/1000. for i, d in zip(pair, thickness_mm))
-        return dict(peak_K=peak, delta_to_cap_K=peak-CAP, thermal_status=thermal_status(peak),
-                    insulation_mass=mass, tps_mass=mass+self.fixed_mass,
-                    mass_gap_pct=100*(mass/self.thermal_benchmark_mass-1),
-                    interface_error_mm=thickness_mm[0]-BENCHMARK[0])
 
-    def verify(self, benchmark=False):
-        interiors = ([[.40, .15, .30, .15], [.20, .30, .15, .35], [.15, .22, .38, .25]],
-                     [[.15, .40, .15, .30], [.35, .10, .25, .30], [.23, .27, .31, .19]])
-        ids, lengths = ((2, 0), BENCHMARK) if self.count == 2 else ((3, 2, 0), BENCHMARK_THREE)
-        x = np.asarray(self.start(ids, lengths))
-        flux = jnp.asarray(self.flux)
-        scales = np.array([self.mass_scale, CAP])
-
-        def compiled(fn):
-            started = perf_counter()
-            result = fn.lower(x, flux).compile()
-            elapsed = perf_counter()-started
-            return lambda point: result(point, flux), elapsed
-
-        pf, pf_compile = compiled(self.evaluator._response)
-        pg, pg_compile = compiled(self.evaluator._response_and_jacobian)
-        rf, rf_compile = compiled(self.reference._response)
-        rg, rg_compile = compiled(self.reference._response_and_jacobian)
-        source = SourceTransient(self)
-        source_ids = jnp.asarray(ids, dtype=jnp.int32)
-        source_d = jnp.asarray(lengths, dtype=jnp.float64)
-        source_field, source_valid = source.forward(source_ids, source_d)
-        if not bool(source_valid):
-            raise RuntimeError("Packed source benchmark failed the energy check")
-        np.testing.assert_allclose(source_field, pf(x)[1][0].temperature, rtol=0., atol=2e-8)
-        source_gradient = np.asarray(source.adjoint(source_ids, source_d, source_field))
-
-        cases = [("discrete optimum", x, False), ("homogeneous LI-900", self.start((0,)*self.count), False)]
-        cases += [(f"fractional {i}", self.start(weights[:self.count]), True)
-                  for i,weights in enumerate(interiors, 1)]
-        rng = np.random.default_rng(42)
-        dt = np.diff(self.times)
-        absorbed = dt @ self.flux[1:]
-        for label, point, fractional in cases:
-            values, (history, extrema), jacobian = jax.device_get(pg(point))
-            reference, (rh, ref_extrema), ref_jac = jax.device_get(rg(point))
-            if not all(row["within_range"] for row in self.reference.stack.audit_ranges(rh.temperature)):
-                raise RuntimeError(f"{label}: unsupported temperature or failed energy check")
-            np.testing.assert_allclose(history.temperature, rh.temperature, rtol=0., atol=2e-8)
-            np.testing.assert_allclose(extrema, ref_extrema, rtol=0., atol=2e-8)
-            np.testing.assert_allclose(values, reference, rtol=0., atol=6e-11)
-            np.testing.assert_allclose(jacobian, ref_jac, rtol=2e-6, atol=2e-9)
-            if label == "discrete optimum":
-                gradient = jacobian[1, :self.count]*CAP/(1000.*self.variables.baseline_m)
-                discrepancy = float(np.max(abs(gradient-source_gradient)))
-                np.testing.assert_allclose(gradient, source_gradient, rtol=2e-8, atol=2e-8)
-                print("SOURCE_CATALOG_CHECK", json.dumps(dict(
-                    peak_delta_K=float(history.temperature[:, -1].max()-source_field[:, -1].max()),
-                    max_thickness_gradient_delta_K_mm=discrepancy)), flush=True)
-            stored = history.stored_energy-history.stored_energy[0]
-            reference_stored = rh.stored_energy-rh.stored_energy[0]
-            np.testing.assert_allclose(stored, reference_stored, rtol=0., atol=3e-6)
-            balance = np.max(np.abs(np.cumsum(dt*history.heat_in)-stored[1:]))/absorbed
-            ref_balance = np.max(np.abs(np.cumsum(dt*rh.heat_in)-reference_stored[1:]))/absorbed
-            if max(balance, ref_balance) >= 1e-10:
-                raise RuntimeError(f"{label}: cumulative energy balance failed")
-
-            directions = [("thickness", np.r_[rng.normal(size=self.count), np.zeros(len(point)-self.count)])]
-            if fractional:
-                directions.append(("latent simplex", np.r_[np.zeros(self.count), rng.normal(size=len(point)-self.count)]))
-            direction_errors = {}
-            for kind, direction in directions:
-                direction /= np.linalg.norm(direction)
-                step = 2e-5*direction
-                analytic = jacobian[:2] @ direction
-                for name, forward in (("packed", pf), ("shared", rf)):
-                    finite = (np.asarray(forward(point+step)[0][:2])-np.asarray(forward(point-step)[0][:2]))/4e-5
-                    np.testing.assert_allclose(analytic, finite, rtol=4e-4, atol=5e-7)
-                    direction_errors[f"{kind}, {name}"] = (abs(analytic-finite)*scales).tolist()
-            print("PACKED_CVAE_CHECK", json.dumps(dict(
-                case=label, maximum_history_K=float(np.max(abs(history.temperature-rh.temperature))),
-                rear_peak_delta_K=float((values[1]-reference[1])*CAP),
-                mass_delta_kg_m2=float((values[0]-reference[0])*self.mass_scale),
-                stored_energy_delta_J_m2=float(np.max(abs(stored-reference_stored))),
-                relative_energy_error=[float(balance), float(ref_balance)],
-                thickness_gradient_error=(np.max(abs(jacobian[:2, :self.count]-ref_jac[:2, :self.count]),
-                                                 axis=1)*scales).tolist(),
-                latent_weight_gradient_error=(np.max(abs(jacobian[:2, self.count:]-ref_jac[:2, self.count:]),
-                                                     axis=1)*scales).tolist(),
-                centered_directional_errors=direction_errors)), flush=True)
-        if benchmark:
-            self.benchmark(x, source, source_ids, source_d, pf, pg, rf, rg,
-                           (pf_compile, pg_compile, rf_compile, rg_compile))
-
-    def benchmark(self, x, source, ids, d, pf, pg, rf, rg, compilation):
-        """Compare warm evaluations with the same geometry and synchronized outputs."""
-        def source_combined():
-            field, valid = source.forward(ids, d)
-            mass = source.rho[ids] @ d * 1e-3
-            return field, valid, mass, field[:, -1].max(), source.adjoint(ids, d, field)
-
-        def median(fn, repeat=5):
-            for _ in range(2):
-                jax.block_until_ready(fn())
-            samples = []
-            for _ in range(repeat):
-                started = perf_counter()
-                jax.block_until_ready(fn())
-                samples.append(perf_counter()-started)
-            return float(np.median(samples))
-
-        measurements = (
-            ("packed source catalog", lambda: source.forward(ids, d), source_combined,
-             (source.compile_forward_s, source.compile_adjoint_s)),
-            ("shared reference CVAE", lambda: rf(x), lambda: rg(x), compilation[2:]),
-            ("shared packed CVAE", lambda: pf(x), lambda: pg(x), compilation[:2]),
-        )
-        timings = {}
-        for name, forward, combined, compile_seconds in measurements:
-            wall = [median(forward), median(combined)]
-            timings[name] = wall
-            print("PACKED_CVAE_BENCHMARK", json.dumps(dict(path=name, forward_median_s=wall[0],
-                                                         combined_median_s=wall[1],
-                                                         compile_forward_and_gradient_s=compile_seconds)), flush=True)
-        original, new = (timings[name] for name in ("shared reference CVAE", "shared packed CVAE"))
-        print("PACKED_CVAE_SPEEDUP", json.dumps(dict(reference_over_packed=list(np.asarray(original)/new))), flush=True)
-
-    def report(self, number, initial, x, opt, iterations, seconds):
-        thickness = np.asarray(self.variables.design(x).thickness) * 1000.
-        weights = np.asarray(self.variables.weights(x))
-        coordinates = np.asarray(self.variables.design(x).latent)
-        distances = np.linalg.norm(coordinates[:, None, :] - self.sites[None, :, :], axis=-1)
-        nearest = distances.argmin(axis=1)
-        direct = np.max(abs(weights-np.eye(len(NAMES))[nearest]), axis=1) <= VERTEX_TOLERANCE
-        minimum = np.min(distances, axis=1)
-        mass = self.evaluator.areal_mass(x)
-        result = self.evaluator.evaluate(x)
-        peak = float(result.history.temperature[:, -1].max())
-        if direct.all():
-            try:
-                source_report = self.source(tuple(nearest), thickness)
-            except (ValueError, jax.errors.JaxRuntimeError) as error:
-                source_report = {"error": str(error).strip().splitlines()[-1]}
-            source_report["type"] = "direct source check"
-        else:
-            source_report = {"type": "fractional CVAE properties", "peak_K": peak,
-                             "thermal_status": thermal_status(peak)}
-        final = [NAMES[i] if d else "fractional" for i,d in zip(nearest,direct)]
-        merged = []
-        for name, length in zip(final, thickness):
-            if merged and name != "fractional" and name == merged[-1][0]:
-                merged[-1][1] += length
-            else:
-                merged.append([name, length])
-        record = dict(start=number, initial=initial, final=final, merged=merged,
-                      nearest=[NAMES[i] for i in nearest], thickness_mm=thickness.tolist(), insulation_mass=mass,
-                      tps_mass=mass+self.fixed_mass, mass_gap_pct=100*(mass/self.thermal_benchmark_mass-1),
-                      interface_error_mm=thickness[0]-BENCHMARK[0], weights=weights.tolist(), latent=coordinates.tolist(),
-                      all_site_distances=distances.tolist(), existence=np.exp(-.5*(minimum/self.decoder.bandwidth)**2).tolist(),
-                      peak_K=peak, delta_to_cap_K=peak-CAP, thermal_status=thermal_status(peak),
-                      geometry_residuals=result.values[2:].tolist(),
-                      convergence=opt.message, success=opt.success, iterations=iterations,
-                      forwards=self.evaluator.solves, adjoints=self.evaluator.adjoints, seconds=seconds,
-                      source=source_report)
-        record["mass_reference_kg_m2"] = self.thermal_benchmark_mass
-        print("RESULT", json.dumps(record), flush=True)
-        return record
-
-    def run(self, selected):
-        if self.count == 2:
-            starts = ((0, 0), (2, 2), (0, 2), (3, 1), [[.40, .15, .30, .15], [.20, .30, .15, .35]])
-        else:
-            starts = ((0, 0, 0), (2, 2, 2), (0, 3, 2), (3, 1, 0),
-                      [[.40, .15, .30, .15], [.20, .30, .15, .35], [.15, .22, .38, .25]])
-        options = {key: self.options[key] for key in ("move_fraction", "max_iterations", "step_tolerance")}
-        tolerances = np.full(1+self.count+len(self.variables.linear_names), FEASIBILITY_TOLERANCE)
-        tolerances[0] = THERMAL_TOLERANCE_K/CAP
-        latest = selected or range(1, len(starts)+1)
-        totals = np.zeros(3)
-        records = []
-        for number in latest:
-            pair = starts[number-1]
-            initial = [NAMES[i] for i in pair] if np.ndim(pair) == 1 else pair
-            x = self.start(pair)
-            self.evaluator.reset_evaluations()
-            started = perf_counter()
-            iterations = 0
-            print(f"Start {number}: {initial}, {25/self.count:.8g} mm per sublayer", flush=True)
-            for threshold in THRESHOLDS:
-                stage = ExistenceStage(self.evaluator, threshold)
-                before = perf_counter()
-                try:
-                    opt = minimize_mma(stage, x, feasibility_tolerance=tolerances, **options)
-                except RejectedDesign as error:
-                    print(f"Start {number}, threshold {threshold:g}: unevaluable start ({error}), "
-                          f"{self.evaluator.solves} forwards, {self.evaluator.adjoints} adjoints, "
-                          f"{perf_counter()-started:.1f} s", flush=True)
-                    break
-                x = opt.x
-                iterations += opt.nit
-                print(f"Start {number}, threshold {threshold:g}: {opt.message}, {opt.nit} iterations, "
-                      f"{perf_counter()-before:.1f} s, constraints {opt.iterates[-1][1][1:5]}, "
-                      f"weights {np.array(self.variables.weights(x)).round(8).tolist()}", flush=True)
-            else:
-                seconds = perf_counter()-started
-                records.append(self.report(number, initial, x, opt, iterations, seconds))
-            totals += [self.evaluator.solves, self.evaluator.adjoints, perf_counter()-started if not records or records[-1]["start"] != number else seconds]
-        print("CVAE_SEARCH_TOTAL", json.dumps(dict(forwards=int(totals[0]), adjoints=int(totals[1]),
-                                                   seconds=totals[2], starts=len(latest))), flush=True)
-        return records
-
-
+# Combine adjacent sublayers of the same material.
 def merged_regions(names, thickness):
     regions = []
     for name, length in zip(names, thickness):
@@ -633,6 +267,7 @@ def merged_regions(names, thickness):
     return regions
 
 
+# Record the mass, interfaces and feasibility of a discrete design.
 def source_endpoint(study, row):
     d = np.asarray(row["thickness_mm"])
     peak = row["peak_K"]
@@ -647,16 +282,19 @@ def source_endpoint(study, row):
                 geometry_residuals=geometry)
 
 
+# Enumerate material orders without identical neighbors.
 def discrete_sequences(count):
     return [ids for ids in product(range(len(NAMES)), repeat=count)
             if all(a != b for a, b in zip(ids, ids[1:]))]
 
 
+# Sum iterations, solver calls and search time.
 def counts(records):
     keys = ("iterations", "forwards", "adjoints", "wall_s")
     return {key: sum(row[key] for row in records) for key in keys}
 
 
+# Split earlier designs into more sublayers without moving material interfaces.
 def inherited_layouts(count, parents, previous=()):
     evaluated = {(tuple(row["ids"]), tuple(row["thickness_mm"])) for row in previous}
     for parent in parents:
@@ -674,8 +312,8 @@ def inherited_layouts(count, parents, previous=()):
                 yield ids, split, parent
 
 
+# Recheck earlier designs on the new mesh.
 def inherited_designs(study, kernel, layouts):
-    """Reevaluate representable lower-region designs without repeating a search."""
     before = perf_counter()
     f, a = kernel.forwards, kernel.adjoints
     rows = []
@@ -691,6 +329,7 @@ def inherited_designs(study, kernel, layouts):
                       wall_s=perf_counter()-before)
 
 
+# Size each sequence and compare it with feasible designs from smaller layer counts.
 def discrete_scalability(study, section, parent_designs, checkpoint):
     n = study.count
     if "incremental" in section:
@@ -720,7 +359,7 @@ def discrete_scalability(study, section, parent_designs, checkpoint):
             continue
         before = perf_counter()
         f, a = kernel.forwards, kernel.adjoints
-        best, runs = optimize_source(SourceSizing(kernel, ids), seeds, polish=False, detailed=True)
+        best, runs = optimize_source(SourceSizing(kernel, ids), seeds)
         records[key] = dict(sequence=[NAMES[i] for i in ids], attempts=runs,
                             iterations=sum(row["iterations"] for row in runs),
                             forwards=kernel.forwards-f, adjoints=kernel.adjoints-a, wall_s=perf_counter()-before,
@@ -741,6 +380,7 @@ def discrete_scalability(study, section, parent_designs, checkpoint):
     print("DISCRETE_N", json.dumps(dict(n=n, **section["incremental"], best=section["best"])), flush=True)
 
 
+# Build the initial material assignments for the CVAE search.
 def scalability_starts(n):
     heterogeneous = {2: ((0, 2), (3, 1)), 3: ((0, 3, 2), (3, 1, 0)),
                      4: ((0, 3, 2, 1), (3, 1, 0, 2))}
@@ -749,6 +389,7 @@ def scalability_starts(n):
     return ((0,)*n, (2,)*n, *starts, (interior*2)[:n])
 
 
+# Reevaluate a fixed design with the original material properties.
 def source_check(study, kernel, ids, d):
     sizing = SourceSizing(kernel, ids)
     before = perf_counter()
@@ -766,6 +407,7 @@ def source_check(study, kernel, ids, d):
     return dict(result, wall_s=perf_counter()-before, backend=kernel.backend)
 
 
+# Record the mesh, loading and material data for each comparison.
 def output_mesh_metadata(case, data):
     for key, section in data["discrete"].items():
         n = int(key)
@@ -788,6 +430,7 @@ def output_mesh_metadata(case, data):
         data["baseline_source_check"] = data["discrete"]["1"]["sequences"]["0"]["best"]
 
 
+# Check the thickness optimality conditions for the best discrete design.
 def discrete_stationarity(study, kernel, row):
     d = np.asarray(row["thickness_mm"])
     sizing = SourceSizing(kernel, row["ids"])
@@ -803,9 +446,10 @@ def discrete_stationarity(study, kernel, row):
                 stationary=bool(residual <= tol), rechecked_peak_K=peak)
 
 
+# Identify the final materials and check constraints and stationarity.
 def continuous_endpoint(study, x, tolerances):
     e, variables = study.evaluator, study.variables
-    stage = ExistenceStage(e, THRESHOLDS[-1])
+    stage = MaterialProximityStage(e, THRESHOLDS[-1])
     result = stage.evaluate(x, sensitivities=True)
     design = variables.design(x)
     d = np.asarray(design.thickness)*1000.
@@ -821,7 +465,7 @@ def continuous_endpoint(study, x, tolerances):
     mass = float(result.values[0]*study.mass_scale)
     residual = float(_stationarity(x, result, variables.lower, variables.upper,
                                    variables.upper-variables.lower, study.options["step_tolerance"]))
-    affine = {name: float(value) for name, value in zip(variables.linear_names, result.values[1+1+study.count:])}
+    affine = {name: float(value) for name, value in zip(variables.linear_names, result.values[2+study.count:])}
     merged = merged_regions(names, d)
     geometry = dict(total_mm=float(d.sum()-25.), minimum_mm=(1.-d).tolist(),
                     upper_mm=(d-(26.-len(d))).tolist(), simplex_affine=affine,
@@ -845,8 +489,8 @@ def continuous_endpoint(study, x, tolerances):
                 stationary=bool(residual <= study.options["step_tolerance"]))
 
 
+# Compile the solver and check gradients before timing the search.
 def compile_scalability_evaluator(study):
-    """Compile the two evaluation modes before the timed searches and verify their gradients."""
     e = study.evaluator
     assert e.stack.backend == "packed"
     x = np.asarray(study.start(scalability_starts(study.count)[-1]))
@@ -858,7 +502,7 @@ def compile_scalability_evaluator(study):
         setattr(e, name, executable)
     started = perf_counter()
     reference = e.evaluate(x, sensitivities=True)
-    ExistenceStage(e, THRESHOLDS[-1]).evaluate(x, sensitivities=True)
+    MaterialProximityStage(e, THRESHOLDS[-1]).evaluate(x, sensitivities=True)
     rng = np.random.default_rng(42)
     errors = {}
     for name, slots in (("thickness", slice(0, study.count)), ("material", slice(study.count, None))):
@@ -876,6 +520,7 @@ def compile_scalability_evaluator(study):
     return dict(forward_s=compiled["_response"], combined_s=compiled["_response_and_jacobian"]), warm
 
 
+# Optimize one initial design through the material proximity stages.
 def run_scalability_start(study, number, start):
     start_labels = [NAMES[i] for i in start] if np.ndim(start) == 1 else "interior"
     x = np.asarray(study.start(start))
@@ -890,7 +535,7 @@ def run_scalability_start(study, number, start):
         before = perf_counter()
         f, a = e.solves, e.adjoints
         try:
-            opt = minimize_mma(ExistenceStage(e, threshold), x, feasibility_tolerance=tolerances, **options)
+            opt = minimize_mma(MaterialProximityStage(e, threshold), x, feasibility_tolerance=tolerances, **options)
         except RejectedDesign as error:
             stages.append(dict(threshold=threshold, iterations=0, forwards=e.solves-f, adjoints=e.adjoints-a,
                                wall_s=perf_counter()-before, success=False, status=str(error)))
@@ -915,6 +560,81 @@ def run_scalability_start(study, number, start):
                 iterations=sum(row["iterations"] for row in stages), forwards=f, adjoints=a, wall_s=elapsed)
 
 
+# Check the temperature limit before and after merging adjacent layers of the same material.
+def verify_endpoints(study, source, runs, case):
+    for run in runs.values():
+        endpoint = run["endpoint"]
+        if endpoint.get("direct_ids") is None:
+            continue
+        check = source_check(study, source, endpoint["direct_ids"], endpoint["thickness_mm"])
+        if "peak_K" in check:
+            check["peak_minus_cvae_K"] = check["peak_K"]-endpoint["peak_K"]
+        endpoint["source"] = check
+        if study.count >= 6:
+            regions = merged_regions(endpoint["direct_ids"], endpoint["thickness_mm"])
+            ids, widths = zip(*regions)
+            merged = Study(count=len(regions), case=case)
+            endpoint["source_merged"] = source_check(merged, SourceTransient(merged), ids, widths)
+            groups = np.split(np.asarray(endpoint["direct_ids"]),
+                              np.flatnonzero(np.diff(endpoint["direct_ids"]))+1)
+            counts_by_region = [len(group)*case[6][1] for group in groups]
+            matched = SourceTransient(merged, sublayer_elements=counts_by_region)
+            endpoint["source_merged_matched_element_count"] = source_check(merged, matched, ids, widths)
+
+
+# Select the lightest feasible designs and record search times.
+def summarize_runs(study, section, discrete):
+    n = study.count
+    runs = section["runs"]
+    benchmark_mass = discrete["best"]["insulation_mass"] if discrete else None
+    admissible, certified, fractional = [], [], []
+    for run in runs.values():
+        end = run["endpoint"]
+        if "insulation_mass" not in end:
+            continue
+        if benchmark_mass is not None:
+            end["mass_gap_pct"] = 100.*(end["insulation_mass"]/benchmark_mass-1.)
+        end.setdefault("source", dict(status="fractional endpoint has no original source material assignment"))
+        verified = end["source"]
+        if benchmark_mass is not None and "insulation_mass" in verified:
+            verified["mass_gap_pct"] = 100.*(verified["insulation_mass"]/benchmark_mass-1.)
+        feasible = end["thermal_feasible"] and end["geometry_feasible"]
+        if feasible and end["existence_feasible"] and run["completed_continuation"]:
+            admissible.append(run)
+            if verified.get("thermal_feasible") and verified["geometry_feasible"]:
+                certified.append(run)
+        if feasible and end["direct_ids"] is None:
+            fractional.append(run)
+    best = min(certified, key=lambda row: row["endpoint"]["source"]["insulation_mass"], default=None)
+    best_cvae = min(admissible, key=lambda row: row["endpoint"]["insulation_mass"], default=None)
+    best_fractional = min(fractional, key=lambda row: row["endpoint"]["insulation_mass"], default=None)
+    total = counts(runs.values())
+    section.update(total=dict(total, starts=len(runs)),
+                   mesh=dict(elements_by_layer=study.elements.tolist(), nodes=int(study.elements.sum()+1),
+                             time_steps=len(study.times)-1, thickness_bounds_mm=[1., 26.-n]),
+                   compilation_s=sum(sum(row.values()) for row in section["compilation"]),
+                   best_source_verified=None if best is None else best["start"],
+                   best_cvae_feasible=None if best_cvae is None else best_cvae["start"],
+                   best_fractional_thermal=None if best_fractional is None else best_fractional["start"])
+    if discrete:
+        section.update(speedup_incremental=discrete["incremental"]["wall_s"]/total["wall_s"],
+                       speedup_cumulative=discrete["cumulative"]["wall_s"]/total["wall_s"])
+
+    if n < 6:
+        return
+    for label, keys in {
+        "merged": ("source_merged",),
+        "both": ("source", "source_merged"),
+        "merged_matched_element_count": ("source_merged_matched_element_count",),
+    }.items():
+        candidates = [r for r in admissible if all(
+            (check := r["endpoint"].get(key, {})).get("thermal_feasible") and check.get("geometry_feasible")
+            for key in keys)]
+        best_merged = min(candidates, key=lambda r: r["endpoint"]["insulation_mass"], default=None)
+        section[f"best_source_verified_{label}"] = None if best_merged is None else best_merged["start"]
+
+
+# Run and verify the CVAE search for each sublayer count.
 def continuous_scalability(case, data, checkpoint, *, quick=False):
     output_mesh_metadata(case, data)
     checkpoint()
@@ -954,26 +674,11 @@ def continuous_scalability(case, data, checkpoint, *, quick=False):
             if str(number) not in runs:
                 runs[str(number)] = run_scalability_start(study, number, initial)
                 checkpoint()
-        exact = [row["endpoint"] for row in runs.values() if row["endpoint"].get("direct_ids") is not None]
         if source is None:
             source = SourceTransient(study)
         checked = source.forwards
-        if exact:
-            for endpoint in exact:
-                check = source_check(study, source, endpoint["direct_ids"], endpoint["thickness_mm"])
-                if "peak_K" in check:
-                    check["peak_minus_cvae_K"] = check["peak_K"]-endpoint["peak_K"]
-                endpoint["source"] = check
-                if n >= 6:
-                    regions = merged_regions(endpoint["direct_ids"], endpoint["thickness_mm"])
-                    ids, widths = zip(*regions)
-                    merged = Study(count=len(regions), case=case)
-                    endpoint["source_merged"] = source_check(merged, SourceTransient(merged), ids, widths)
-                    groups = np.split(np.asarray(endpoint["direct_ids"]),
-                                      np.flatnonzero(np.diff(endpoint["direct_ids"]))+1)
-                    counts_by_region = [len(group)*case[6][1] for group in groups]
-                    matched = SourceTransient(merged, sublayer_elements=counts_by_region)
-                    endpoint["source_merged_matched_element_count"] = source_check(merged, matched, ids, widths)
+        verify_endpoints(study, source, runs, case)
+
         verification_started = perf_counter()
         f, a = source.forwards, source.adjoints
         if discrete:
@@ -982,50 +687,7 @@ def continuous_scalability(case, data, checkpoint, *, quick=False):
                                                          wall_s=perf_counter()-verification_started)
         section["source_verification_compilation_s"] = source.compile_forward_s+source.compile_adjoint_s
         section["source_verification_forwards"] = f-checked
-        benchmark_mass = discrete["best"]["insulation_mass"] if discrete else None
-        admissible, certified, fractional = [], [], []
-        for run in runs.values():
-            end = run["endpoint"]
-            if "insulation_mass" not in end:
-                continue
-            if benchmark_mass is not None:
-                end["mass_gap_pct"] = 100.*(end["insulation_mass"]/benchmark_mass-1.)
-            end.setdefault("source", dict(status="fractional endpoint has no original source material assignment"))
-            verified = end["source"]
-            if benchmark_mass is not None and "insulation_mass" in verified:
-                verified["mass_gap_pct"] = 100.*(verified["insulation_mass"]/benchmark_mass-1.)
-            feasible = end["thermal_feasible"] and end["geometry_feasible"]
-            if feasible and end["existence_feasible"] and run["completed_continuation"]:
-                admissible.append(run)
-                if verified.get("thermal_feasible") and verified["geometry_feasible"]:
-                    certified.append(run)
-            if feasible and end["direct_ids"] is None:
-                fractional.append(run)
-        best = min(certified, key=lambda row: row["endpoint"]["source"]["insulation_mass"], default=None)
-        best_cvae = min(admissible, key=lambda row: row["endpoint"]["insulation_mass"], default=None)
-        best_fractional = min(fractional, key=lambda row: row["endpoint"]["insulation_mass"], default=None)
-        total = counts(runs.values())
-        section.update(total=dict(total, starts=len(runs)),
-                       mesh=dict(elements_by_layer=study.elements.tolist(), nodes=int(study.elements.sum()+1),
-                                 time_steps=len(study.times)-1, thickness_bounds_mm=[1., 26.-n]),
-                       compilation_s=sum(sum(row.values()) for row in section["compilation"]),
-                       best_source_verified=None if best is None else best["start"],
-                       best_cvae_feasible=None if best_cvae is None else best_cvae["start"],
-                       best_fractional_thermal=None if best_fractional is None else best_fractional["start"])
-        if discrete:
-            section.update(speedup_incremental=discrete["incremental"]["wall_s"]/total["wall_s"],
-                           speedup_cumulative=discrete["cumulative"]["wall_s"]/total["wall_s"])
-        for label, keys in {
-            "merged": ("source_merged",),
-            "both": ("source", "source_merged"),
-            "merged_matched_element_count": ("source_merged_matched_element_count",),
-        }.items():
-            if n >= 6:
-                candidates = [r for r in admissible if all(
-                    (check := r["endpoint"].get(key, {})).get("thermal_feasible") and check.get("geometry_feasible")
-                    for key in keys)]
-                best_merged = min(candidates, key=lambda r: r["endpoint"]["insulation_mass"], default=None)
-                section[f"best_source_verified_{label}"] = None if best_merged is None else best_merged["start"]
+        summarize_runs(study, section, discrete)
         checkpoint()
         print("CONTINUOUS_N", json.dumps(dict(n=n, **section["total"], best_source_verified=section["best_source_verified"],
                                              best_cvae_feasible=section["best_cvae_feasible"],
@@ -1035,6 +697,7 @@ def continuous_scalability(case, data, checkpoint, *, quick=False):
         refine_scalability(case, data, checkpoint)
 
 
+# Recheck the best four-layer designs on finer grids.
 def refine_scalability(case, data, checkpoint):
     if "refinement" in data:
         return
@@ -1076,17 +739,21 @@ def refine_scalability(case, data, checkpoint):
         print("REFINEMENT", json.dumps(row), flush=True)
 
 
+# Replace the checkpoint after the new results have been written.
 def write_summary(data, path):
     temporary = path.with_suffix(".tmp")
+
     def numpy_scalar(value):
         if isinstance(value, np.generic):
             return value.item()
         raise TypeError(f"Cannot serialize {type(value).__name__}")
+
     encoded = json.dumps(data, allow_nan=False, separators=(",", ":"), default=numpy_scalar)
     temporary.write_text(encoded+"\n", encoding="utf-8")
     temporary.replace(path)
 
 
+# Reverse the material order while keeping each material's thickness.
 def layer_reversal(case, design):
     study = Study(count=2, case=case)
     kernel = SourceTransient(study)
@@ -1096,6 +763,7 @@ def layer_reversal(case, design):
     }
 
 
+# Run or resume the discrete and continuous searches.
 def scalability(phase, resume, path, *, quick=False):
     case = load_case()
     if resume:
@@ -1130,7 +798,7 @@ def scalability(phase, resume, path, *, quick=False):
 
     if phase in ("all", "discrete"):
         parents, accumulated = [], []
-        for n in (range(1, 2) if quick else range(1, 5)):
+        for n in range(1, 2 if quick else 5):
             section = data["discrete"].setdefault(str(n), {})
             discrete_scalability(Study(count=n, case=case), section, parents, checkpoint)
             parents.extend(row["best"] for row in section["sequences"].values()
@@ -1150,50 +818,28 @@ def scalability(phase, resume, path, *, quick=False):
         checkpoint()
 
 
+# Run the sequencing study or the layer reversal check.
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--start", type=int, choices=range(1, 6), nargs="+")
-    parser.add_argument("--check-only", action="store_true")
-    parser.add_argument("--benchmark", action="store_true", help="Verify and benchmark without optimizing")
-    parser.add_argument("--native-k", action="store_true")
-    parser.add_argument("--layers", type=int, choices=(2, 3), default=3)
-    parser.add_argument("--phase", choices=("all", "discrete", "continuous"), default="all")
-    parser.add_argument("--benchmark-mass", type=float, help="Reference mass for continuous-only reporting")
-    parser.add_argument("--scalability", action="store_true", help="Run enumeration and the continuous sublayer sweep")
-    parser.add_argument("--resume", action="store_true", help="Resume the saved scalability study")
-    parser.add_argument("--output", type=Path)
-    parser.add_argument("--quick", action="store_true", help="Evaluate the homogeneous cases and one two-sublayer start")
-    parser.add_argument("--layer-reversal", action="store_true", help="Evaluate the best discrete design in both orders")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--scalability", action="store_true", help="Run the layer sequencing study (default)")
+    mode.add_argument("--layer-reversal", action="store_true", help="Check the best two-layer design in both orders")
     parser.add_argument("--designs", type=Path, default=REFERENCE_RESULTS, help="Input for --layer-reversal")
+    parser.add_argument("--phase", choices=("all", "discrete", "continuous"), default="all")
+    parser.add_argument("--resume", action="store_true", help="Continue a saved study")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--quick", action="store_true", help="Evaluate the homogeneous cases and one two-layer start")
     args = parser.parse_args(argv)
-    check_only = args.check_only or args.benchmark
+
     jax.config.update("jax_enable_compilation_cache", False)
+    output = output_directory(args.output, TASK)
+    output.mkdir(parents=True, exist_ok=True)
     if args.layer_reversal:
-        output = output_directory(args.output, TASK)
-        output.mkdir(parents=True, exist_ok=True)
         data = json.loads(args.designs.read_text(encoding="utf-8"))
         result = layer_reversal(load_case(), data["discrete"]["2"]["exact_best"])
         write_summary(result, output / "layer_reversal.json")
         return
-    if args.scalability or args.quick:
-        output = output_directory(args.output, TASK)
-        output.mkdir(parents=True, exist_ok=True)
-        scalability(args.phase, args.resume, output / "scalability.json", quick=args.quick)
-        return
-    study = Study(project=not args.native_k, count=args.layers)
-    print(f"Exact rear cap {CAP:.17g} K; numerical tolerance {THERMAL_TOLERANCE_K:g} K; "
-          f"thresholds {THRESHOLDS}; shared support {study.decoder.bounds}; "
-          f"RBF bandwidth {study.decoder.bandwidth:.8g}; site order {NAMES}; "
-          f"backend {study.evaluator.stack.backend}", flush=True)
-    if args.benchmark_mass is not None:
-        study.thermal_benchmark_mass = args.benchmark_mass
-    if args.layers == 3 and args.phase in ("all", "discrete") and not check_only:
-        optimum, _ = enumerate_three(study)
-        study.thermal_benchmark_mass = optimum["insulation_mass"]
-    if args.phase != "discrete" or check_only:
-        study.verify(benchmark=args.benchmark)
-        if not check_only:
-            study.run(args.start)
+    scalability(args.phase, args.resume, output / "scalability.json", quick=args.quick)
 
 
 if __name__ == "__main__":

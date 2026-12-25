@@ -1,4 +1,4 @@
-"""Compare ordinal sublayer counts, physical regions, and source checks."""
+"""Compare layer designs with the reference results."""
 
 from itertools import accumulate
 import json
@@ -10,6 +10,7 @@ REQUIRED_CASES = {"baseline"} | {f"N={n}/enumeration" for n in (1, 2, 3, 4)} | {
 }
 
 
+# Extract the interfaces, mass and peak temperature of a design.
 def design(row):
     result = {}
     if not row:
@@ -30,6 +31,7 @@ def design(row):
     return result
 
 
+# Collect the baseline, discrete designs and CVAE runs.
 def measurements(directory):
     data = json.loads((directory / "scalability.json").read_text(encoding="utf-8"))
     result = {"baseline": design(data.get("baseline_source_check"))}

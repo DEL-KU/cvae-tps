@@ -98,7 +98,7 @@ def test_catalog_decoder_reproduces_bounded_sources_and_enthalpy(model):
                              bandwidth=.25)
     stack = CVAEEnthalpy1D(model.model, model.parameters, model.normalization, points,
                           [decoder.bounds] * 2, model.design.thickness, [3, 2],
-                          catalog_decoder=(decoder, decoder), enthalpy_order=16)
+                          database_decoder=(decoder, decoder), enthalpy_order=16)
     for i, material in enumerate(source):
         t = jnp.linspace(*decoder.bounds, 13)
         values = jax.jit(decoder.thermal)(points[i], t)
@@ -138,7 +138,7 @@ def test_corrected_transient_matches_source_at_vertex_and_differentiates_weights
     initial, thickness = 300., .015
     stack = CVAEEnthalpy1D(model.model, model.parameters, model.normalization, points[:1],
                           [decoder.bounds], [thickness], [2], reference_temperature=initial,
-                          catalog_decoder=[decoder], enthalpy_order=12,
+                          database_decoder=[decoder], enthalpy_order=12,
                           solver_settings={"linear": {"solver": LinearSolvers.JAX_DENSE}})
     variables = LayerVariables([points], [thickness], [[.01, .02]])
     times, flux = [0., 1., 3.], [0., 400., 800.]

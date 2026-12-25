@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from studies.example_03_layer_sequencing.benchmark_devices import compare, validate
+from workflows.verification.benchmark_devices import compare, validate
 
 History = namedtuple('History', 'temperature stored_energy heat_in')
 

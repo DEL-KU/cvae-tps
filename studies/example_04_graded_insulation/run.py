@@ -138,7 +138,7 @@ def make_evaluator(case, knots, cells, segments, time_factor=1, *, beta=None):
         decoder.model, decoder.parameters, decoder.normalization,
         np.tile(sites[0], (len(materials), 1)), bounds, thickness, counts,
         reference_temperature=initial, enthalpy_order=options["enthalpy_order"],
-        catalog_decoder=laws, fixed_materials=fixed, project_conductivity=True,
+        database_decoder=laws, fixed_materials=fixed, project_conductivity=True,
         projected_heat_capacity=True, backend="packed", solver_settings=SETTINGS,
     )
     refined_times = time_grid(segments, refinement=time_factor)

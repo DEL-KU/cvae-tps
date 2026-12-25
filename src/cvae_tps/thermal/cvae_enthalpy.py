@@ -64,13 +64,13 @@ class CVAEEnthalpy1D(Enthalpy1D):
     """
 
     def __init__(self, model, parameters, normalization, latent, bounds, thicknesses, elements,
-                 *, reference_temperature=298.15, enthalpy_order=64, layer_names=None, catalog_decoder=None,
+                 *, reference_temperature=298.15, enthalpy_order=64, layer_names=None, database_decoder=None,
                  constant_properties=False, fixed_materials=None, project_conductivity=False,
                  projected_heat_capacity=False, **solver_options):
         self.model = model
         self.parameters = parameters
         self.normalization = normalization
-        self.catalog_decoders = None if catalog_decoder is None else tuple(catalog_decoder)
+        self.catalog_decoders = None if database_decoder is None else tuple(database_decoder)
         self.constant_properties = constant_properties
         self.fixed_materials = dict(fixed_materials or {})
         self.projected_heat_capacity = projected_heat_capacity or project_conductivity
@@ -133,7 +133,7 @@ class CVAEEnthalpy1D(Enthalpy1D):
                 continue
             conductivity, heat_capacity = map(float, self._decode_thermal(index, latent_row, sum(interval) / 2))
             density = self._decode_density(latent_row, index)
-            basis = "Catalog-consistent CVAE decoder" if catalog_decoder is not None else "CVAE decoder"
+            basis = "Catalog-consistent CVAE decoder" if database_decoder is not None else "CVAE decoder"
             materials.append(_MaterialSupport(name, interval, {"basis": basis}))
             layers.append(Layer(float(length), conductivity, float(density), heat_capacity,
                                 count_elements, name))

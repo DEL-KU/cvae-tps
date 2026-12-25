@@ -12,7 +12,7 @@ import numpy as np
 
 from cvae_tps.cvae.persistence import sha256
 from cvae_tps.paths import ROOT, output_directory
-from .run import CONTINUOUS_COUNTS, Study, scalability_starts
+from studies.example_03_layer_sequencing.run import CONTINUOUS_COUNTS, Study, scalability_starts
 
 
 def measure(fn, inputs, device, repeats):

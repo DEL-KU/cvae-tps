@@ -138,7 +138,7 @@ def evaluator_factory(config):
                                   reference, mesh_elements,
                                   reference_temperature=initial if reference_temperature is None else reference_temperature,
                                   enthalpy_order=config["optimizer"]["enthalpy_order"],
-                                  catalog_decoder=decoders, constant_properties=constant_properties,
+                                  database_decoder=decoders, constant_properties=constant_properties,
                                   solver_settings=SETTINGS, backend=config.get("backend", "auto"))
         segments = loading["time_segments_s"] if time_segments is None else time_segments
         times = time_grid(segments, time_refinement, final_time)
