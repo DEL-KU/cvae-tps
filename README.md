@@ -62,7 +62,7 @@ The CVAE maps each material's temperature-dependent properties to a point in thr
 
 ### Material and thickness selection · Study 1
 
-For the starting design shown below, optimizing both material and thickness reduced areal mass from **5.245 to 4 149 kg/m²**. The temperature strips show how the profile changes across the insulation and backing.
+For the starting design shown below, optimizing both material and thickness reduced areal mass from **5.245 to 4.149 kg/m²**. The temperature strips show how the profile changes across the insulation and backing.
 
 <p align="center">
   <img src="docs/assets/optimized-configurations.png" width="720" alt="The simultaneous design uses 22.20 mm of AETB-8 and 1.05 mm of PEKK-A and has the lowest mass of the three strategies.">
