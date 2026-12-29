@@ -92,3 +92,17 @@ As the optimizer tightens the limit on material mixing, three regions emerge fro
 
 The [Python package](src/cvae_tps/) contains the models, solvers and optimizers.
 Run the [test suite](tests/) with `python -m pytest`.
+
+## Citation
+If you use **cvae-tps** in your research, please consider citing it:
+
+```bibtex
+@misc{mirzendehdel2026temperaturedependentmaterialselectionthermal,
+      title={Temperature-Dependent Material Selection for Thermal Protection System Design Using Conditional Variational Autoencoders}, 
+      author={Amir M. Mirzendehdel},
+      year={2026},
+      eprint={2612.43088},
+      archivePrefix={arXiv},
+      primaryClass={cs.CE},
+      url={https://arxiv.org/abs/2612.43088}, 
+}
